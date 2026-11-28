@@ -5001,35 +5001,6 @@
   "units_sold": 0
  },
  {
-  "id": "398402429038",
-  "title": "Converse Chuck Taylor All Star Malden Street Low – Pale Surplus",
-  "price": "$59.66",
-  "price_direct": 50.71,
-  "image": "https://i.ebayimg.com/images/g/tDIAAeSw7ydqq0YI/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398402429038",
-  "brand": "Converse",
-  "department": "Unisex",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/dRm5kD9O21vDgKxeWJdZ70z",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "You can't go wrong with the Converse Chuck Taylor All Star Malden Street Low – Pale Surplus, a unisex sneaker made to be worn on repeat. See the listing title for the exact size details. Ships brand new in its box.",
-  "parcel_in": {
-   "l": 14,
-   "w": 12,
-   "h": 9
-  },
-  "size": "US 7.5",
-  "photos": [
-   "https://i.ebayimg.com/images/g/tDIAAeSw7ydqq0YI/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/rJsAAeSw25dqq0XD/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/NnoAAeSw4FBqq0XG/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/m8UAAeSwLgNqq0YL/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/B8kAAeSw96Jqq0YN/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398442170195",
   "title": "Adidas Campus 00s J – “Cream Semi Pink Spark” 4Y",
   "price": "$59.95",
@@ -6662,35 +6633,6 @@
    "https://i.ebayimg.com/images/g/9BAAAeSwAMdqpyMm/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/ErEAAeSwXz1qpyMp/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/CnIAAeSweQVqpyMx/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
-  "id": "398389866363",
-  "title": "8.5 Men or 10 Women - Asics Gel Venture 9 Feather Grey Birch",
-  "price": "$69.00",
-  "price_direct": 58.65,
-  "image": "https://i.ebayimg.com/images/g/l78AAeSweP9qpk1H/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398389866363",
-  "brand": "Asics",
-  "department": "Men",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/28EaEXe4i8Y53XL9CpdZ715",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "Meet the Asics Gel Venture 9 Feather Grey Birch — a unisex sneaker with a clean, standout look. This pair is a 8.5. New with box, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 13,
-   "w": 8,
-   "h": 5
-  },
-  "size": "US 8.5",
-  "photos": [
-   "https://i.ebayimg.com/images/g/l78AAeSweP9qpk1H/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/mlMAAeSwM0Nqpk01/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/gOUAAeSwLB5qpk1B/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/OrsAAeSwKK1qpk1P/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/L8cAAeSwpCRqpk1U/s-l1600.jpg"
   ],
   "units_sold": 0
  },
@@ -13899,5 +13841,35 @@
   "added": "2026-11-27",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/4gM3cv2lAfmt9i57uhdZ82T"
+ },
+ {
+  "id": "920195942412",
+  "title": "Converse Chuck Taylor All Star Malden Street Low Green / Size: Women US 7.5 / Men US 5.5",
+  "price": "$59.66",
+  "price_direct": 50.71,
+  "image": "https://i.ebayimg.com/images/g/tDIAAeSw7ydqq0YI/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920195942412",
+  "brand": "Converse",
+  "department": "Women",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/tDIAAeSw7ydqq0YI/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/rJsAAeSw25dqq0XD/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/NnoAAeSw4FBqq0XG/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/m8UAAeSwLgNqq0YL/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/B8kAAeSw96Jqq0YN/s-l1600.jpg"
+  ],
+  "weight_lbs": 2.5,
+  "weight_estimated": true,
+  "description": "The Converse Chuck Taylor All Star Malden Street Low in green, size Women US 7.5 (Men US 5.5). Canvas low-top with a lace-up closure and foam insole. Brand new in its box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 7.5",
+  "added": "2026-11-28",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/3cIdR9e4i4HP51PeWJdZ82U"
  }
 ]
