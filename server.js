@@ -1789,7 +1789,7 @@ app.post('/api/offers', async (req, res) => {
         + `<p>Respóndele directo a su correo.</p>`
         + `<p><a href="${productUrl}">Ver el producto</a> · <a href="https://andysshoesupply.com/admin">Ver todas las ofertas en tu panel</a></p>`
       );
-      Promise.all(ORDER_NOTIFY_EMAILS.map(to =>
+      Promise.all([...new Set([...ORDER_NOTIFY_EMAILS, 'andyshoesupply@gmail.com'])].map(to =>
         sendEmail({ to, subject: `💰 Nueva oferta: $${amount.toFixed(2)} por ${title.slice(0, 60)}`, html, text })))
         .catch(e => console.error('offer owner email failed:', e.message));
       // Confirmation to the customer (their language), so they know it landed.
