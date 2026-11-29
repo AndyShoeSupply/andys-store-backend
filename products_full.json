@@ -10515,7 +10515,7 @@
  },
  {
   "id": "920046792798",
-  "title": "Fila Vulc 13 Black White/ Size: Kids US 4Y / EU 36",
+  "title": "Fila Vulc 13 Tech Kids High Top Sneakers Black White / Size: Kids US 4Y / EU 36",
   "price": "$32.22",
   "price_direct": 27.39,
   "image": "assets/catalog/920046792798-1.jpg",
@@ -12494,7 +12494,7 @@
  },
  {
   "id": "920119332099",
-  "title": "Fila Vulc 13 Kids High Top Shoes Triple Black / Size: Kids US 2Y / EU 33.5",
+  "title": "Fila Vulc 13 Kids High Top Sneakers Triple Black / Size: Kids US 2Y / EU 33.5",
   "price": "$26.60",
   "price_direct": 22.61,
   "image": "assets/catalog/920119332099.webp",
@@ -12520,7 +12520,7 @@
  },
  {
   "id": "920119290880",
-  "title": "Fila Cress Color Block Infant Shoes Orange Gold Red / Size: US 8C",
+  "title": "Fila Cress Color Block Infant Shoes Orange Neon Yellow Red / Size: US 8C",
   "price": "$21.22",
   "price_direct": 18.04,
   "image": "assets/catalog/920119290880-1.jpg",
@@ -12579,7 +12579,7 @@
  },
  {
   "id": "920119284167",
-  "title": "Fila Cress Color Block Infant Shoes Orange Gold Red / Size: US 7C",
+  "title": "Fila Cress Color Block Infant Shoes Orange Neon Yellow Red / Size: US 7C",
   "price": "$21.22",
   "price_direct": 18.04,
   "image": "assets/catalog/920119284167-1.jpg",
@@ -14978,5 +14978,195 @@
   "added": "2026-11-29",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/cNi8wP2lA6PXam99CpdZ83C"
+ },
+ {
+  "id": "920199395217",
+  "title": "Adidas VL Court Base White Silver Metallic / Size: Women US 8.5 / Men US 7.5",
+  "price": "$36.95",
+  "price_direct": 31.41,
+  "image": "https://i.ebayimg.com/images/g/9ScAAeSw61FrDK5~/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920199395217",
+  "brand": "Adidas",
+  "department": "Women",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/9ScAAeSw61FrDK5~/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/5q0AAeSwiV5rDK6B/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/7N4AAeSw3b9rDK6C/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/CmIAAeSwPDJrDK6E/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/hT0AAeSw5ahrDK6F/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/GlEAAeSwyshrDK6H/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/AF0AAeSw-mJrDK6J/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/GmQAAeSwojprDK6L/s-l1600.jpg"
+  ],
+  "weight_lbs": 2.5,
+  "weight_estimated": true,
+  "description": "The Adidas VL Court Base in white with silver metallic accents, size Women US 8.5 (Men US 7.5). Leather upper with a rubber outsole, low top lace-up casual sneaker. Brand new in its box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 8.5",
+  "added": "2026-11-29",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/fZucN52lA2zHdyl15TdZ83D"
+ },
+ {
+  "id": "920199378608",
+  "title": "Adidas Runfalcon 5 J White Pink / Size: Men US 6 / Women US 7",
+  "price": "$33.12",
+  "price_direct": 28.15,
+  "image": "https://i.ebayimg.com/images/g/88kAAeSwTlNrDK1y/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920199378608",
+  "brand": "Adidas",
+  "department": "Women",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/88kAAeSwTlNrDK1y/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/lSAAAeSwzuNrDK10/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/I6wAAeSwhZRrDK14/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/GN0AAeSw5LNrDK16/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/TYgAAeSwMUprDK18/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ZiUAAeSwGWZrDK1-/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/-8AAAeSwFTlrDK2B/s-l1600.jpg"
+  ],
+  "weight_lbs": 2.5,
+  "weight_estimated": true,
+  "description": "The Adidas Runfalcon 5 J in white and pink, size Men US 6 (Women US 7). Versatile athletic sneaker with a breathable mesh upper. Brand new in its box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 7",
+  "added": "2026-11-29",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/8x2dR91hw4HP0LzdSFdZ83E"
+ },
+ {
+  "id": "920199349517",
+  "title": "Adidas Cloudfoam Flex Laces Black White / Size: Women US 7 / Men US 6",
+  "price": "$33.21",
+  "price_direct": 28.23,
+  "image": "https://i.ebayimg.com/images/g/6XgAAeSwPcdrDKrd/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920199349517",
+  "brand": "Adidas",
+  "department": "Women",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/6XgAAeSwPcdrDKrd/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/03oAAeSwrZxrDKrf/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/HwQAAeSw0SprDKrg/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/CVgAAeSwojprDKri/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/Mt0AAeSwoaNrDKrk/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/iN0AAeSwMsVrDKrl/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/9oQAAeSwTyprDKrn/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/VcgAAeSwlYdrDKrp/s-l1600.jpg"
+  ],
+  "weight_lbs": 2.5,
+  "weight_estimated": true,
+  "description": "The Adidas Cloudfoam Flex Laces in black and white, size Women US 7 (Men US 6). Athletic running shoe with a mesh upper and Cloudfoam cushioning. Brand new in its box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 7",
+  "added": "2026-11-29",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/bJeaEX7FU2zHdyl7uhdZ83F"
+ },
+ {
+  "id": "920199343038",
+  "title": "Adidas Front Court Basketball White Black / Size: Men US 6Y / Women US 7",
+  "price": "$32.17",
+  "price_direct": 27.34,
+  "image": "https://i.ebayimg.com/images/g/YggAAeSwFAFrDKm2/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920199343038",
+  "brand": "Adidas",
+  "department": "Men",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/YggAAeSwFAFrDKm2/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/KnsAAeSwUxlrDKm3/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/4S8AAeSw-0NrDKm5/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/OtYAAeSwhAJrDKm7/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/kHwAAeSwP3prDKm-/s-l1600.jpg"
+  ],
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "The Adidas Front Court basketball shoes in white and black, size Men US 6Y (Women US 7). Lace-up sneaker style for the court and everyday wear. Brand new in its box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 6Y",
+  "added": "2026-11-29",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/4gM00j0dseipam93e1dZ83G"
+ },
+ {
+  "id": "920199310645",
+  "title": "Adidas Break Start Black Red / Size: Men US 7.5 / Women US 8.5",
+  "price": "$41.11",
+  "price_direct": 34.94,
+  "image": "https://i.ebayimg.com/images/g/fHcAAeSwEw5rDKbo/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920199310645",
+  "brand": "Adidas",
+  "department": "Men",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/fHcAAeSwEw5rDKbo/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/eSYAAeSwyUFrDKbl/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/VIkAAeSwFAFrDKbm/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/7YIAAeSwB2hrDKbr/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/IToAAeSw0GhrDKbt/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/c0kAAeSwRdFrDKbu/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/Mt4AAeSw-UNrDKbz/s-l1600.jpg"
+  ],
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "The Adidas Break Start in black and red, size Men US 7.5 (Women US 8.5). Synthetic upper with a rubber outsole. Brand new in its box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 7.5",
+  "added": "2026-11-29",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/3cI9ATe4ifmteCpdSFdZ83H"
+ },
+ {
+  "id": "920199183908",
+  "title": "Adidas Lite Racer Adapt 7.0 Kids Black Purple Aqua / Size: Kids US 5Y / Women US 6.5",
+  "price": "$32.12",
+  "price_direct": 27.3,
+  "image": "https://i.ebayimg.com/images/g/pF0AAeSwMztrDJuY/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920199183908",
+  "brand": "Adidas",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/pF0AAeSwMztrDJuY/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/JO8AAeSwJVdrDJua/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/yAwAAeSwf0drDJub/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/DqkAAeSwm4FrDJud/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/hUIAAeSwrZxrDJuf/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Adidas Lite Racer Adapt 7.0 for kids in black with purple and aqua accents, size Kids US 5Y (Women US 6.5). Slip-on athletic sneaker with a foam insole. Brand new in its box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 6
+  },
+  "size": "US 5Y",
+  "added": "2026-11-29",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/eVq00j5xM0rzbqdcOBdZ83I"
  }
 ]
