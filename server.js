@@ -322,7 +322,9 @@ db.exec(`CREATE TABLE IF NOT EXISTS offers (
 )`); // Maria 2026-11-28: customer offers
 try { db.exec(`ALTER TABLE offers ADD COLUMN pay_token TEXT`); } catch {}
 try { db.exec(`ALTER TABLE offers ADD COLUMN final_amount REAL`); } catch {} // agreed/countered price the pay link charges
-try { db.exec(`ALTER TABLE offers ADD COLUMN pay_code TEXT`); } catch {} // short code: the customer can pay on the product page with email + code // offer accept/pay flow (2026-11-28) «Manda tu oferta» — a visitor names their price on a product; owners are emailed instantly
+try { db.exec(`ALTER TABLE offers ADD COLUMN pay_code TEXT`); } catch {} // short code: the customer can pay on the product page with email + code // offer accept/pay flow (2026-11-28)
+try { db.exec(`ALTER TABLE offers ADD COLUMN round INTEGER DEFAULT 1`); } catch {} // eBay-style negotiation round (2026-11-28)
+try { db.exec(`ALTER TABLE offers ADD COLUMN expires_at TEXT`); } catch {} // seller answers in 24h; a counter gives the buyer 96h (eBay timing) «Manda tu oferta» — a visitor names their price on a product; owners are emailed instantly
 function getSetting(key, fallback) {
   try {
     const row = db.prepare('SELECT value FROM settings WHERE key = ?').get(key);
@@ -1748,6 +1750,55 @@ function offerRateOk(ip) {
   return true;
 }
 
+// ---- eBay-style offer thread helpers (Maria, 2026-11-28) ----
+// Timing copied from eBay Best Offer: the seller has 24 hours to answer a
+// buyer's offer; a seller counteroffer gives the buyer 96 hours to accept,
+// decline or counter back. Expiry is lazy: the stored status flips to
+// 'expired' the first time anyone looks after the deadline. The buyer runs
+// the whole thread from the product page with email + their offer code
+// (sent in the confirmation email from the moment they offer).
+const OFFER_ALERT_EMAILS = [...new Set([...ORDER_NOTIFY_EMAILS, 'andyshoesupply@gmail.com'])];
+const H24 = 24 * 3600 * 1000, H96 = 96 * 3600 * 1000;
+const offerActHits = new Map();
+function offerActRateOk(ip) {
+  const now = Date.now(), win = 10 * 60 * 1000, max = 30;
+  const arr = (offerActHits.get(ip) || []).filter(t => now - t < win);
+  if (arr.length >= max) { offerActHits.set(ip, arr); return false; }
+  arr.push(now); offerActHits.set(ip, arr); return true;
+}
+function offerExpiresAt(ms) { return new Date(Date.now() + ms).toISOString(); }
+function offerStatus(o) {
+  if (!o) return null;
+  if ((o.status === 'new' || o.status === 'countered') && o.expires_at && Date.now() > Date.parse(o.expires_at)) {
+    try { db.prepare("UPDATE offers SET status = 'expired' WHERE id = ?").run(o.id); } catch {}
+    o.status = 'expired';
+  }
+  return o.status;
+}
+function offerByCreds(email, code) {
+  if (!email || !code) return null;
+  return db.prepare('SELECT * FROM offers WHERE lower(email) = ? AND upper(pay_code) = ? ORDER BY id DESC').get(email, code) || null;
+}
+function offerPublicView(o) {
+  return { ok: true, id: o.id, product_id: o.product_id, title: o.product_title, size: o.size,
+    listed_price: o.listed_price, amount: o.amount, final_amount: o.final_amount,
+    status: offerStatus(o), round: o.round || 1, expires_at: o.expires_at, lang: o.lang };
+}
+async function offerAlertOwners(subject, textBody) {
+  const html = emailShell('<p>' + escHtml(textBody).replace(/\n/g, '<br>') + '</p>');
+  await Promise.all(OFFER_ALERT_EMAILS.map(to => sendEmail({ to, subject, html, text: textBody })))
+    .catch(e => console.error('offer owner alert failed:', e.message));
+}
+function offerAuth(req) {
+  const id = Number(req.params.id) || 0;
+  const o = db.prepare('SELECT * FROM offers WHERE id = ?').get(id);
+  const b = req.body || {};
+  const email = String(b.email || '').trim().toLowerCase().slice(0, 160);
+  const code = String(b.code || '').trim().toUpperCase().slice(0, 12);
+  if (!o || !o.pay_code || String(o.email || '').toLowerCase() !== email || String(o.pay_code).toUpperCase() !== code) return null;
+  return o;
+}
+
 app.post('/api/offers', async (req, res) => {
   try {
     if (!offerRateOk(req.ip || 'unknown'))
@@ -1772,9 +1823,13 @@ app.post('/api/offers', async (req, res) => {
     if (!name) return res.status(400).json({ ok: false, error: 'Please tell us your name.' });
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       return res.status(400).json({ ok: false, error: 'Please enter a valid email so we can answer your offer.' });
+    const priorCount = db.prepare('SELECT COUNT(*) AS c FROM offers WHERE lower(email) = ? AND product_id = ?').get(email.toLowerCase(), productId).c;
+    if (priorCount >= 3)
+      return res.status(400).json({ ok: false, error: lang === 'es' ? 'Ya hiciste 3 ofertas por este artículo, que es el límite.' : 'You have already made 3 offers on this item, which is the limit.' });
     const title = String(p.title || p.name || productId);
-    const info = db.prepare('INSERT INTO offers (product_id, product_title, size, listed_price, amount, name, email, phone, message, lang) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-      .run(productId, title, size || null, listed || null, amount, name, email, phone || null, message || null, lang);
+    const newCode = offerPayCode();
+    const info = db.prepare('INSERT INTO offers (product_id, product_title, size, listed_price, amount, name, email, phone, message, lang, pay_code, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .run(productId, title, size || null, listed || null, amount, name, email, phone || null, message || null, lang, newCode, offerExpiresAt(H24));
     const offerId = Number(info.lastInsertRowid);
     const pct = listed > 0 ? Math.round((1 - amount / listed) * 100) : null;
     const productUrl = `https://andysshoesupply.com/p/${encodeURIComponent(productId)}/`;
@@ -1789,13 +1844,13 @@ app.post('/api/offers', async (req, res) => {
         + `<p>Respóndele directo a su correo.</p>`
         + `<p><a href="${productUrl}">Ver el producto</a> · <a href="https://andysshoesupply.com/admin">Ver todas las ofertas en tu panel</a></p>`
       );
-      Promise.all([...new Set([...ORDER_NOTIFY_EMAILS, 'andyshoesupply@gmail.com'])].map(to =>
+      Promise.all(OFFER_ALERT_EMAILS.map(to =>
         sendEmail({ to, subject: `💰 Nueva oferta: $${amount.toFixed(2)} por ${title.slice(0, 60)}`, html, text })))
         .catch(e => console.error('offer owner email failed:', e.message));
       // Confirmation to the customer (their language), so they know it landed.
       const cText = lang === 'es'
-        ? `¡Hola ${name}! Recibimos tu oferta de $${amount.toFixed(2)} por ${title}${size ? ` (talla ${size})` : ''}. La revisamos y te respondemos a este correo muy pronto. ¡Gracias por tu oferta!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`
-        : `Hi ${name}! We received your offer of $${amount.toFixed(2)} for ${title}${size ? ` (size ${size})` : ''}. We'll review it and reply to this email very soon. Thanks for your offer!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`;
+        ? `¡Hola ${name}! Recibimos tu oferta de $${amount.toFixed(2)} por ${title}${size ? ` (talla ${size})` : ''}. Te respondemos en menos de 24 horas a este correo.\n\nTu código de oferta: ${newCode}\nCon tu correo y este código puedes ver el estado de tu oferta, aceptar una contraoferta y pagar directo en la página del producto (${productUrl}), en «Ya mandé una oferta». ¡Gracias por tu oferta!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`
+        : `Hi ${name}! We received your offer of $${amount.toFixed(2)} for ${title}${size ? ` (size ${size})` : ''}. We reply within 24 hours to this email.\n\nYour offer code: ${newCode}\nWith your email and this code you can check your offer's status, accept a counteroffer and pay right on the product page (${productUrl}), under "I already sent an offer". Thanks for your offer!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`;
       const cHtml = emailShell(lang === 'es'
         ? `<p>¡Hola ${escHtml(name)}! Recibimos tu oferta de <strong>$${amount.toFixed(2)}</strong> por <strong>${escHtml(title)}</strong>${size ? ` (talla ${escHtml(size)})` : ''}.</p><p>La revisamos y te respondemos a este correo muy pronto. ¡Gracias por tu oferta!</p>`
         : `<p>Hi ${escHtml(name)}! We received your offer of <strong>$${amount.toFixed(2)}</strong> for <strong>${escHtml(title)}</strong>${size ? ` (size ${escHtml(size)})` : ''}.</p><p>We'll review it and reply to this email very soon. Thanks for your offer!</p>`);
@@ -1810,7 +1865,8 @@ app.post('/api/offers', async (req, res) => {
 
 // Admin: customer offers, most recent first.
 app.get('/api/admin/offers', requireAdmin, (req, res) => {
-  const rows = db.prepare('SELECT id, product_id, product_title, size, listed_price, amount, final_amount, pay_code, name, email, phone, message, lang, status, created_at FROM offers ORDER BY id DESC LIMIT 500').all();
+  const rows = db.prepare('SELECT id, product_id, product_title, size, listed_price, amount, final_amount, pay_code, round, expires_at, name, email, phone, message, lang, status, created_at FROM offers ORDER BY id DESC LIMIT 500').all();
+  rows.forEach(r => { r.status = offerStatus(r); });
   res.json(rows);
 });
 
@@ -1912,7 +1968,7 @@ app.post('/api/admin/offers/:id/counter', requireAdmin, async (req, res) => {
       return res.status(400).json({ ok: false, error: 'La contraoferta no puede ser mayor que el precio de la página.' });
     const token = o.pay_token || crypto.randomBytes(24).toString('hex');
     const code = o.pay_code || offerPayCode();
-    db.prepare("UPDATE offers SET status = 'countered', pay_token = ?, pay_code = ?, final_amount = ? WHERE id = ?").run(token, code, amount, id);
+    db.prepare("UPDATE offers SET status = 'countered', pay_token = ?, pay_code = ?, final_amount = ?, expires_at = ? WHERE id = ?").run(token, code, amount, offerExpiresAt(H96), id);
     const payUrl = `https://andys-store-backend.onrender.com/api/offers/${id}/pay?token=${token}`;
     const productUrl = `https://andysshoesupply.com/p/${encodeURIComponent(o.product_id)}/`;
     const amt = Number(o.amount).toFixed(2);
@@ -1920,8 +1976,8 @@ app.post('/api/admin/offers/:id/counter', requireAdmin, async (req, res) => {
     const title = o.product_title || o.product_id;
     const sizeBit = o.size ? (o.lang === 'es' ? ` (talla ${o.size})` : ` (size ${o.size})`) : '';
     const text = o.lang === 'es'
-      ? `¡Hola ${o.name}! Gracias por tu oferta de $${amt} por ${title}${sizeBit}. No llegamos a ese precio, pero te hacemos una CONTRAOFERTA: $${ctr}.\n\nSi te sirve, paga tu par aquí:\n${payUrl}\n\nTotal al pagar: $${ctr} + $9.00 de envío. ¿Prefieres recoger gratis en Hereford, TX? Respóndenos a este correo ANTES de pagar y te lo ajustamos.\nTu código de oferta: ${code} — también puedes pagar directo en la página del producto (${productUrl}) con tu correo y este código, en «Ya mandé una oferta».\n¿No te sirve? Mándanos otra oferta desde la página del producto.\n\n¡Gracias!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`
-      : `Hi ${o.name}! Thanks for your offer of $${amt} for ${title}${sizeBit}. We can't quite do that price, but here's our COUNTEROFFER: $${ctr}.\n\nIf that works for you, pay for your pair here:\n${payUrl}\n\nTotal at checkout: $${ctr} + $9.00 shipping. Prefer free pickup in Hereford, TX? Reply to this email BEFORE paying and we'll set it up.\nYour offer code: ${code} — you can also pay right on the product page (${productUrl}) with your email and this code, under "I already sent an offer".\nDoesn't work? Send us another offer from the product page.\n\nThank you!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`;
+      ? `¡Hola ${o.name}! Gracias por tu oferta de $${amt} por ${title}${sizeBit}. No llegamos a ese precio, pero te hacemos una CONTRAOFERTA: $${ctr}.\n\nSi te sirve, paga tu par aquí:\n${payUrl}\n\nTotal al pagar: $${ctr} + $9.00 de envío. ¿Prefieres recoger gratis en Hereford, TX? Respóndenos a este correo ANTES de pagar y te lo ajustamos.\nTu código de oferta: ${code} — también puedes pagar directo en la página del producto (${productUrl}) con tu correo y este código, en «Ya mandé una oferta».\nEsta contraoferta vence en 96 horas (4 días). ¿No te sirve? Puedes aceptarla, rechazarla o contraofertar de nuevo desde la página del producto, en «Ya mandé una oferta», con tu correo y tu código.\n\n¡Gracias!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`
+      : `Hi ${o.name}! Thanks for your offer of $${amt} for ${title}${sizeBit}. We can't quite do that price, but here's our COUNTEROFFER: $${ctr}.\n\nIf that works for you, pay for your pair here:\n${payUrl}\n\nTotal at checkout: $${ctr} + $9.00 shipping. Prefer free pickup in Hereford, TX? Reply to this email BEFORE paying and we'll set it up.\nYour offer code: ${code} — you can also pay right on the product page (${productUrl}) with your email and this code, under "I already sent an offer".\nThis counteroffer expires in 96 hours (4 days). Doesn't work? You can accept it, decline it, or counter back from the product page, under "I already sent an offer", with your email and your code.\n\nThank you!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`;
     const html = emailShell(o.lang === 'es'
       ? `<p>¡Hola ${escHtml(o.name)}! Gracias por tu oferta de <strong>$${amt}</strong> por <strong>${escHtml(title)}</strong>${escHtml(sizeBit)}. No llegamos a ese precio, pero te hacemos una <strong>contraoferta: $${ctr}</strong>.</p><p style="font-size:18px"><a href="${payUrl}"><strong>👉 Pagar mi par — $${ctr}</strong></a></p><p>Total al pagar: $${ctr} + $9.00 de envío. ¿Prefieres recoger gratis en Hereford, TX? Respóndenos a este correo <strong>antes</strong> de pagar.</p><p>Tu código de oferta: <strong>${code}</strong> — también puedes pagar directo en <a href="${productUrl}">la página del producto</a>, en «Ya mandé una oferta». ¿No te sirve? Mándanos otra oferta desde ahí.</p>`
       : `<p>Hi ${escHtml(o.name)}! Thanks for your offer of <strong>$${amt}</strong> for <strong>${escHtml(title)}</strong>${escHtml(sizeBit)}. We can't quite do that price, but here's our <strong>counteroffer: $${ctr}</strong>.</p><p style="font-size:18px"><a href="${payUrl}"><strong>👉 Pay for my pair — $${ctr}</strong></a></p><p>Total at checkout: $${ctr} + $9.00 shipping. Prefer free pickup in Hereford, TX? Reply to this email <strong>before</strong> paying.</p><p>Your offer code: <strong>${code}</strong> — you can also pay right on <a href="${productUrl}">the product page</a>, under "I already sent an offer". Doesn't work? Send us another offer from there.</p>`);
@@ -1948,6 +2004,7 @@ app.post('/api/offers/redeem', async (req, res) => {
     const o = db.prepare('SELECT * FROM offers WHERE lower(email) = ? AND upper(pay_code) = ? ORDER BY id DESC').get(email, code);
     if (!o) return res.status(404).json({ ok: false, error: 'not_found' });
     if (o.status === 'paid') return res.status(400).json({ ok: false, error: 'paid' });
+    if (offerStatus(o) === 'expired') return res.status(400).json({ ok: false, error: 'expired' });
     if (o.status !== 'accepted' && o.status !== 'countered')
       return res.status(400).json({ ok: false, error: 'not_ready' });
     const p = byId.get(String(o.product_id));
@@ -1997,6 +2054,138 @@ app.post('/api/offers/redeem', async (req, res) => {
   }
 });
 
+// ---------- Buyer side of the thread (eBay-style, Maria 2026-11-28) ----------
+// The buyer follows and answers the negotiation from the product page with
+// email + offer code — no account, no email-link hunting. Paying happens
+// with an embedded Stripe checkout mounted on the store page itself.
+
+// Public: view my offer thread.
+app.post('/api/offers/status', async (req, res) => {
+  try {
+    if (!offerActRateOk(req.ip || 'unknown')) return res.status(429).json({ ok: false, error: 'rate' });
+    const b = req.body || {};
+    const email = String(b.email || '').trim().toLowerCase().slice(0, 160);
+    const code = String(b.code || '').trim().toUpperCase().slice(0, 12);
+    const o = offerByCreds(email, code);
+    if (!o) return res.status(404).json({ ok: false, error: 'not_found' });
+    res.json(offerPublicView(o));
+  } catch (e) { res.status(500).json({ ok: false, error: 'server' }); }
+});
+
+// Buyer accepts the seller's counteroffer (final_amount stands; then pays).
+app.post('/api/offers/:id/buyer-accept', async (req, res) => {
+  try {
+    if (!offerActRateOk(req.ip || 'unknown')) return res.status(429).json({ ok: false, error: 'rate' });
+    const o = offerAuth(req);
+    if (!o) return res.status(404).json({ ok: false, error: 'not_found' });
+    if (offerStatus(o) === 'expired') return res.status(400).json({ ok: false, error: 'expired' });
+    if (o.status !== 'countered') return res.status(400).json({ ok: false, error: 'not_ready' });
+    db.prepare("UPDATE offers SET status = 'accepted', expires_at = NULL WHERE id = ?").run(o.id);
+    o.status = 'accepted';
+    await offerAlertOwners(`✅ El cliente ACEPTÓ tu contraoferta de $${Number(o.final_amount).toFixed(2)}`,
+      `El cliente ${o.name} (${o.email}) aceptó tu contraoferta de $${Number(o.final_amount).toFixed(2)} por ${o.product_title || o.product_id}${o.size ? ` (talla ${o.size})` : ''}.\nQueda pendiente que complete el pago en la página.`);
+    res.json(offerPublicView(o));
+  } catch (e) { console.error('buyer-accept failed:', e.message); res.status(500).json({ ok: false, error: 'server' }); }
+});
+
+// Buyer declines the counteroffer, or retracts a still-pending offer.
+app.post('/api/offers/:id/buyer-decline', async (req, res) => {
+  try {
+    if (!offerActRateOk(req.ip || 'unknown')) return res.status(429).json({ ok: false, error: 'rate' });
+    const o = offerAuth(req);
+    if (!o) return res.status(404).json({ ok: false, error: 'not_found' });
+    if (o.status !== 'countered' && o.status !== 'new') return res.status(400).json({ ok: false, error: 'not_ready' });
+    db.prepare("UPDATE offers SET status = 'declined', expires_at = NULL WHERE id = ?").run(o.id);
+    o.status = 'declined';
+    await offerAlertOwners(`El cliente cerró su oferta por ${o.product_title || o.product_id}`,
+      `El cliente ${o.name} (${o.email}) ${o.final_amount ? 'rechazó tu contraoferta' : 'retiró su oferta'} por ${o.product_title || o.product_id}${o.size ? ` (talla ${o.size})` : ''}. Su oferta era de $${Number(o.amount).toFixed(2)}.`);
+    res.json(offerPublicView(o));
+  } catch (e) { console.error('buyer-decline failed:', e.message); res.status(500).json({ ok: false, error: 'server' }); }
+});
+
+// Buyer counters back: a new round starts, the seller has 24h again.
+app.post('/api/offers/:id/buyer-counter', async (req, res) => {
+  try {
+    if (!offerActRateOk(req.ip || 'unknown')) return res.status(429).json({ ok: false, error: 'rate' });
+    const o = offerAuth(req);
+    if (!o) return res.status(404).json({ ok: false, error: 'not_found' });
+    if (offerStatus(o) === 'expired') return res.status(400).json({ ok: false, error: 'expired' });
+    if (o.status !== 'countered') return res.status(400).json({ ok: false, error: 'not_ready' });
+    if ((o.round || 1) >= 5) return res.status(400).json({ ok: false, error: 'limit' });
+    const amount = Math.round(Number((req.body || {}).amount) * 100) / 100;
+    if (!Number.isFinite(amount) || amount <= 0)
+      return res.status(400).json({ ok: false, error: o.lang === 'es' ? 'Escribe el monto de tu nueva oferta.' : 'Enter your new offer amount.' });
+    if (o.final_amount != null && amount >= Number(o.final_amount))
+      return res.status(400).json({ ok: false, error: o.lang === 'es' ? 'Tu nueva oferta debe ser menor que nuestra contraoferta.' : 'Your new offer must be lower than our counteroffer.' });
+    const prevCounter = o.final_amount;
+    const newRound = (o.round || 1) + 1;
+    db.prepare("UPDATE offers SET amount = ?, final_amount = NULL, status = 'new', round = ?, expires_at = ? WHERE id = ?")
+      .run(amount, newRound, offerExpiresAt(H24), o.id);
+    o.amount = amount; o.final_amount = null; o.status = 'new'; o.round = newRound; o.expires_at = offerExpiresAt(H24);
+    await offerAlertOwners(`↩️ Nueva contraoferta del cliente: $${amount.toFixed(2)} por ${o.product_title || o.product_id}`,
+      `El cliente ${o.name} (${o.email}) respondió a tu contraoferta de $${Number(prevCounter).toFixed(2)} con una nueva oferta: $${amount.toFixed(2)} por ${o.product_title || o.product_id}${o.size ? ` (talla ${o.size})` : ''} (ronda ${newRound}).\nPrecio en tu página: $${Number(o.listed_price || 0).toFixed(2)}. Tienes 24 horas para responder en tu panel: https://andysshoesupply.com/admin`);
+    res.json(offerPublicView(o));
+  } catch (e) { console.error('buyer-counter failed:', e.message); res.status(500).json({ ok: false, error: 'server' }); }
+});
+
+// Embedded Stripe checkout for an accepted/countered offer — the customer
+// pays WITHOUT leaving the store page (Maria, 2026-11-28). Paying a
+// counteroffer counts as accepting it, exactly like eBay. The existing
+// webhook (metadata source 'offer') closes the order on completion.
+app.post('/api/offers/:id/embedded-session', async (req, res) => {
+  try {
+    if (!offerActRateOk(req.ip || 'unknown')) return res.status(429).json({ ok: false, error: 'rate' });
+    const o = offerAuth(req);
+    if (!o) return res.status(404).json({ ok: false, error: 'not_found' });
+    if (o.status === 'paid') return res.status(400).json({ ok: false, error: 'paid' });
+    if (offerStatus(o) === 'expired') return res.status(400).json({ ok: false, error: 'expired' });
+    if (o.status !== 'accepted' && o.status !== 'countered')
+      return res.status(400).json({ ok: false, error: 'not_ready' });
+    const p = byId.get(String(o.product_id));
+    if (!p) return res.status(400).json({ ok: false, error: 'gone' });
+    if (Array.isArray(p.variants) && p.variants.length && o.size) {
+      const v = p.variants.find(vv => String(vv.size) === String(o.size));
+      if (v && Number(v.qty || 0) < 1) return res.status(400).json({ ok: false, error: 'sold_out' });
+    }
+    if (invQty(o.product_id) < 1) return res.status(400).json({ ok: false, error: 'sold_out' });
+    const amountCents = Math.round(Number(o.final_amount ?? o.amount) * 100);
+    if (!(amountCents > 0)) return res.status(400).json({ ok: false, error: 'bad_amount' });
+    const session = await stripe().checkout.sessions.create({
+      mode: 'payment',
+      ui_mode: 'embedded',
+      redirect_on_completion: 'never',
+      return_url: `https://andysshoesupply.com/p/${encodeURIComponent(o.product_id)}/?offer=paid`,
+      line_items: [{
+        price_data: {
+          currency: 'usd',
+          unit_amount: amountCents,
+          product_data: { name: (String(p.title || o.product_id).slice(0, 120) + (o.size ? ` — Size ${o.size}` : '')) },
+        },
+        quantity: 1,
+      }],
+      customer_email: o.email || undefined,
+      automatic_tax: { enabled: true },
+      shipping_address_collection: { allowed_countries: ['US'] },
+      shipping_options: [{
+        shipping_rate_data: {
+          type: 'fixed_amount',
+          fixed_amount: { amount: SHIPPING_FLAT_CENTS, currency: 'usd' },
+          display_name: 'USPS Ground Advantage — flat rate',
+        },
+      }],
+      metadata: {
+        source: 'offer',
+        offer_id: String(o.id),
+        items: JSON.stringify([{ id: String(o.product_id), ...(o.size ? { size: o.size } : {}) }]),
+        fulfillment: 'shipping',
+        buyer_email: String(o.email || '').slice(0, 120),
+        buyer_name: String(o.name || '').slice(0, 80),
+      },
+    }, { idempotencyKey: crypto.randomUUID() });
+    res.json({ ok: true, clientSecret: session.client_secret });
+  } catch (e) { console.error('embedded-session failed:', e.message); res.status(500).json({ ok: false, error: 'server' }); }
+});
+
 // Public: the customer's personal pay link from the acceptance email.
 // Validates the token + accepted status + live stock, then opens a Stripe
 // Checkout session at the agreed amount and redirects to it.
@@ -2010,6 +2199,8 @@ app.get('/api/offers/:id/pay', async (req, res) => {
       return fail(es ? 'Este enlace de pago no es válido. Revisa el correo más reciente que te mandamos.' : 'This payment link is not valid. Please check the latest email we sent you.');
     if (o.status === 'paid')
       return fail(es ? '¡Esta oferta ya se pagó! Si tienes dudas, respóndenos al correo.' : 'This offer was already paid! If you have questions, just reply to our email.');
+    if (offerStatus(o) === 'expired')
+      return fail(es ? 'Esta oferta ya venció. Mándanos una oferta nueva desde la página del producto.' : 'This offer has expired. Send us a new offer from the product page.');
     if (o.status !== 'accepted' && o.status !== 'countered')
       return fail(es ? 'Esta oferta todavía no tiene respuesta. Te avisamos por correo cuando la revisemos.' : 'This offer has no answer yet. We will email you when we review it.');
     const p = byId.get(String(o.product_id));
