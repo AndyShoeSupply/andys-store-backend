@@ -240,9 +240,16 @@ try {
     console.log('migration: reviews.review_token column added');
   }
 } catch (e) { console.warn('migration reviews columns skipped:', e.message); }
-// Seed inventory from catalog quantities (only for ids not already tracked)
+// Reconcile inventory with the catalog on every startup (changed 2026-11-29:
+// the old INSERT OR IGNORE seed froze each product's quantity at whatever the
+// catalog said the FIRST time it was seen, so later catalog corrections never
+// reached checkout — e.g. a Converse corrected 1 -> 4 from live eBay still
+// sold as "Sold out" above qty 1. The catalog is the sync-maintained stock
+// truth, so tracked quantities follow it; the webhook still decrements
+// inventory between deploys as store orders come in.)
 {
-  const ins = db.prepare('INSERT OR IGNORE INTO inventory (product_id, qty) VALUES (?, ?)');
+  const ins = db.prepare(`INSERT INTO inventory (product_id, qty) VALUES (?, ?)
+    ON CONFLICT(product_id) DO UPDATE SET qty = excluded.qty`);
   for (const p of CATALOG) {
     const id = String(p.id || p.itemId);
     const q = Number(p.quantity ?? p.qty ?? 1);
