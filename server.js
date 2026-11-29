@@ -319,7 +319,8 @@ db.exec(`CREATE TABLE IF NOT EXISTS offers (
   lang TEXT,
   status TEXT NOT NULL DEFAULT 'new',
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
-)`); // Maria 2026-11-28: customer offers «Manda tu oferta» — a visitor names their price on a product; owners are emailed instantly
+)`); // Maria 2026-11-28: customer offers
+try { db.exec(`ALTER TABLE offers ADD COLUMN pay_token TEXT`); } catch {} // offer accept/pay flow (2026-11-28) «Manda tu oferta» — a visitor names their price on a product; owners are emailed instantly
 function getSetting(key, fallback) {
   try {
     const row = db.prepare('SELECT value FROM settings WHERE key = ?').get(key);
@@ -1817,6 +1818,131 @@ app.delete('/api/admin/offers/:id', requireAdmin, (req, res) => {
   res.json({ ok: true, deleted: Number(info.changes) });
 });
 
+// ---------- Offer accept -> customer pays (Maria, 2026-11-28) ----------
+// Maria asked the missing half of the offers system: «cuando me mande la
+// oferta cómo la acepto y cuando la acepto cómo la paga el cliente». She
+// taps Aceptar in /admin; the customer gets an email with a personal pay
+// link; the link creates a normal Stripe Checkout session at the AGREED
+// amount (+ flat $9.00 shipping) whose metadata carries offer_id, so the
+// existing webhook records the order, decrements inventory, buys the
+// label and flips the offer to 'paid'. Nothing is auto-accepted.
+app.post('/api/admin/offers/:id/accept', requireAdmin, async (req, res) => {
+  try {
+    const id = Number(req.params.id) || 0;
+    const o = db.prepare('SELECT * FROM offers WHERE id = ?').get(id);
+    if (!o) return res.status(404).json({ ok: false, error: 'Offer not found.' });
+    if (o.status === 'paid') return res.status(400).json({ ok: false, error: 'Offer already paid.' });
+    const token = o.pay_token || crypto.randomBytes(24).toString('hex');
+    db.prepare("UPDATE offers SET status = 'accepted', pay_token = ? WHERE id = ?").run(token, id);
+    const payUrl = `https://andys-store-backend.onrender.com/api/offers/${id}/pay?token=${token}`;
+    const amt = Number(o.amount).toFixed(2);
+    const title = o.product_title || o.product_id;
+    const sizeBit = o.size ? (o.lang === 'es' ? ` (talla ${o.size})` : ` (size ${o.size})`) : '';
+    const text = o.lang === 'es'
+      ? `¡Hola ${o.name}! ¡ACEPTAMOS tu oferta de $${amt} por ${title}${sizeBit}!\n\nPaga tu par aquí:\n${payUrl}\n\nTotal al pagar: $${amt} + $9.00 de envío. ¿Prefieres recoger gratis en Hereford, TX? Respóndenos a este correo ANTES de pagar y te lo ajustamos.\nOjo: el par sigue a la venta hasta que se complete el pago; si alguien más lo compra primero, te avisamos.\n\n¡Gracias!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`
+      : `Hi ${o.name}! We ACCEPTED your offer of $${amt} for ${title}${sizeBit}!\n\nPay for your pair here:\n${payUrl}\n\nTotal at checkout: $${amt} + $9.00 shipping. Prefer free pickup in Hereford, TX? Reply to this email BEFORE paying and we'll set it up.\nNote: the pair stays listed until payment is completed; if someone else buys it first, we'll let you know.\n\nThank you!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`;
+    const html = emailShell(o.lang === 'es'
+      ? `<p>¡Hola ${escHtml(o.name)}! <strong>¡ACEPTAMOS tu oferta de $${amt}</strong> por <strong>${escHtml(title)}</strong>${escHtml(sizeBit)}.</p><p style="font-size:18px"><a href="${payUrl}"><strong>👉 Pagar mi par — $${amt}</strong></a></p><p>Total al pagar: $${amt} + $9.00 de envío. ¿Prefieres recoger gratis en Hereford, TX? Respóndenos a este correo <strong>antes</strong> de pagar y te lo ajustamos.</p><p>El par sigue a la venta hasta que se complete el pago.</p>`
+      : `<p>Hi ${escHtml(o.name)}! <strong>We ACCEPTED your offer of $${amt}</strong> for <strong>${escHtml(title)}</strong>${escHtml(sizeBit)}.</p><p style="font-size:18px"><a href="${payUrl}"><strong>👉 Pay for my pair — $${amt}</strong></a></p><p>Total at checkout: $${amt} + $9.00 shipping. Prefer free pickup in Hereford, TX? Reply to this email <strong>before</strong> paying and we'll set it up.</p><p>The pair stays listed until payment is completed.</p>`);
+    await sendEmail({ to: o.email, subject: o.lang === 'es' ? `✅ ¡Aceptamos tu oferta de $${amt}! Paga aquí tu par` : `✅ We accepted your $${amt} offer! Pay for your pair here`, html, text });
+    res.json({ ok: true, payUrl });
+  } catch (e) {
+    console.error('offer accept failed:', e.message);
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+// Admin: reject an offer — the customer gets a polite no (their language).
+app.post('/api/admin/offers/:id/reject', requireAdmin, async (req, res) => {
+  try {
+    const id = Number(req.params.id) || 0;
+    const o = db.prepare('SELECT * FROM offers WHERE id = ?').get(id);
+    if (!o) return res.status(404).json({ ok: false, error: 'Offer not found.' });
+    db.prepare("UPDATE offers SET status = 'rejected' WHERE id = ?").run(id);
+    const amt = Number(o.amount).toFixed(2);
+    const listed = o.listed_price != null ? Number(o.listed_price).toFixed(2) : null;
+    const title = o.product_title || o.product_id;
+    const productUrl = `https://andysshoesupply.com/p/${encodeURIComponent(o.product_id)}/`;
+    const text = o.lang === 'es'
+      ? `Hola ${o.name}, gracias por tu oferta de $${amt} por ${title}. Esta vez no la podemos aceptar${listed ? `; el precio en la página es $${listed}` : ''}. Si quieres, mándanos otra oferta o compra el par directo aquí: ${productUrl}\n\n¡Gracias por pensar en nosotros!\n— Andy's Shoe Supply · Hereford, TX`
+      : `Hi ${o.name}, thanks for your offer of $${amt} for ${title}. We can't accept that one this time${listed ? `; the listed price on our site is $${listed}` : ''}. You're welcome to send another offer, or grab the pair right away here: ${productUrl}\n\nThanks for thinking of us!\n— Andy's Shoe Supply · Hereford, TX`;
+    const html = emailShell(o.lang === 'es'
+      ? `<p>Hola ${escHtml(o.name)}, gracias por tu oferta de <strong>$${amt}</strong> por <strong>${escHtml(title)}</strong>. Esta vez no la podemos aceptar${listed ? `; el precio en la página es <strong>$${listed}</strong>` : ''}.</p><p>Si quieres, mándanos otra oferta o <a href="${productUrl}">compra el par directo aquí</a>.</p><p>¡Gracias por pensar en nosotros!</p>`
+      : `<p>Hi ${escHtml(o.name)}, thanks for your offer of <strong>$${amt}</strong> for <strong>${escHtml(title)}</strong>. We can't accept that one this time${listed ? `; the listed price on our site is <strong>$${listed}</strong>` : ''}.</p><p>You're welcome to send another offer, or <a href="${productUrl}">grab the pair right away here</a>.</p><p>Thanks for thinking of us!</p>`);
+    sendEmail({ to: o.email, subject: o.lang === 'es' ? 'Sobre tu oferta — Andy\'s Shoe Supply' : 'About your offer — Andy\'s Shoe Supply', html, text })
+      .catch(e => console.error('offer reject email failed:', e.message));
+    res.json({ ok: true });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+// Public: the customer's personal pay link from the acceptance email.
+// Validates the token + accepted status + live stock, then opens a Stripe
+// Checkout session at the agreed amount and redirects to it.
+app.get('/api/offers/:id/pay', async (req, res) => {
+  const id = Number(req.params.id) || 0;
+  const o = db.prepare('SELECT * FROM offers WHERE id = ?').get(id);
+  const es = o && o.lang === 'es';
+  const fail = (msg) => res.status(400).send(`<!doctype html><html><head><meta charset="utf-8"><title>Andy's Shoe Supply</title></head><body style="font-family:system-ui;background:#111;color:#f5f5f5;text-align:center;padding:48px 20px"><h2>Andy's Shoe Supply</h2><p>${msg}</p><p><a style="color:#ffd34d" href="https://andysshoesupply.com/">${es ? 'Ir a la tienda' : 'Go to the store'}</a></p></body></html>`);
+  try {
+    if (!o || !o.pay_token || String(req.query.token || '') !== o.pay_token)
+      return fail(es ? 'Este enlace de pago no es válido. Revisa el correo más reciente que te mandamos.' : 'This payment link is not valid. Please check the latest email we sent you.');
+    if (o.status === 'paid')
+      return fail(es ? '¡Esta oferta ya se pagó! Si tienes dudas, respóndenos al correo.' : 'This offer was already paid! If you have questions, just reply to our email.');
+    if (o.status !== 'accepted')
+      return fail(es ? 'Esta oferta todavía no está aceptada. Te avisamos por correo cuando la revisemos.' : 'This offer has not been accepted yet. We will email you when we review it.');
+    const p = byId.get(String(o.product_id));
+    if (!p)
+      return fail(es ? 'Lo sentimos, este par ya no está disponible.' : 'Sorry, this pair is no longer available.');
+    if (Array.isArray(p.variants) && p.variants.length && o.size) {
+      const v = p.variants.find(vv => String(vv.size) === String(o.size));
+      if (v && Number(v.qty || 0) < 1)
+        return fail(es ? 'Lo sentimos, esa talla se acaba de vender.' : 'Sorry, that size just sold out.');
+    }
+    if (invQty(o.product_id) < 1)
+      return fail(es ? 'Lo sentimos, este par se acaba de vender.' : 'Sorry, this pair just sold out.');
+    const amountCents = Math.round(Number(o.amount) * 100);
+    if (!(amountCents > 0))
+      return fail(es ? 'El monto de la oferta no es válido.' : 'The offer amount is not valid.');
+    const session = await stripe().checkout.sessions.create({
+      mode: 'payment',
+      line_items: [{
+        price_data: {
+          currency: 'usd',
+          unit_amount: amountCents,
+          product_data: { name: (String(p.title || o.product_id).slice(0, 120) + (o.size ? ` — Size ${o.size}` : '')) },
+        },
+        quantity: 1,
+      }],
+      success_url: 'https://andysshoesupply.com/?paid=1&cs={CHECKOUT_SESSION_ID}',
+      cancel_url: `https://andysshoesupply.com/p/${encodeURIComponent(o.product_id)}/`,
+      customer_email: o.email || undefined,
+      automatic_tax: { enabled: true },
+      shipping_address_collection: { allowed_countries: ['US'] },
+      shipping_options: [{
+        shipping_rate_data: {
+          type: 'fixed_amount',
+          fixed_amount: { amount: SHIPPING_FLAT_CENTS, currency: 'usd' },
+          display_name: 'USPS Ground Advantage — flat rate',
+        },
+      }],
+      metadata: {
+        source: 'offer',
+        offer_id: String(o.id),
+        items: JSON.stringify([{ id: String(o.product_id), ...(o.size ? { size: o.size } : {}) }]),
+        fulfillment: 'shipping',
+        buyer_email: String(o.email || '').slice(0, 120),
+        buyer_name: String(o.name || '').slice(0, 80),
+      },
+    }, { idempotencyKey: crypto.randomUUID() });
+    res.redirect(303, session.url);
+  } catch (e) {
+    console.error('offer pay failed:', e.message);
+    fail(es ? 'Algo salió mal abriendo el pago. Respóndenos al correo y te ayudamos.' : 'Something went wrong opening the payment. Reply to our email and we will help.');
+  }
+});
+
 // Validate + group raw cart entries [{id, size?, qty?}] against the catalog.
 // Accepts the legacy "id__size_6" id form as well (size split out of the id).
 function resolveCartLines(rawItems) {
@@ -2149,6 +2275,10 @@ async function onStripeWebhook(req, res) {
         const baseId = String(it.id).split('__size_')[0];
         const q = Number(it.qty) > 0 ? Number(it.qty) : 1;
         db.prepare('UPDATE inventory SET qty = MAX(0, qty - ?) WHERE product_id = ?').run(q, baseId);
+      }
+      // Offer payments (source 'offer'): mark the accepted offer as paid.
+      if (s.metadata.offer_id) {
+        try { db.prepare("UPDATE offers SET status = 'paid' WHERE id = ?").run(Number(s.metadata.offer_id) || 0); } catch {}
       }
       // Shipping address: Payment Links collect it via shipping_address_collection.
       const sh = s.shipping_details || {};

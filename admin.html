@@ -112,6 +112,15 @@
     </div>
     <div class="status" id="subsBox"><div><b>Suscriptores</b><span id="subsCount">…</span></div></div>
     <div id="subsList"></div>
+    <div class="editbox" id="promoBox">
+      <h3>📧 Correo promocional a suscriptores</h3>
+      <p class="hint">Se envía a todos los suscriptores (sin las cuentas de la casa) y te llega tu copia de revisión. Los productos elegidos se muestran con foto y precio.</p>
+      <input type="text" id="promoSubject" placeholder="Asunto del correo" autocomplete="off">
+      <textarea id="promoText" rows="5" placeholder="Texto del correo" style="width:100%;margin-top:8px"></textarea>
+      <input type="text" id="promoIds" placeholder="IDs de productos (separados por coma, hasta 12)" autocomplete="off" style="margin-top:8px">
+      <button class="btn" id="promoSendBtn" style="margin-top:10px">Enviar promo</button>
+      <div id="promoResult" style="margin-top:8px"></div>
+    </div>
     <div class="status" id="visitsBox" style="display:block"><h3 style="font-size:.9rem;margin-bottom:8px">👀 Visitas</h3><div>Cargando…</div><div class="visit-optout"><span class="visit-optout-label">No contar mis visitas en este dispositivo</span><button type="button" class="visit-toggle" id="visitOptout" aria-pressed="false">Desactivado</button></div></div>
     <div id="editBox" class="editbox">
       <h3>Editar tienda</h3>
@@ -488,6 +497,21 @@ $('#orders').addEventListener('click', async e=>{
     loadOrders();
   }catch(err){ showErr('Error: '+err.message); btn.disabled=false; if(btn.dataset.act==='buy') btn.textContent='Comprar etiqueta'; }
 });
+
+$('#promoSendBtn').onclick = async ()=>{
+  const subject = $('#promoSubject').value.trim();
+  const text = $('#promoText').value.trim();
+  const productIds = $('#promoIds').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,12);
+  const out = $('#promoResult');
+  if(!subject || !text){ out.textContent = 'Falta el asunto o el texto.'; return; }
+  if(!confirm('¿Enviar esta promo a todos los suscriptores?')) return;
+  const btn = $('#promoSendBtn'); btn.disabled = true; btn.textContent = 'Enviando…';
+  try{
+    const r = await api('/api/admin/send-promo',{method:'POST',body:JSON.stringify({subject,text,productIds})});
+    out.textContent = '✅ Resultado: ' + JSON.stringify(r);
+  }catch(err){ out.textContent = 'Error: ' + err.message; }
+  btn.disabled = false; btn.textContent = 'Enviar promo';
+};
 
 if(token){ $('#pw').value = token; $('#loginBtn').click(); } else { $('#pw').focus(); }
 </script>
