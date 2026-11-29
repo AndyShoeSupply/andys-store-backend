@@ -1835,14 +1835,14 @@ app.post('/api/offers', async (req, res) => {
     const productUrl = `https://andysshoesupply.com/p/${encodeURIComponent(productId)}/`;
     const house = isHouseEmail(email);
     if (!house) {
-      const text = `¡Nueva oferta en tu página!\n\nProducto: ${title}${size ? `\nTalla: ${size}` : ''}\nPrecio en tu página: $${listed.toFixed(2)}\nOFERTA DEL CLIENTE: $${amount.toFixed(2)}${pct != null ? ` (${pct}% menos)` : ''}\n\nCliente: ${name}\nCorreo: ${email}${phone ? `\nTeléfono: ${phone}` : ''}${message ? `\nMensaje: ${message}` : ''}\n\nRespóndele directo a su correo (${email}).\nVer el producto: ${productUrl}\nTodas las ofertas: https://andysshoesupply.com/admin\n— Andy's Shoe Supply`;
+      const text = `¡Nueva oferta en tu página!\n\nProducto: ${title}${size ? `\nTalla: ${size}` : ''}\nPrecio en tu página: $${listed.toFixed(2)}\nOFERTA DEL CLIENTE: $${amount.toFixed(2)}${pct != null ? ` (${pct}% menos)` : ''}\n\nCliente: ${name}\nCorreo: ${email}${phone ? `\nTeléfono: ${phone}` : ''}${message ? `\nMensaje: ${message}` : ''}\n\nRespóndele directo a su correo (${email}).\nVer el producto: ${productUrl}\nTodas las ofertas: https://andysshoesupply.com/ofertas\n— Andy's Shoe Supply`;
       const html = emailShell(
         '<p><strong>¡Nueva oferta en tu página!</strong></p>'
         + `<p><strong>Producto:</strong> ${escHtml(title)}${size ? `<br><strong>Talla:</strong> ${escHtml(size)}` : ''}</p>`
         + `<p>Precio en tu página: $${listed.toFixed(2)}<br><strong style="font-size:20px">Oferta del cliente: $${amount.toFixed(2)}</strong>${pct != null ? ` (${pct}% menos)` : ''}</p>`
         + `<p><strong>Cliente:</strong> ${escHtml(name)}<br><strong>Correo:</strong> <a href="mailto:${escHtml(email)}">${escHtml(email)}</a>${phone ? `<br><strong>Teléfono:</strong> ${escHtml(phone)}` : ''}${message ? `<br><strong>Mensaje:</strong> ${escHtml(message)}` : ''}</p>`
         + `<p>Respóndele directo a su correo.</p>`
-        + `<p><a href="${productUrl}">Ver el producto</a> · <a href="https://andysshoesupply.com/admin">Ver todas las ofertas en tu panel</a></p>`
+        + `<p><a href="${productUrl}">Ver el producto</a> · <a href="https://andysshoesupply.com/ofertas">Ver todas las ofertas</a></p>`
       );
       Promise.all(OFFER_ALERT_EMAILS.map(to =>
         sendEmail({ to, subject: `💰 Nueva oferta: $${amount.toFixed(2)} por ${title.slice(0, 60)}`, html, text })))
@@ -2123,7 +2123,7 @@ app.post('/api/offers/:id/buyer-counter', async (req, res) => {
       .run(amount, newRound, offerExpiresAt(H24), o.id);
     o.amount = amount; o.final_amount = null; o.status = 'new'; o.round = newRound; o.expires_at = offerExpiresAt(H24);
     await offerAlertOwners(`↩️ Nueva contraoferta del cliente: $${amount.toFixed(2)} por ${o.product_title || o.product_id}`,
-      `El cliente ${o.name} (${o.email}) respondió a tu contraoferta de $${Number(prevCounter).toFixed(2)} con una nueva oferta: $${amount.toFixed(2)} por ${o.product_title || o.product_id}${o.size ? ` (talla ${o.size})` : ''} (ronda ${newRound}).\nPrecio en tu página: $${Number(o.listed_price || 0).toFixed(2)}. Tienes 24 horas para responder en tu panel: https://andysshoesupply.com/admin`);
+      `El cliente ${o.name} (${o.email}) respondió a tu contraoferta de $${Number(prevCounter).toFixed(2)} con una nueva oferta: $${amount.toFixed(2)} por ${o.product_title || o.product_id}${o.size ? ` (talla ${o.size})` : ''} (ronda ${newRound}).\nPrecio en tu página: $${Number(o.listed_price || 0).toFixed(2)}. Tienes 24 horas para responder aquí: https://andysshoesupply.com/ofertas`);
     res.json(offerPublicView(o));
   } catch (e) { console.error('buyer-counter failed:', e.message); res.status(500).json({ ok: false, error: 'server' }); }
 });
