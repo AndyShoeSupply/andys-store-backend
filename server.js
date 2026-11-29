@@ -1834,7 +1834,7 @@ app.post('/api/offers', async (req, res) => {
     const pct = listed > 0 ? Math.round((1 - amount / listed) * 100) : null;
     const productUrl = `https://andysshoesupply.com/p/${encodeURIComponent(productId)}/`;
     const house = isHouseEmail(email);
-    if (!house) {
+    {
       const text = `¡Nueva oferta en tu página!\n\nProducto: ${title}${size ? `\nTalla: ${size}` : ''}\nPrecio en tu página: $${listed.toFixed(2)}\nOFERTA DEL CLIENTE: $${amount.toFixed(2)}${pct != null ? ` (${pct}% menos)` : ''}\n\nCliente: ${name}\nCorreo: ${email}${phone ? `\nTeléfono: ${phone}` : ''}${message ? `\nMensaje: ${message}` : ''}\n\nRespóndele directo a su correo (${email}).\nVer el producto: ${productUrl}\nTodas las ofertas: https://andysshoesupply.com/ofertas\n— Andy's Shoe Supply`;
       const html = emailShell(
         '<p><strong>¡Nueva oferta en tu página!</strong></p>'
@@ -1848,6 +1848,7 @@ app.post('/api/offers', async (req, res) => {
         sendEmail({ to, subject: `💰 Nueva oferta: $${amount.toFixed(2)} por ${title.slice(0, 60)}`, html, text })))
         .catch(e => console.error('offer owner email failed:', e.message));
       // Confirmation to the customer (their language), so they know it landed.
+      if (!house) {
       const cText = lang === 'es'
         ? `¡Hola ${name}! Recibimos tu oferta de $${amount.toFixed(2)} por ${title}${size ? ` (talla ${size})` : ''}. Te respondemos en menos de 24 horas a este correo.\n\nTu código de oferta: ${newCode}\nCon tu correo y este código puedes ver el estado de tu oferta, aceptar una contraoferta y pagar directo en la página del producto (${productUrl}), en «Ya mandé una oferta». ¡Gracias por tu oferta!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`
         : `Hi ${name}! We received your offer of $${amount.toFixed(2)} for ${title}${size ? ` (size ${size})` : ''}. We reply within 24 hours to this email.\n\nYour offer code: ${newCode}\nWith your email and this code you can check your offer's status, accept a counteroffer and pay right on the product page (${productUrl}), under "I already sent an offer". Thanks for your offer!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`;
@@ -1856,6 +1857,7 @@ app.post('/api/offers', async (req, res) => {
         : `<p>Hi ${escHtml(name)}! We received your offer of <strong>$${amount.toFixed(2)}</strong> for <strong>${escHtml(title)}</strong>${size ? ` (size ${escHtml(size)})` : ''}.</p><p>We'll review it and reply to this email very soon. Thanks for your offer!</p>`);
       sendEmail({ to: email, subject: lang === 'es' ? 'Recibimos tu oferta — Andy\'s Shoe Supply' : 'We received your offer — Andy\'s Shoe Supply', html: cHtml, text: cText })
         .catch(e => console.error('offer customer email failed:', e.message));
+      }
     }
     res.json({ ok: true, id: offerId });
   } catch (e) {
