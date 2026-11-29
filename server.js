@@ -2156,7 +2156,6 @@ app.post('/api/offers/:id/embedded-session', async (req, res) => {
       mode: 'payment',
       ui_mode: 'embedded',
       redirect_on_completion: 'never',
-      return_url: `https://andysshoesupply.com/p/${encodeURIComponent(o.product_id)}/?offer=paid`,
       line_items: [{
         price_data: {
           currency: 'usd',
