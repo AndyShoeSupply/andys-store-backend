@@ -1144,7 +1144,7 @@
   "url": "https://www.ebay.com/itm/398432921344",
   "brand": "Adidas",
   "department": "Kids",
-  "qty": 2,
+  "qty": 3,
   "payment_url": "https://buy.stripe.com/bJecN50ds0rzam915TdZ62h",
   "weight_lbs": 1.0,
   "weight_estimated": false,
@@ -1293,7 +1293,7 @@
   "payment_url": "https://buy.stripe.com/dRmcN5bWacah65TdSFdZ641",
   "weight_lbs": 2.0,
   "weight_estimated": false,
-  "description": "Add some fresh style to your rotation with the Crocs Classic Lined Clog, a unisex clog in a head-turning colorway. See the listing title for the exact size details. Brand new and comes with its box.",
+  "description": "Add some fresh style to your rotation with the Crocs Classic Lined Clog, a men's clog in a head-turning colorway. See the listing title for the exact size details. Brand new and comes with its box.",
   "parcel_in": {
    "l": 14,
    "w": 12,
@@ -1685,7 +1685,7 @@
   "payment_url": "https://buy.stripe.com/8x25kDd0e5LTcuhbKxdZ70C",
   "weight_lbs": 3.0,
   "weight_estimated": false,
-  "description": "Add some fresh style to your rotation with the Converse Chuck Taylor All Star High Papyrus, a unisex sneaker in a head-turning colorway. See the listing title for the exact size details. Comes brand new with its box included.",
+  "description": "Add some fresh style to your rotation with the Converse Chuck Taylor All Star High Papyrus, a women's sneaker in a head-turning colorway. See the listing title for the exact size details. Comes brand new with its box included.",
   "parcel_in": {
    "l": 14,
    "w": 12,
@@ -1861,7 +1861,7 @@
   "payment_url": "https://buy.stripe.com/9B68wPf8mgqxbqdcOBdZ629",
   "weight_lbs": 2.0,
   "weight_estimated": false,
-  "description": "Meet the Vans Sport Low – Black/White — a unisex sneaker with a clean, standout look. See the listing title for the exact size details. Comes brand new with its box included.",
+  "description": "Meet the Vans Sport Low – Black/White — a men's sneaker with a clean, standout look. See the listing title for the exact size details. Comes brand new with its box included.",
   "parcel_in": {
    "l": 12,
    "w": 10,
@@ -3080,7 +3080,7 @@
   "payment_url": "https://buy.stripe.com/5kQbJ10dsdel79XaGtdZ611",
   "weight_lbs": 3.0,
   "weight_estimated": false,
-  "description": "Meet the ASICS Gel Zaraca 5 Blue Black — a unisex sneaker with a clean, standout look. Available in 8. Brand new and comes with its box.",
+  "description": "Meet the ASICS Gel Zaraca 5 Blue Black — a men's sneaker with a clean, standout look. Available in 8. Brand new and comes with its box.",
   "parcel_in": {
    "l": 12,
    "w": 10,
@@ -3286,7 +3286,7 @@
   "payment_url": "https://buy.stripe.com/3cIbJ1e4ifmteCp4i5dZ62I",
   "weight_lbs": 2.0,
   "weight_estimated": false,
-  "description": "You can't go wrong with the Adidas Samba OG Blue Cloud White Gum Leather Sneakers, a unisex sneaker made to be worn on repeat. See the listing title for the exact size details. Comes brand new with its box included.",
+  "description": "You can't go wrong with the Adidas Samba OG Blue Cloud White Gum Leather Sneakers, a men's sneaker made to be worn on repeat. See the listing title for the exact size details. Comes brand new with its box included.",
   "parcel_in": {
    "l": 12,
    "w": 10,
@@ -3473,7 +3473,7 @@
   "payment_url": "https://buy.stripe.com/9B67sL7FU3DLam9bKxdZ62Z",
   "weight_lbs": 2.0,
   "weight_estimated": false,
-  "description": "You can't go wrong with the Vans Authentic Navy, a unisex sneaker made to be worn on repeat. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
+  "description": "You can't go wrong with the Vans Authentic Navy, a men's sneaker made to be worn on repeat. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
    "w": 8,
@@ -3533,7 +3533,7 @@
   "payment_url": "https://buy.stripe.com/6oU28r2lA7U179XeWJdZ62T",
   "weight_lbs": 2.0,
   "weight_estimated": false,
-  "description": "Add some fresh style to your rotation with the Vans Knu Skool, a unisex sneaker in a head-turning colorway. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
+  "description": "Add some fresh style to your rotation with the Vans Knu Skool, a men's sneaker in a head-turning colorway. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
    "w": 8,
@@ -3562,7 +3562,7 @@
   "payment_url": "https://buy.stripe.com/7sY7sL2lA8Y551PdSFdZ621",
   "weight_lbs": 1.0,
   "weight_estimated": false,
-  "description": "Add some fresh style to your rotation with the Vans Sk8- High Black White, a unisex sneaker in a head-turning colorway. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
+  "description": "Add some fresh style to your rotation with the Vans Sk8- High Black White, a men's sneaker in a head-turning colorway. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
    "w": 10,
@@ -3796,11 +3796,11 @@
   "url": "https://www.ebay.com/itm/398402421865",
   "brand": "Other",
   "department": "Women",
-  "qty": 1,
+  "qty": 2,
   "payment_url": "https://buy.stripe.com/eVq7sL1hw7U13XL01PdZ70B",
   "weight_lbs": 3.0,
   "weight_estimated": false,
-  "description": "Meet the Chuck Taylor All Star Classic High Top — a unisex sneaker with a clean, standout look. See the listing title for the exact size details. Comes brand new with its box included.",
+  "description": "Meet the Chuck Taylor All Star Classic High Top — a women's sneaker with a clean, standout look. See the listing title for the exact size details. Comes brand new with its box included.",
   "parcel_in": {
    "l": 14,
    "w": 12,
@@ -3888,7 +3888,7 @@
   "payment_url": "https://buy.stripe.com/3cI4gz7FUa29cuhbKxdZ70D",
   "weight_lbs": 2.0,
   "weight_estimated": false,
-  "description": "Meet the Converse Chuck Taylor All Star Canvas High Top White — a unisex sneaker with a clean, standout look. Sized at 7.5. Comes brand new with its box included.",
+  "description": "Meet the Converse Chuck Taylor All Star Canvas High Top White — a women's sneaker with a clean, standout look. Women US 7.5 / Men US 5.5. Comes brand new with its box included.",
   "parcel_in": {
    "l": 14,
    "w": 10,
@@ -3913,11 +3913,11 @@
   "url": "https://www.ebay.com/itm/398392060887",
   "brand": "Converse",
   "department": "Unisex",
-  "qty": 1,
+  "qty": 4,
   "payment_url": "https://buy.stripe.com/cNi14ne4ifmtcuh4i5dZ70T",
   "weight_lbs": 2.0,
   "weight_estimated": false,
-  "description": "The Converse Chuck Taylor All Star Canvas High Top White is a go-to unisex sneaker that goes with just about anything. This pair is a 7. Brand new and comes with its box.",
+  "description": "The Converse Chuck Taylor All Star Canvas High Top White is a go-to women's sneaker that goes with just about anything. This pair is a Women US 7 / Men US 5. Brand new and comes with its box.",
   "parcel_in": {
    "l": 14,
    "w": 12,
@@ -4125,7 +4125,7 @@
   "payment_url": "https://buy.stripe.com/28E6oHf8m5LT9i501PdZ624",
   "weight_lbs": 2.0,
   "weight_estimated": false,
-  "description": "Meet the Vans Knu Skool — a unisex sneaker with a clean, standout look. See the listing title for the exact size details. Brand new and comes with its box.",
+  "description": "Meet the Vans Knu Skool — a men's sneaker with a clean, standout look. See the listing title for the exact size details. Brand new and comes with its box.",
   "parcel_in": {
    "l": 12,
    "w": 8,
@@ -4214,7 +4214,7 @@
   "payment_url": "https://buy.stripe.com/dRmeVd0ds2zHeCp29XdZ635",
   "weight_lbs": 2.0,
   "weight_estimated": false,
-  "description": "Add some fresh style to your rotation with the Adidas Handball Spezial, a unisex sneaker in a head-turning colorway. See the listing title for the exact size details. Ships brand new in its box.",
+  "description": "Add some fresh style to your rotation with the Adidas Handball Spezial, a men's sneaker in a head-turning colorway. See the listing title for the exact size details. Ships brand new in its box.",
   "parcel_in": {
    "l": 12,
    "w": 8,
@@ -4683,7 +4683,7 @@
   "payment_url": "https://buy.stripe.com/aFa8wPe4i6PXdyl5m9dZ620",
   "weight_lbs": 3.0,
   "weight_estimated": false,
-  "description": "Meet the Vans Old Skool Navy — a unisex sneaker with a clean, standout look. Available in 9.5. Ships brand new in its box.",
+  "description": "Meet the Vans Old Skool Navy — a men's sneaker with a clean, standout look. Available in 9.5. Ships brand new in its box.",
   "parcel_in": {
    "l": 12,
    "w": 10,
@@ -4913,7 +4913,7 @@
   "payment_url": "https://buy.stripe.com/aFa8wP7FUeip3XL29XdZ63t",
   "weight_lbs": 2.0,
   "weight_estimated": false,
-  "description": "The Adidas Samba XLG Wonder White Ash Blue is a go-to unisex sneaker that goes with just about anything. See the listing title for the exact size details. Comes brand new with its box included.",
+  "description": "The Adidas Samba XLG Wonder White Ash Blue is a go-to men's sneaker that goes with just about anything. See the listing title for the exact size details. Comes brand new with its box included.",
   "parcel_in": {
    "l": 12,
    "w": 8,
@@ -5001,7 +5001,7 @@
   "payment_url": "https://buy.stripe.com/00w5kDf8mcah3XL5m9dZ622",
   "weight_lbs": 2.0,
   "weight_estimated": false,
-  "description": "The Vans Knu-Skool Triple Black is a go-to unisex sneaker that goes with just about anything. See the listing title for the exact size details. Brand new and comes with its box.",
+  "description": "The Vans Knu-Skool Triple Black is a go-to men's sneaker that goes with just about anything. See the listing title for the exact size details. Brand new and comes with its box.",
   "parcel_in": {
    "l": 12,
    "w": 10,
@@ -5324,7 +5324,7 @@
   "url": "https://www.ebay.com/itm/398419212917",
   "brand": "Adidas",
   "department": "Women",
-  "qty": 1,
+  "qty": 2,
   "photos": [
    "https://i.ebayimg.com/images/g/EVYAAeSwLB5qpjBn/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/wMcAAeSwVCxqpjBs/s-l1600.jpg",
@@ -5357,7 +5357,7 @@
   "payment_url": "https://buy.stripe.com/7sYfZhe4ia298e1bKxdZ63B",
   "weight_lbs": 2.0,
   "weight_estimated": false,
-  "description": "Add some fresh style to your rotation with the Puma Suede Classic Mono Reptile Red, a unisex sneaker in a head-turning colorway. See the listing title for the exact size details. Brand new and comes with its box.",
+  "description": "Add some fresh style to your rotation with the Puma Suede Classic Mono Reptile Red, a men's sneaker in a head-turning colorway. See the listing title for the exact size details. Brand new and comes with its box.",
   "parcel_in": {
    "l": 12,
    "w": 8,
@@ -5516,7 +5516,7 @@
   "payment_url": "https://buy.stripe.com/aFa5kD7FU7U1bqdbKxdZ626",
   "weight_lbs": 2.0,
   "weight_estimated": false,
-  "description": "The Vans Knu Skool Flame – Black/Red/Yellow is a go-to unisex sneaker that goes with just about anything. See the listing title for the exact size details. Comes brand new with its box included.",
+  "description": "The Vans Knu Skool Flame – Black/Red/Yellow is a go-to men's sneaker that goes with just about anything. See the listing title for the exact size details. Comes brand new with its box included.",
   "parcel_in": {
    "l": 12,
    "w": 10,
@@ -5716,7 +5716,7 @@
   "url": "https://www.ebay.com/itm/398442353452",
   "brand": "Nike",
   "department": "Women",
-  "qty": 1,
+  "qty": 2,
   "payment_url": "https://buy.stripe.com/dRm28r2lA4HPeCpeWJdZ61q",
   "weight_lbs": 3.0,
   "weight_estimated": false,
@@ -5803,11 +5803,11 @@
   "url": "https://www.ebay.com/itm/398399251923",
   "brand": "Asics",
   "department": "Unisex",
-  "qty": 1,
+  "qty": 2,
   "payment_url": "https://buy.stripe.com/28E28r7FU6PXeCpeWJdZ70K",
   "weight_lbs": 3.0,
   "weight_estimated": false,
-  "description": "The Asics Gel Renma White Black is a go-to unisex sneaker that goes with just about anything. See the listing title for the exact size details. Comes brand new with its box included.",
+  "description": "The Asics Gel Renma White Black is a go-to men's sneaker that goes with just about anything. See the listing title for the exact size details. Comes brand new with its box included.",
   "parcel_in": {
    "l": 14.0,
    "w": 12.0,
@@ -6440,7 +6440,7 @@
   "payment_url": "https://buy.stripe.com/28EfZhd0e2zHam96qddZ63o",
   "weight_lbs": 2.0,
   "weight_estimated": false,
-  "description": "Add some fresh style to your rotation with the Saucony Grid Ride Millennium White Black, a unisex sneaker in a head-turning colorway. Available in 8. Brand new — please note: this pair ships WITHOUT its original box.",
+  "description": "Add some fresh style to your rotation with the Saucony Grid Ride Millennium White Black, a men's sneaker in a head-turning colorway. Available in 8. Brand new — please note: this pair ships WITHOUT its original box.",
   "parcel_in": {
    "l": 12,
    "w": 10,
@@ -6550,7 +6550,7 @@
   "payment_url": "https://buy.stripe.com/fZu4gzaS63DLfGt29XdZ70W",
   "weight_lbs": 3.0,
   "weight_estimated": false,
-  "description": "The New Balance 550 Melon Water is a go-to unisex sneaker that goes with just about anything. See the listing title for the exact size details. Comes brand new with its box included.",
+  "description": "The New Balance 550 Melon Water is a go-to men's sneaker that goes with just about anything. See the listing title for the exact size details. Comes brand new with its box included.",
   "parcel_in": {
    "l": 12,
    "w": 10,
@@ -6729,7 +6729,7 @@
   "payment_url": "https://buy.stripe.com/fZu28rbWagqxeCp01PdZ70v",
   "weight_lbs": 3.0,
   "weight_estimated": false,
-  "description": "The Under Armour HOVR Infinite Pro 2 Black Anthracite White is a go-to unisex sneaker that goes with just about anything. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
+  "description": "The Under Armour HOVR Infinite Pro 2 Black Anthracite White is a go-to men's sneaker that goes with just about anything. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 14,
    "w": 12,
@@ -6969,7 +6969,7 @@
   "payment_url": "https://buy.stripe.com/00w00j5xM3DLgKxdSFdZ70U",
   "weight_lbs": 3.0,
   "weight_estimated": false,
-  "description": "Add some fresh style to your rotation with the Chuck Taylor All Star Suede Low Top / Ox, a unisex sneaker in a head-turning colorway. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
+  "description": "Add some fresh style to your rotation with the Chuck Taylor All Star Suede Low Top / Ox, a women's sneaker in a head-turning colorway. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 14,
    "w": 12,
@@ -7427,7 +7427,7 @@
   "payment_url": "https://buy.stripe.com/7sY7sL1hw7U1bqd4i5dZ632",
   "weight_lbs": 2.0,
   "weight_estimated": false,
-  "description": "Add some fresh style to your rotation with the Vans Lowland ComfyCush V Black True White, a unisex sneaker in a head-turning colorway. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
+  "description": "Add some fresh style to your rotation with the Vans Lowland ComfyCush V Black True White, a men's sneaker in a head-turning colorway. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
    "w": 8,
@@ -7633,7 +7633,7 @@
   "payment_url": "https://buy.stripe.com/cNi00j2lAfmtgKxbKxdZ70h",
   "weight_lbs": 2.0,
   "weight_estimated": false,
-  "description": "The Asics Gel Renma is a go-to unisex sneaker that goes with just about anything. This pair is a 11. New with box, ready to wear straight out of the package.",
+  "description": "The Asics Gel Renma is a go-to men's sneaker that goes with just about anything. This pair is a 11. New with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
    "w": 10,
@@ -7690,7 +7690,7 @@
   "payment_url": "https://buy.stripe.com/5kQbJ13pEgqxeCp8yldZ70w",
   "weight_lbs": 3.0,
   "weight_estimated": false,
-  "description": "Meet the Converse CL98 Suede Deep Bordeaux — a unisex sneaker with a clean, standout look. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
+  "description": "Meet the Converse CL98 Suede Deep Bordeaux — a women's sneaker with a clean, standout look. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 14,
    "w": 10,
@@ -8103,7 +8103,7 @@
   "payment_url": "https://buy.stripe.com/28EbJ11hwb6dfGtbKxdZ60M",
   "weight_lbs": 3.0,
   "weight_estimated": false,
-  "description": "You can't go wrong with the Saucony Liteform Miles Gray, a unisex sneaker made to be worn on repeat. See the listing title for the exact size details. Ships brand new in its box.",
+  "description": "You can't go wrong with the Saucony Liteform Miles Gray, a men's sneaker made to be worn on repeat. See the listing title for the exact size details. Ships brand new in its box.",
   "parcel_in": {
    "l": 12,
    "w": 10,
@@ -8249,7 +8249,7 @@
   "payment_url": "https://buy.stripe.com/28E00je4i1vD8e18yldZ714",
   "weight_lbs": 3.0,
   "weight_estimated": false,
-  "description": "The ASICS GT‑2160 is a go-to unisex sneaker that goes with just about anything. See the listing title for the exact size details. Brand new and comes with its box.",
+  "description": "The ASICS GT‑2160 is a go-to men's sneaker that goes with just about anything. See the listing title for the exact size details. Brand new and comes with its box.",
   "parcel_in": {
    "l": 13,
    "w": 8,
@@ -8366,7 +8366,7 @@
   "payment_url": "https://buy.stripe.com/9B600j7FU0rzdylg0NdZ70X",
   "weight_lbs": 3.0,
   "weight_estimated": false,
-  "description": "Meet the New Balance 9060 Great Plains True Red — a unisex sneaker with a clean, standout look. Listed here in size 10.5. Ships brand new in its box.",
+  "description": "Meet the New Balance 9060 Great Plains True Red — a men's sneaker with a clean, standout look. Listed here in size 10.5. Ships brand new in its box.",
   "parcel_in": {
    "l": 13,
    "w": 8,
@@ -8630,7 +8630,7 @@
   "payment_url": "https://buy.stripe.com/3cI3cvbWaeip51Pg0NdZ71n",
   "weight_lbs": 3.0,
   "weight_estimated": false,
-  "description": "Meet the Asics Gel Kumo Lyte 2 Sheet Rock — a unisex sneaker with a clean, standout look. Listed here in size 12. Ships brand new in its box.",
+  "description": "Meet the Asics Gel Kumo Lyte 2 Sheet Rock — a men's sneaker with a clean, standout look. Listed here in size 12. Ships brand new in its box.",
   "parcel_in": {
    "l": 13,
    "w": 8,
@@ -13111,7 +13111,7 @@
   "payment_url": "https://buy.stripe.com/9B600j5xMfmt0LzdSFdZ82u",
   "weight_lbs": 3.0,
   "weight_estimated": false,
-  "description": "The New Balance 9060 Great Plains True Red is a go-to unisex sneaker that goes with just about anything. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
+  "description": "The New Balance 9060 Great Plains True Red is a go-to men's sneaker that goes with just about anything. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 14,
    "w": 12,
