@@ -305,6 +305,21 @@ db.exec(`CREATE TABLE IF NOT EXISTS size_alerts (
   source TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 )`); // Maria 2026-11-06: size waitlist «¿No está tu talla? Te aviso» — visitors ask to be notified when a size arrives
+db.exec(`CREATE TABLE IF NOT EXISTS offers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  product_id TEXT NOT NULL,
+  product_title TEXT,
+  size TEXT,
+  listed_price REAL,
+  amount REAL NOT NULL,
+  name TEXT,
+  email TEXT NOT NULL,
+  phone TEXT,
+  message TEXT,
+  lang TEXT,
+  status TEXT NOT NULL DEFAULT 'new',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+)`); // Maria 2026-11-28: customer offers «Manda tu oferta» — a visitor names their price on a product; owners are emailed instantly
 function getSetting(key, fallback) {
   try {
     const row = db.prepare('SELECT value FROM settings WHERE key = ?').get(key);
@@ -1710,6 +1725,95 @@ app.get('/api/admin/size-alerts', requireAdmin, (req, res) => {
 // Admin: delete one size-waitlist request (handled or entered by mistake).
 app.delete('/api/admin/size-alerts/:id', requireAdmin, (req, res) => {
   const info = db.prepare('DELETE FROM size_alerts WHERE id = ?').run(Number(req.params.id) || 0);
+  res.json({ ok: true, deleted: Number(info.changes) });
+});
+
+// ---------- Customer offers «Manda tu oferta» (Maria, 2026-11-28) ----------
+// Public form on the product dialog and the /p/ pages: the visitor names
+// their price for one product. The offer is STORED, the owners are emailed
+// immediately (Maria asked: «cuando alguien mande oferta que me llegue en
+// correo») and the customer gets a confirmation email so they know it
+// landed. Maria answers offers herself from her inbox / the admin list —
+// nothing is auto-accepted. House accounts never trigger the owner email.
+// Basic abuse brake: max 5 submissions per IP per 10 minutes (in-memory).
+const offerHits = new Map();
+function offerRateOk(ip) {
+  const now = Date.now(), win = 10 * 60 * 1000, max = 5;
+  const arr = (offerHits.get(ip) || []).filter(t => now - t < win);
+  if (arr.length >= max) { offerHits.set(ip, arr); return false; }
+  arr.push(now); offerHits.set(ip, arr);
+  return true;
+}
+
+app.post('/api/offers', async (req, res) => {
+  try {
+    if (!offerRateOk(req.ip || 'unknown'))
+      return res.status(429).json({ ok: false, error: 'Too many submissions — please try again in a few minutes.' });
+    const b = req.body || {};
+    const clean = (v, n) => typeof v === 'string' ? v.trim().slice(0, n) : '';
+    const productId = clean(b.product_id, 40);
+    const p = byId.get(productId);
+    if (!p) return res.status(400).json({ ok: false, error: 'Unknown product.' });
+    const listed = Number(p.price_direct || p.price || 0);
+    const amount = Math.round(Number(b.amount) * 100) / 100;
+    if (!Number.isFinite(amount) || amount <= 0)
+      return res.status(400).json({ ok: false, error: 'Please enter your offer amount.' });
+    if (listed > 0 && amount > listed * 2)
+      return res.status(400).json({ ok: false, error: 'That offer is higher than the listed price — you can buy it right now at the listed price.' });
+    const name = clean(b.name, 120);
+    const email = clean(b.email, 160).toLowerCase();
+    const phone = clean(b.phone, 40);
+    const size = clean(b.size, 60);
+    const message = clean(b.message, 1000);
+    const lang = b.lang === 'es' ? 'es' : 'en';
+    if (!name) return res.status(400).json({ ok: false, error: 'Please tell us your name.' });
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return res.status(400).json({ ok: false, error: 'Please enter a valid email so we can answer your offer.' });
+    const title = String(p.title || p.name || productId);
+    const info = db.prepare('INSERT INTO offers (product_id, product_title, size, listed_price, amount, name, email, phone, message, lang) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .run(productId, title, size || null, listed || null, amount, name, email, phone || null, message || null, lang);
+    const offerId = Number(info.lastInsertRowid);
+    const pct = listed > 0 ? Math.round((1 - amount / listed) * 100) : null;
+    const productUrl = `https://andysshoesupply.com/p/${encodeURIComponent(productId)}/`;
+    const house = isHouseEmail(email);
+    if (!house) {
+      const text = `¡Nueva oferta en tu página!\n\nProducto: ${title}${size ? `\nTalla: ${size}` : ''}\nPrecio en tu página: $${listed.toFixed(2)}\nOFERTA DEL CLIENTE: $${amount.toFixed(2)}${pct != null ? ` (${pct}% menos)` : ''}\n\nCliente: ${name}\nCorreo: ${email}${phone ? `\nTeléfono: ${phone}` : ''}${message ? `\nMensaje: ${message}` : ''}\n\nRespóndele directo a su correo (${email}).\nVer el producto: ${productUrl}\nTodas las ofertas: https://andysshoesupply.com/admin\n— Andy's Shoe Supply`;
+      const html = emailShell(
+        '<p><strong>¡Nueva oferta en tu página!</strong></p>'
+        + `<p><strong>Producto:</strong> ${escHtml(title)}${size ? `<br><strong>Talla:</strong> ${escHtml(size)}` : ''}</p>`
+        + `<p>Precio en tu página: $${listed.toFixed(2)}<br><strong style="font-size:20px">Oferta del cliente: $${amount.toFixed(2)}</strong>${pct != null ? ` (${pct}% menos)` : ''}</p>`
+        + `<p><strong>Cliente:</strong> ${escHtml(name)}<br><strong>Correo:</strong> <a href="mailto:${escHtml(email)}">${escHtml(email)}</a>${phone ? `<br><strong>Teléfono:</strong> ${escHtml(phone)}` : ''}${message ? `<br><strong>Mensaje:</strong> ${escHtml(message)}` : ''}</p>`
+        + `<p>Respóndele directo a su correo.</p>`
+        + `<p><a href="${productUrl}">Ver el producto</a> · <a href="https://andysshoesupply.com/admin">Ver todas las ofertas en tu panel</a></p>`
+      );
+      Promise.all(ORDER_NOTIFY_EMAILS.map(to =>
+        sendEmail({ to, subject: `💰 Nueva oferta: $${amount.toFixed(2)} por ${title.slice(0, 60)}`, html, text })))
+        .catch(e => console.error('offer owner email failed:', e.message));
+      // Confirmation to the customer (their language), so they know it landed.
+      const cText = lang === 'es'
+        ? `¡Hola ${name}! Recibimos tu oferta de $${amount.toFixed(2)} por ${title}${size ? ` (talla ${size})` : ''}. La revisamos y te respondemos a este correo muy pronto. ¡Gracias por tu oferta!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`
+        : `Hi ${name}! We received your offer of $${amount.toFixed(2)} for ${title}${size ? ` (size ${size})` : ''}. We'll review it and reply to this email very soon. Thanks for your offer!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`;
+      const cHtml = emailShell(lang === 'es'
+        ? `<p>¡Hola ${escHtml(name)}! Recibimos tu oferta de <strong>$${amount.toFixed(2)}</strong> por <strong>${escHtml(title)}</strong>${size ? ` (talla ${escHtml(size)})` : ''}.</p><p>La revisamos y te respondemos a este correo muy pronto. ¡Gracias por tu oferta!</p>`
+        : `<p>Hi ${escHtml(name)}! We received your offer of <strong>$${amount.toFixed(2)}</strong> for <strong>${escHtml(title)}</strong>${size ? ` (size ${escHtml(size)})` : ''}.</p><p>We'll review it and reply to this email very soon. Thanks for your offer!</p>`);
+      sendEmail({ to: email, subject: lang === 'es' ? 'Recibimos tu oferta — Andy\'s Shoe Supply' : 'We received your offer — Andy\'s Shoe Supply', html: cHtml, text: cText })
+        .catch(e => console.error('offer customer email failed:', e.message));
+    }
+    res.json({ ok: true, id: offerId });
+  } catch (e) {
+    res.status(e.status || 500).json({ ok: false, error: e.message || 'offer failed' });
+  }
+});
+
+// Admin: customer offers, most recent first.
+app.get('/api/admin/offers', requireAdmin, (req, res) => {
+  const rows = db.prepare('SELECT id, product_id, product_title, size, listed_price, amount, name, email, phone, message, lang, status, created_at FROM offers ORDER BY id DESC LIMIT 500').all();
+  res.json(rows);
+});
+
+// Admin: delete one offer (handled or entered by mistake).
+app.delete('/api/admin/offers/:id', requireAdmin, (req, res) => {
+  const info = db.prepare('DELETE FROM offers WHERE id = ?').run(Number(req.params.id) || 0);
   res.json({ ok: true, deleted: Number(info.changes) });
 });
 
