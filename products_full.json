@@ -13868,99 +13868,6 @@
   "payment_url": "https://buy.stripe.com/bJe7sL1hwb6dgKx4i5dZ82W"
  },
  {
-  "id": "920196380552",
-  "title": "Adidas VL Court 3.0 CF I Clear Pink Toddler / Size: Toddler US 10C",
-  "price": "$22.11",
-  "price_direct": 18.79,
-  "image": "https://i.ebayimg.com/images/g/zbMAAeSwrJBrC3iU/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920196380552",
-  "brand": "Adidas",
-  "department": "Infant",
-  "qty": 2,
-  "photos": [
-   "https://i.ebayimg.com/images/g/zbMAAeSwrJBrC3iU/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/130AAeSwGWZrC3iX/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/-rMAAeSwoGVrC3iZ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/9lEAAeSwJVdrC3ib/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/BNMAAeSwP3prC3id/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/3ykAAeSwEZNrC3if/s-l1600.jpg"
-  ],
-  "weight_lbs": 1.0,
-  "weight_estimated": true,
-  "description": "The Adidas VL Court 3.0 CF I in Clear Pink for toddlers, size Toddler US 10C. Easy hook-and-loop strap closure made for little feet. Brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 10C",
-  "added": "2026-11-28",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/5kQ28re4i1vDgKx6qddZ82X"
- },
- {
-  "id": "920196370064",
-  "title": "Adidas VL Court 3.0 CF I Clear Pink Toddler / Size: Toddler US 6C",
-  "price": "$22.11",
-  "price_direct": 18.79,
-  "image": "https://i.ebayimg.com/images/g/zbMAAeSwrJBrC3iU/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920196370064",
-  "brand": "Adidas",
-  "department": "Infant",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/zbMAAeSwrJBrC3iU/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/130AAeSwGWZrC3iX/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/-rMAAeSwoGVrC3iZ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/9lEAAeSwJVdrC3ib/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/BNMAAeSwP3prC3id/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/3ykAAeSwEZNrC3if/s-l1600.jpg"
-  ],
-  "weight_lbs": 1.0,
-  "weight_estimated": true,
-  "description": "The Adidas VL Court 3.0 CF I in Clear Pink for toddlers, size Toddler US 6C. Easy hook-and-loop strap closure made for little feet. Brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 6C",
-  "added": "2026-11-28",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/8x2bJ11hwfmt51Pg0NdZ82Y"
- },
- {
-  "id": "920196359070",
-  "title": "Adidas VL Court 3.0 CF I Clear Pink Toddler / Size: Toddler US 8C",
-  "price": "$22.11",
-  "price_direct": 18.79,
-  "image": "https://i.ebayimg.com/images/g/zbMAAeSwrJBrC3iU/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920196359070",
-  "brand": "Adidas",
-  "department": "Infant",
-  "qty": 3,
-  "photos": [
-   "https://i.ebayimg.com/images/g/zbMAAeSwrJBrC3iU/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/130AAeSwGWZrC3iX/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/-rMAAeSwoGVrC3iZ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/9lEAAeSwJVdrC3ib/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/BNMAAeSwP3prC3id/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/3ykAAeSwEZNrC3if/s-l1600.jpg"
-  ],
-  "weight_lbs": 1.0,
-  "weight_estimated": true,
-  "description": "The Adidas VL Court 3.0 CF I in Clear Pink for toddlers, size Toddler US 8C. Easy hook-and-loop strap closure made for little feet. Brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 8C",
-  "added": "2026-11-28",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/bJeaEX8JY3DL9i5aGtdZ82Z"
- },
- {
   "id": "920196294445",
   "title": "Converse Chuck Taylor All Star Ox Optical White / Size: Kids US 2Y",
   "price": "$25.00",
@@ -14170,5 +14077,98 @@
   "added": "2026-11-28",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/3cI14n4tI2zH8e1dSFdZ836"
+ },
+ {
+  "id": "920198064027",
+  "title": "Adidas VL Court 3.0 CF I Clear Pink Toddler / Size: Toddler US 6C",
+  "price": "$25.87",
+  "price_direct": 21.99,
+  "image": "https://i.ebayimg.com/images/g/zbMAAeSwrJBrC3iU/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920198064027",
+  "brand": "Adidas",
+  "department": "Infant",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/zbMAAeSwrJBrC3iU/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/130AAeSwGWZrC3iX/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/-rMAAeSwoGVrC3iZ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/9lEAAeSwJVdrC3ib/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/BNMAAeSwP3prC3id/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/3ykAAeSwEZNrC3if/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.0,
+  "weight_estimated": true,
+  "description": "The Adidas VL Court 3.0 CF I in Clear Pink for toddlers, size Toddler US 6C. Easy hook-and-loop strap closure made for little feet. Brand new in its box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 6
+  },
+  "size": "US 6C",
+  "added": "2026-11-29",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/5kQ28rgcq5LT9i5dSFdZ838"
+ },
+ {
+  "id": "920198064604",
+  "title": "Adidas VL Court 3.0 CF I Clear Pink Toddler / Size: Toddler US 8C",
+  "price": "$25.87",
+  "price_direct": 21.99,
+  "image": "https://i.ebayimg.com/images/g/zbMAAeSwrJBrC3iU/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920198064604",
+  "brand": "Adidas",
+  "department": "Infant",
+  "qty": 3,
+  "photos": [
+   "https://i.ebayimg.com/images/g/zbMAAeSwrJBrC3iU/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/130AAeSwGWZrC3iX/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/-rMAAeSwoGVrC3iZ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/9lEAAeSwJVdrC3ib/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/BNMAAeSwP3prC3id/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/3ykAAeSwEZNrC3if/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.0,
+  "weight_estimated": true,
+  "description": "The Adidas VL Court 3.0 CF I in Clear Pink for toddlers, size Toddler US 8C. Easy hook-and-loop strap closure made for little feet. Brand new in its box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 6
+  },
+  "size": "US 8C",
+  "added": "2026-11-29",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/4gM4gzf8mfmt51P9CpdZ839"
+ },
+ {
+  "id": "920198065492",
+  "title": "Adidas VL Court 3.0 CF I Clear Pink Toddler / Size: Toddler US 10C",
+  "price": "$25.87",
+  "price_direct": 21.99,
+  "image": "https://i.ebayimg.com/images/g/zbMAAeSwrJBrC3iU/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920198065492",
+  "brand": "Adidas",
+  "department": "Infant",
+  "qty": 2,
+  "photos": [
+   "https://i.ebayimg.com/images/g/zbMAAeSwrJBrC3iU/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/130AAeSwGWZrC3iX/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/-rMAAeSwoGVrC3iZ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/9lEAAeSwJVdrC3ib/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/BNMAAeSwP3prC3id/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/3ykAAeSwEZNrC3if/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.0,
+  "weight_estimated": true,
+  "description": "The Adidas VL Court 3.0 CF I in Clear Pink for toddlers, size Toddler US 10C. Easy hook-and-loop strap closure made for little feet. Brand new in its box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 6
+  },
+  "size": "US 10C",
+  "added": "2026-11-29",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/5kQ7sL8JY6PXam9eWJdZ83a"
  }
 ]
