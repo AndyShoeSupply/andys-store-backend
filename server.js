@@ -1814,15 +1814,15 @@ app.post('/api/offers', async (req, res) => {
       return res.status(400).json({ ok: false, error: 'Please enter your offer amount.' });
     if (listed > 0 && amount > listed * 2)
       return res.status(400).json({ ok: false, error: 'That offer is higher than the listed price — you can buy it right now at the listed price.' });
-    const name = clean(b.name, 120);
+    let name = clean(b.name, 120);
     const email = clean(b.email, 160).toLowerCase();
     const phone = clean(b.phone, 40);
     const size = clean(b.size, 60);
     const message = clean(b.message, 1000);
     const lang = b.lang === 'es' ? 'es' : 'en';
-    if (!name) return res.status(400).json({ ok: false, error: 'Please tell us your name.' });
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       return res.status(400).json({ ok: false, error: 'Please enter a valid email so we can answer your offer.' });
+    if (!name) name = email.split('@')[0];
     const priorCount = db.prepare('SELECT COUNT(*) AS c FROM offers WHERE lower(email) = ? AND product_id = ?').get(email.toLowerCase(), productId).c;
     if (priorCount >= 3)
       return res.status(400).json({ ok: false, error: lang === 'es' ? 'Ya hiciste 3 ofertas por este artículo, que es el límite.' : 'You have already made 3 offers on this item, which is the limit.' });
