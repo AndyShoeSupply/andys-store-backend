@@ -3170,6 +3170,27 @@ app.patch('/api/admin/sales/:id/cost', requireAdmin, (req, res) => {
   if (!info.changes) return res.status(404).json({ error: 'venta no encontrada' });
   res.json(saleRowOut(db.prepare('SELECT * FROM sales_ledger WHERE id = ?').get(req.params.id)));
 });
+app.post('/api/admin/sales/manual', requireAdmin, (req, res) => {
+  const b = req.body || {};
+  const precio = Number(b.precio);
+  if (!b.articulo || !isFinite(precio) || precio <= 0) return res.status(400).json({ error: 'Falta el articulo o el precio' });
+  const costo = (b.costo_par === null || b.costo_par === '' || b.costo_par === undefined) ? null : Number(b.costo_par);
+  if (costo !== null && (!isFinite(costo) || costo < 0)) return res.status(400).json({ error: 'costo invalido' });
+  const fecha = /^\d{4}-\d{2}-\d{2}$/.test(String(b.fecha || '')) ? String(b.fecha) : new Date().toISOString().slice(0, 10);
+  const metodo = ['Efectivo', 'Venmo', 'Cash App', 'Tarjeta', 'Otro'].includes(b.metodo) ? b.metodo : 'Efectivo';
+  const pedido = 'PERSONA-' + Date.now();
+  const nota = 'Venta en persona. Pago: ' + metodo + (b.nota ? '. ' + String(b.nota).slice(0, 200) : '');
+  db.prepare("INSERT INTO sales_ledger (pedido,fecha,plataforma,articulo,talla,precio,neto_antes_costo,costo_par,nota) VALUES (?,?,?,?,?,?,?,?,?)")
+    .run(pedido, fecha, 'En persona', String(b.articulo).slice(0, 200), String(b.talla || '').slice(0, 40), precio, precio, costo, nota);
+  res.json(saleRowOut(db.prepare('SELECT * FROM sales_ledger WHERE pedido = ?').get(pedido)));
+});
+app.delete('/api/admin/sales/:id', requireAdmin, (req, res) => {
+  const row = db.prepare('SELECT * FROM sales_ledger WHERE id = ?').get(req.params.id);
+  if (!row) return res.status(404).json({ error: 'venta no encontrada' });
+  if (!String(row.pedido).startsWith('PERSONA-')) return res.status(400).json({ error: 'Solo se pueden borrar ventas en persona agregadas a mano' });
+  db.prepare('DELETE FROM sales_ledger WHERE id = ?').run(req.params.id);
+  res.json({ ok: true });
+});
 app.post('/api/cron/sales-ingest', (req, res) => {
   const secret = process.env.CRON_SECRET;
   if (!secret) return res.status(503).json({ ok: false, error: 'CRON_SECRET not configured' });
