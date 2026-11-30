@@ -3219,6 +3219,18 @@ app.post('/api/cron/sales-ingest', (req, res) => {
   const total = db.prepare('SELECT COUNT(*) n FROM sales_ledger').get().n;
   res.json({ ok: true, upserted: n, total });
 });
+app.post('/api/cron/sales-delete', (req, res) => {
+  const secret = process.env.CRON_SECRET;
+  if (!secret) return res.status(503).json({ ok: false, error: 'CRON_SECRET not configured' });
+  const a = Buffer.from(req.get('x-cron-secret') || ''), b = Buffer.from(secret);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(401).json({ ok: false, error: 'unauthorized' });
+  const list = (req.body && req.body.pedidos) || [];
+  let n = 0;
+  const del = db.prepare('DELETE FROM sales_ledger WHERE pedido = ?');
+  for (const p of list) { n += del.run(String(p)).changes; }
+  const total = db.prepare('SELECT COUNT(*) n FROM sales_ledger').get().n;
+  res.json({ ok: true, deleted: n, total });
+});
 app.get('/api/cron/sales-summary', async (req, res) => {
   const secret = process.env.CRON_SECRET;
   if (!secret) return res.status(503).json({ ok: false, error: 'CRON_SECRET not configured' });
