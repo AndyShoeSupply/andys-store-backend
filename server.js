@@ -262,6 +262,16 @@ try {
 // sellers / New arrivals / Top picks choices) and 'overrides' (per-product
 // price_direct / hidden set from the admin panel).
 db.exec('CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)');
+db.exec(`CREATE TABLE IF NOT EXISTS sales_ledger (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  pedido TEXT UNIQUE NOT NULL,
+  fecha TEXT, plataforma TEXT NOT NULL DEFAULT 'eBay',
+  articulo TEXT, talla TEXT,
+  precio REAL, envio_cobrado REAL DEFAULT 0, descuento REAL DEFAULT 0, impuesto REAL DEFAULT 0,
+  comision REAL DEFAULT 0, ad_fee REAL DEFAULT 0, etiqueta REAL DEFAULT 0, ajuste REAL DEFAULT 0,
+  neto_antes_costo REAL, costo_par REAL,
+  nota TEXT, updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);`);
 db.exec('CREATE TABLE IF NOT EXISTS visits (day TEXT NOT NULL, visitor TEXT NOT NULL, PRIMARY KEY (day, visitor))');
 db.exec(`CREATE TABLE IF NOT EXISTS visit_events (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -3095,6 +3105,54 @@ app.post('/api/views', (req, res) => {
     res.json({ ok: true });
   } catch (e) { res.json({ ok: false }); }
 });
+
+// ===== CUENTAS: sales ledger (Maria pone el costo; el sistema saca la ganancia) =====
+function saleNum(v){ const n = Number(v); return isFinite(n) ? n : 0; }
+function saleRowOut(r){ if(!r) return r; const o = Object.assign({}, r); o.ganancia = (r.costo_par == null || r.neto_antes_costo == null) ? null : Math.round((r.neto_antes_costo - r.costo_par) * 100) / 100; return o; }
+function upsertSale(s){
+  if(!s || !s.pedido) return false;
+  db.prepare(`INSERT INTO sales_ledger (pedido,fecha,plataforma,articulo,talla,precio,envio_cobrado,descuento,impuesto,comision,ad_fee,etiqueta,ajuste,neto_antes_costo,nota)
+    VALUES (@pedido,@fecha,@plataforma,@articulo,@talla,@precio,@envio,@descuento,@impuesto,@comision,@ad_fee,@etiqueta,@ajuste,@neto,@nota)
+    ON CONFLICT(pedido) DO UPDATE SET fecha=excluded.fecha, plataforma=excluded.plataforma, articulo=excluded.articulo, talla=excluded.talla,
+      precio=excluded.precio, envio_cobrado=excluded.envio_cobrado, descuento=excluded.descuento, impuesto=excluded.impuesto,
+      comision=excluded.comision, ad_fee=excluded.ad_fee, etiqueta=excluded.etiqueta, ajuste=excluded.ajuste,
+      neto_antes_costo=excluded.neto_antes_costo, nota=excluded.nota, updated_at=datetime('now')`)
+    .run({ pedido: String(s.pedido), fecha: s.fecha || null, plataforma: s.plataforma || 'eBay',
+      articulo: s.articulo || '', talla: s.talla || '', precio: saleNum(s.precio),
+      envio: saleNum(s.envio_cobrado_comprador != null ? s.envio_cobrado_comprador : s.envio_cobrado),
+      descuento: saleNum(s.descuento_cupon != null ? s.descuento_cupon : s.descuento),
+      impuesto: saleNum(s.impuesto), comision: saleNum(s.comision_transaccion != null ? s.comision_transaccion : s.comision),
+      ad_fee: saleNum(s.ad_fee), etiqueta: saleNum(s.etiqueta),
+      ajuste: saleNum(s.ajuste_pago_insuficiente != null ? s.ajuste_pago_insuficiente : s.ajuste),
+      neto: (s.neto_antes_costo == null ? null : saleNum(s.neto_antes_costo)), nota: s.nota || '' });
+  return true;
+}
+app.get('/api/admin/sales', requireAdmin, (req, res) => {
+  const rows = db.prepare('SELECT * FROM sales_ledger ORDER BY fecha DESC, id DESC LIMIT 600').all().map(saleRowOut);
+  const agg = (where) => db.prepare(`SELECT COUNT(*) n, COALESCE(SUM(neto_antes_costo),0) neto,
+    COALESCE(SUM(CASE WHEN costo_par IS NOT NULL THEN neto_antes_costo - costo_par END),0) ganancia,
+    COALESCE(SUM(CASE WHEN costo_par IS NULL THEN 1 ELSE 0 END),0) sin_costo FROM sales_ledger ${where}`).get();
+  res.json({ rows, total: agg(''), month: agg("WHERE substr(fecha,1,7) = strftime('%Y-%m','now','localtime')") });
+});
+app.patch('/api/admin/sales/:id/cost', requireAdmin, (req, res) => {
+  const c = req.body ? req.body.costo_par : undefined;
+  const val = (c === null || c === '' || c === undefined) ? null : Number(c);
+  if (val !== null && (!isFinite(val) || val < 0)) return res.status(400).json({ error: 'costo invalido' });
+  const info = db.prepare("UPDATE sales_ledger SET costo_par = ?, updated_at = datetime('now') WHERE id = ?").run(val, req.params.id);
+  if (!info.changes) return res.status(404).json({ error: 'venta no encontrada' });
+  res.json(saleRowOut(db.prepare('SELECT * FROM sales_ledger WHERE id = ?').get(req.params.id)));
+});
+app.post('/api/cron/sales-ingest', (req, res) => {
+  const secret = process.env.CRON_SECRET;
+  if (!secret) return res.status(503).json({ ok: false, error: 'CRON_SECRET not configured' });
+  const a = Buffer.from(req.get('x-cron-secret') || ''), b = Buffer.from(secret);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(401).json({ ok: false, error: 'unauthorized' });
+  const list = Array.isArray(req.body) ? req.body : (req.body && req.body.ventas) || [];
+  let n = 0; for (const s of list) { if (upsertSale(s)) n++; }
+  const total = db.prepare('SELECT COUNT(*) n FROM sales_ledger').get().n;
+  res.json({ ok: true, upserted: n, total });
+});
+
 app.get('/api/admin/product-likes', requireAdmin, (req, res) => {
   const byId = {};
   try { for (const p of CATALOG) byId[String(p.id || p.itemId)] = p; } catch (e) {}
