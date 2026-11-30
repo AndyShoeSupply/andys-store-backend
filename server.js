@@ -1136,11 +1136,29 @@ function digestExcluded(p) {
   return DIGEST_EXCLUDE_PATTERNS.some(x => t.includes(x));
 }
 
+// Maria (2026-11-30): en el correo de New Arrivals NO se repite el mismo
+// modelo+color solo porque haya varias tallas — se mandan modelos distintos.
+function modelFamilyKey(p) {
+  let t = String(p.title || p.name || '').toLowerCase();
+  t = t.replace(/\bsize:?\s*\S+/g, ' ');            // "Size 10C", "Size: Men US 9"
+  t = t.replace(/\bus\s*\d+(\.\d+)?\s*[cmyw]?\b/g, ' '); // "US 10", "US 6.5Y"
+  t = t.replace(/\b\d+(\.\d+)?\s*[cy]\b/g, ' ');  // "10C", "6Y" sueltos
+  t = t.replace(/\b(1[0-6]|[3-9])\.5\b/g, ' ');     // tallas con .5 (3.5 a 16.5)
+  t = t.replace(/\b(men|mens|women|womens|kids|kid|toddler|infant|baby|youth|preschool|grade school|gs|big|little|unisex)\b/g, ' ');
+  t = t.replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
+  return t;
+}
+function dedupeByModel(list) {
+  const seen = new Set(), out = [];
+  for (const p of list) { const k = modelFamilyKey(p); if (!seen.has(k)) { seen.add(k); out.push(p); } }
+  return out;
+}
 function newArrivalCandidates() {
   const mailed = new Set(getMailedNewArrivals().map(String));
-  return CATALOG
+  const all = CATALOG
     .filter(p => p && p.added && !mailed.has(String(p.id)) && !digestExcluded(p))
     .sort((a, b) => String(b.added).localeCompare(String(a.added)));
+  return dedupeByModel(all);
 }
 
 function pick3NewArrivals(user, candidates) {
@@ -1204,7 +1222,7 @@ function featuredPicks() {
   const pool = CATALOG.filter(p => p && (p.qty || 0) > 0 && FEATURED_BRANDS.includes(String(p.brand || '').trim().toLowerCase()));
   const arr = pool.slice();
   for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
-  return arr.slice(0, 10);
+  return dedupeByModel(arr).slice(0, 10);
 }
 function daysSinceSetting(key) {
   const v = getSetting(key, null);
