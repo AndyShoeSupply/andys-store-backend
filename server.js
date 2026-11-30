@@ -3127,7 +3127,35 @@ function upsertSale(s){
       neto: (s.neto_antes_costo == null ? null : saleNum(s.neto_antes_costo)), nota: s.nota || '' });
   return true;
 }
-app.get('/api/admin/sales', requireAdmin, (req, res) => {
+async function syncStoreOrders(){
+  try{
+    const paid = db.prepare("SELECT * FROM orders WHERE status IN ('paid','delivered')").all();
+    for(const o of paid){
+      const pid = 'TIENDA-' + o.id;
+      if (db.prepare('SELECT 1 FROM sales_ledger WHERE pedido = ?').get(pid)) continue;
+      let fee = 0, feeOk = false;
+      try{
+        const st = process.env.STRIPE_SECRET_KEY ? stripe() : null;
+        if (st && o.stripe_session){
+          const sess = await st.checkout.sessions.retrieve(o.stripe_session);
+          if (sess && sess.payment_intent){
+            const pi = await st.paymentIntents.retrieve(sess.payment_intent, { expand: ['latest_charge.balance_transaction'] });
+            const bt = pi && pi.latest_charge && pi.latest_charge.balance_transaction;
+            if (bt && bt.fee != null){ fee = bt.fee / 100; feeOk = true; }
+          }
+        }
+      }catch(e){}
+      let items = []; try{ items = JSON.parse(o.items || '[]'); }catch(e){}
+      const titles = items.map(it => orderItemTitle(it) + (Number(it.qty) > 1 ? ' x' + it.qty : '')).join(' + ');
+      const total = (o.amount_total || 0) / 100;
+      db.prepare("INSERT OR IGNORE INTO sales_ledger (pedido,fecha,plataforma,articulo,talla,precio,comision,neto_antes_costo,nota) VALUES (?,?,?,?,?,?,?,?,?)")
+        .run(pid, String(o.created_at || '').slice(0, 10), 'Tienda', titles || 'Venta de la tienda', '', total, fee, Math.round((total - fee) * 100) / 100,
+          feeOk ? 'Venta de la tienda directa. Neto = total cobrado - comision de Stripe. La etiqueta de envio no esta incluida en este neto.' : 'Venta de la tienda directa. Comision de Stripe no verificada; neto = total cobrado.');
+    }
+  }catch(e){}
+}
+app.get('/api/admin/sales', requireAdmin, async (req, res) => {
+  await syncStoreOrders();
   const rows = db.prepare('SELECT * FROM sales_ledger ORDER BY fecha DESC, id DESC LIMIT 600').all().map(saleRowOut);
   const agg = (where) => db.prepare(`SELECT COUNT(*) n, COALESCE(SUM(neto_antes_costo),0) neto,
     COALESCE(SUM(CASE WHEN costo_par IS NOT NULL THEN neto_antes_costo - costo_par END),0) ganancia,
@@ -3151,6 +3179,15 @@ app.post('/api/cron/sales-ingest', (req, res) => {
   let n = 0; for (const s of list) { if (upsertSale(s)) n++; }
   const total = db.prepare('SELECT COUNT(*) n FROM sales_ledger').get().n;
   res.json({ ok: true, upserted: n, total });
+});
+app.get('/api/cron/sales-summary', async (req, res) => {
+  const secret = process.env.CRON_SECRET;
+  if (!secret) return res.status(503).json({ ok: false, error: 'CRON_SECRET not configured' });
+  const a = Buffer.from(req.get('x-cron-secret') || ''), b = Buffer.from(secret);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(401).json({ ok: false, error: 'unauthorized' });
+  await syncStoreOrders();
+  const by = db.prepare("SELECT plataforma, COUNT(*) n, COALESCE(SUM(neto_antes_costo),0) neto, COALESCE(SUM(CASE WHEN costo_par IS NULL THEN 1 ELSE 0 END),0) sin_costo FROM sales_ledger GROUP BY plataforma ORDER BY n DESC").all();
+  res.json({ ok: true, by });
 });
 
 app.get('/api/admin/product-likes', requireAdmin, (req, res) => {
