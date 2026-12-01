@@ -1542,11 +1542,15 @@ app.post('/api/store-reviews', (req, res) => {
 });
 
 // ---------- Shipping price charged to the customer ----------
-// Maria's rule, updated 2026-11-03 (was FLAT $11.95 since 2026-10-08):
-// FLAT $9.00 for every shipped order; local Hereford pickup stays free.
-// Customers pay inside Stripe's hosted checkout.
-// computeShipping() below short-circuits to this flat amount; the weight/zone
-// estimate and provider quote chain stay in the file for label-cost checks.
+// Maria's rule, updated 2026-12-01: CALCULATED shipping for store checkout —
+// the flat $9.00 (2026-11-03) is GONE from /api/checkout. computeShipping()
+// quotes the real carrier rate (Shippo when SHIPPO_TOKEN is set, EasyPost
+// when its key is set) from the catalog weights + the destination the
+// storefront collects before checkout, falls back to the weight/zone
+// estimate when the provider fails, and caps the charge at $12.95.
+// Local Hereford pickup stays free. SHIPPING_FLAT_CENTS now survives ONLY
+// in the offer-payment sessions and the Stripe Payment Links, where no
+// destination is known when the session is created.
 const SHIPPING_FLAT_CENTS = 900;
 const SHIPPING_CAP_CENTS = 1295;
 const DEPT_WEIGHT_LB = { Men: 3.0, Unisex: 2.8, Women: 2.5, Kids: 1.8, Baby: 1.0, Toys: 1.5, Electronics: 2.0 };
@@ -2371,9 +2375,9 @@ async function providerQuote(lines, dest) {
   return null;
 }
 async function computeShipping(lines, dest) {
-  // Flat $9.00 shipping (Maria's call, 2026-11-03; was $11.95). The calculated
-  // estimate below is kept for internal cost checks, not for charging.
-  return { amount_cents: SHIPPING_FLAT_CENTS, source: 'flat', capped: false };
+  // Calculated shipping (Maria's call, 2026-12-01; replaces the flat $9.00):
+  // real provider rate when configured, else the weight/zone estimate,
+  // rounded UP to the next $0.05 and capped at SHIPPING_CAP_CENTS ($12.95).
   const state = normalizeState(dest?.state);
   const { totalLb } = cartWeightParcel(lines);
   let dollars = null, source = 'estimate';
@@ -2469,7 +2473,7 @@ app.post('/api/checkout', async (req, res) => {
     // Maria 2026-10-14: customers who created an account get an EXTRA 3% OFF
     // the item price (on top of the 15% OFF direct price). The discount is
     // decided HERE from the account session token — never from anything the
-    // browser claims — and shipping stays the flat $9.00 either way.
+    // browser claims — and shipping is calculated from the destination either way.
     const acctUser = accountUser(req);
     let accountDiscountCents = 0;
     if (acctUser) {
@@ -2571,13 +2575,27 @@ app.post('/api/checkout', async (req, res) => {
     if (promoPc) params.discounts = [{ promotion_code: promoPc.id }];
     else params.allow_promotion_codes = true;
     if (fulfillment === 'shipping') {
-      const q = await computeShipping(lines, {}); // flat $9.00, no address needed
+      // Calculated shipping (Maria 2026-12-01): the storefront collects the
+      // destination ZIP + state BEFORE checkout and sends them as shipTo.
+      // The amount is recomputed HERE from catalog weights + destination
+      // (Shippo real rate when configured, else the weight/zone estimate),
+      // never trusted from the client. No valid destination = no checkout,
+      // so an order can never slip through with $0 shipping by accident.
+      const destState = normalizeState(shipTo.state);
+      const destZip = String(shipTo.zip || '').trim();
+      if (!destState || !/^\d{5}/.test(destZip))
+        return res.status(400).json({ ok: false, error: 'zip_required' });
+      const q = await computeShipping(lines, { state: destState, zip: destZip });
+      params.metadata.shipping_cents = String(q.amount_cents);
+      params.metadata.shipping_source = q.source;
+      params.metadata.ship_zip = destZip;
+      params.metadata.ship_state = destState;
       params.shipping_address_collection = { allowed_countries: ['US'] };
       params.shipping_options = [{
         shipping_rate_data: {
           type: 'fixed_amount',
           fixed_amount: { amount: q.amount_cents, currency: 'usd' },
-          display_name: 'USPS Ground Advantage — flat rate',
+          display_name: 'USPS Ground Advantage',
         },
       }];
     }
