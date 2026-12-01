@@ -1,34 +1,5 @@
 [
  {
-  "id": "920041647318",
-  "title": "Adidas Campus 00s EL I Size 6C",
-  "price": "$21.19",
-  "price_direct": 18.01,
-  "image": "https://i.ebayimg.com/images/g/sKQAAeSw-Cpqwplp/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920041647318",
-  "brand": "Adidas",
-  "department": "Infant",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/sKQAAeSw-Cpqwplp/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/6qUAAeSwdLZqwplp/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/aIcAAeSwqrZqwplp/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/KyAAAeSwIMdqwplp/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/HOAAAeSw~fxqwplz/s-l1600.jpg"
-  ],
-  "payment_url": "https://buy.stripe.com/bJeeVd3pE3DLdyl6qddZ60c",
-  "weight_lbs": 2.0,
-  "weight_estimated": false,
-  "description": "The New 6k Adidas Campus 00s EL I KI5921 Black Blue Toddler Infant Summer Shoe is a go-to infant shoe that goes with just about anything. Listed here in size 6C. New with box, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 6C",
-  "units_sold": 0
- },
- {
   "id": "398452420766",
   "title": "Adidas Bubblecomfy I Toddler Red White JI1609 Size 5C",
   "price": "$25.00",
@@ -13650,37 +13621,6 @@
   "added": "2026-11-28",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/14AfZhd0e1vDgKx15TdZ82V"
- },
- {
-  "id": "920196463286",
-  "title": "Converse Chuck Taylor All Star Lift Hi Floral / Size: Kids US 4Y",
-  "price": "$29.12",
-  "price_direct": 24.75,
-  "image": "https://i.ebayimg.com/images/g/JwAAAeSwiZ9rC4JS/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920196463286",
-  "brand": "Converse",
-  "department": "Kids",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/JwAAAeSwiZ9rC4JS/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/ILoAAeSwDKhrC4JV/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/BJQAAeSwIgFrC4JW/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/BjcAAeSwyPxrC4Jg/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/IGUAAeSwGxxrC4Ji/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/OLwAAeSwO31rC4Jk/s-l1600.jpg"
-  ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
-  "description": "The Converse Chuck Taylor All Star Lift Hi with a floral print, size Kids US 4Y. Platform high-top canvas sneaker with lace-up closure. Brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 4Y",
-  "added": "2026-11-28",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/bJe7sL1hwb6dgKx4i5dZ82W"
  },
  {
   "id": "920196294445",
