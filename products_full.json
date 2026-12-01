@@ -9824,39 +9824,6 @@
   "clearance_payment_url": "https://buy.stripe.com/3cIeVd6BQ4HPcuh8yldZ80V"
  },
  {
-  "id": "920033516117",
-  "title": "Nike Zoom Vomero 5 Black/ Size: US 2Y",
-  "price": "$74.00",
-  "price_direct": 62.9,
-  "image": "https://i.ebayimg.com/images/g/EK8AAeSwgw1qzTU3/s-l1600.webp",
-  "url": "https://www.ebay.com/itm/920033516117",
-  "brand": "Nike",
-  "department": "Kids",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/EK8AAeSwgw1qzTU3/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/SZsAAeSwKG5qzTU7/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/wlwAAeSwo-RqzTU-/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/0RUAAeSwCbtqzTVB/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/w54AAeSwqs9qzTVI/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/DmoAAeSwzipqzTVM/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/rBMAAeSwUE5qzTVO/s-l1600.webp"
-  ],
-  "payment_url": "https://buy.stripe.com/4gM00j3pE0rz8e17uhdZ73U",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Nike Zoom Vomero 5 in all black for big kids, with layered mesh and plush cushioning for everyday miles. Size US 2Y. New with box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 2Y",
-  "added": "2026-10-12",
-  "units_sold": 0,
-  "clearance_payment_url": "https://buy.stripe.com/cNi28r3pE0rz2TH8yldZ819"
- },
- {
   "id": "920033484715",
   "title": "New Balance 9060 Black Castlerock US 12C / EU 30",
   "price": "$72.11",
@@ -14702,37 +14669,6 @@
   "payment_url": "https://buy.stripe.com/dRmfZhbWa7U165Tg0NdZ83x"
  },
  {
-  "id": "920198341184",
-  "title": "Adidas Grand Court 00s Toddler Clear Pink / Size: Toddler US 8C",
-  "price": "$27.61",
-  "price_direct": 23.47,
-  "image": "https://i.ebayimg.com/images/g/CJgAAeSwys9rDEhH/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920198341184",
-  "brand": "Adidas",
-  "department": "Infant",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/CJgAAeSwys9rDEhH/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/MgUAAeSwETNrDEhS/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/E6AAAeSwA~trDEhF/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/LfQAAeSwKgprDEhY/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/P3sAAeSwJlFrDEhK/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/aTkAAeSwEhBrDEhQ/s-l1600.jpg"
-  ],
-  "weight_lbs": 1.0,
-  "weight_estimated": true,
-  "description": "The Adidas Grand Court 00s for toddlers in Clear Pink, size Toddler US 8C. Classic court style in a mini size. Brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 8C",
-  "added": "2026-11-29",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/bJeeVd6BQ1vD0LzcOBdZ83y"
- },
- {
   "id": "920198338319",
   "title": "Adidas Grand Court 00s Toddler Clear Pink / Size: Toddler US 9C",
   "price": "$27.61",
@@ -15387,5 +15323,38 @@
   "added": "2026-11-30",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/eVq7sL0ds0rzgKxdSFdZ83T"
+ },
+ {
+  "id": "920203917591",
+  "title": "Adidas F50 Club Messi FG Kids Silver Metallic / Size: Kids US 11C / EU 28.5",
+  "price": "$33.11",
+  "price_direct": 28.14,
+  "image": "https://i.ebayimg.com/images/g/QM0AAeSwf0drDjpH/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920203917591",
+  "brand": "Adidas",
+  "department": "Kids",
+  "qty": 2,
+  "photos": [
+   "https://i.ebayimg.com/images/g/QM0AAeSwf0drDjpH/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/Kw0AAeSwETNrDjpP/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/fhYAAeSwk7FrDjpJ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/3YcAAeSwH2prDjpK/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/TJwAAeSwo4drDjpO/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/C5kAAeSwr31rDjpX/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/uXUAAeSwhaRrDjpZ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/JIoAAeSws5RrDjpc/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Adidas F50 Club Messi FG kids soccer cleats in silver metallic with blue and neon accents, size Kids US 11C / EU 28.5. Firm ground cleats designed for young soccer players. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 6
+  },
+  "size": "US 11C",
+  "added": "2026-12-01",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/00w6oH6BQdeleCpdSFdZ83U"
  }
 ]
