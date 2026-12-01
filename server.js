@@ -3178,7 +3178,10 @@ app.get('/api/admin/sales', requireAdmin, async (req, res) => {
   const agg = (where) => db.prepare(`SELECT COUNT(*) n, COALESCE(SUM(neto_antes_costo),0) neto,
     COALESCE(SUM(CASE WHEN costo_par IS NOT NULL THEN neto_antes_costo - costo_par END),0) ganancia,
     COALESCE(SUM(CASE WHEN costo_par IS NULL THEN 1 ELSE 0 END),0) sin_costo FROM sales_ledger ${where}`).get();
-  res.json({ rows, total: agg(''), month: agg("WHERE substr(fecha,1,7) = strftime('%Y-%m','now','localtime')") });
+  const chicagoYM = (() => { try { const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit' }).formatToParts(new Date()); const y = (p.find(x => x.type === 'year') || {}).value, mo = (p.find(x => x.type === 'month') || {}).value; return y && mo ? y + '-' + mo : null; } catch (e) { return null; } })();
+  const month = chicagoYM ? agg("WHERE substr(fecha,1,7) = '" + chicagoYM + "'") : agg("WHERE substr(fecha,1,7) = strftime('%Y-%m','now','localtime')");
+  const by_platform = db.prepare("SELECT plataforma, COUNT(*) n, COALESCE(SUM(neto_antes_costo),0) neto, COALESCE(SUM(CASE WHEN costo_par IS NOT NULL THEN neto_antes_costo - costo_par END),0) ganancia, COALESCE(SUM(CASE WHEN costo_par IS NULL THEN 1 ELSE 0 END),0) sin_costo FROM sales_ledger GROUP BY plataforma ORDER BY n DESC").all();
+  res.json({ rows, total: agg(''), month, by_platform });
 });
 app.patch('/api/admin/sales/:id/cost', requireAdmin, (req, res) => {
   const c = req.body ? req.body.costo_par : undefined;
