@@ -11197,37 +11197,6 @@
   "added": "2026-10-26"
  },
  {
-  "id": "920077753074",
-  "title": "adidas Superstar II C 9C",
-  "price": "$34.00",
-  "price_direct": 28.9,
-  "image": "https://i.ebayimg.com/images/g/GEgAAeSwtUBqtz7v/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920077753074",
-  "brand": "Adidas",
-  "department": "Kids",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/fZu3cv3pE1vDam93e1dZ80N",
-  "weight_lbs": 2.0,
-  "weight_estimated": false,
-  "description": "You can't go wrong with the adidas Superstar II C, a kids' sneaker made to be worn on repeat. Sized at 9K. Comes brand new with its box included.",
-  "parcel_in": {
-   "l": 12.0,
-   "w": 8.0,
-   "h": 6.0
-  },
-  "size": "US 9C",
-  "photos": [
-   "https://i.ebayimg.com/images/g/GEgAAeSwtUBqtz7v/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/AKgAAeSwbz5qtz8A/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/IO4AAeSwr5dqtz7x/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/7igAAeSwYxRqtz70/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/a4kAAeSwxSZqtz72/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/7SEAAeSwEcVqtz76/s-l1600.jpg"
-  ],
-  "units_sold": 0,
-  "added": "2026-10-26"
- },
- {
   "id": "920077755147",
   "title": "adidas Superstar II C 1Y",
   "price": "$35.00",
@@ -11688,36 +11657,6 @@
    "h": 8.0
   },
   "size": "US 9",
-  "added": "2026-11-04",
-  "units_sold": 0
- },
- {
-  "id": "920102808896",
-  "title": "Nike Court Royale 2 Mid White Black/ Size: Men US 10.5 / Women US 12",
-  "price": "$52.12",
-  "price_direct": 44.3,
-  "image": "https://i.ebayimg.com/images/g/D8MAAeSwlg5q6rDD/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920102808896",
-  "brand": "Nike",
-  "department": "Men",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/D8MAAeSwlg5q6rDD/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/HXQAAeSw-Kxq6rDG/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/xegAAeSwmxNq6rDI/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/GOoAAeSwSO1q6rDL/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/GigAAeSw~~tq6rDa/s-l1600.jpg"
-  ],
-  "payment_url": "https://buy.stripe.com/dRm28rgcq4HPam9eWJdZ81A",
-  "weight_lbs": 4.0,
-  "weight_estimated": false,
-  "description": "The Nike Court Royale 2 Mid in White and Black, a clean mid-cut court profile. Size Men US 10.5 / Women US 12. Brand new without box.",
-  "parcel_in": {
-   "l": 14.0,
-   "w": 12.0,
-   "h": 10.0
-  },
-  "size": "US 10.5",
   "added": "2026-11-04",
   "units_sold": 0
  },
@@ -15136,5 +15075,317 @@
   "added": "2026-11-30",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/bJe8wPgcqb6ddyl29XdZ83J"
+ },
+ {
+  "id": "920203805758",
+  "title": "Nike Air Zoom Pegasus 41 Pure Platinum White / Size: Women US 7 / Men US 5.5",
+  "price": "$71.21",
+  "price_direct": 60.53,
+  "image": "https://i.ebayimg.com/images/g/GRkAAeSw78xrDjV~/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920203805758",
+  "brand": "Nike",
+  "department": "Women",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/GRkAAeSw78xrDjV~/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/6S8AAeSw61FrDjWB/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/SPwAAeSwUxlrDjWA/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/JuYAAeSwfRFrDjWI/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/FbMAAeSwKgprDjWL/s-l1600.jpg"
+  ],
+  "weight_lbs": 2.5,
+  "weight_estimated": true,
+  "description": "The Nike Air Zoom Pegasus 41 in Pure Platinum White for women, size Women US 7 / Men US 5.5. Responsive Air Zoom running shoe with a breathable mesh upper and black Swoosh. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 6
+  },
+  "size": "US 7",
+  "added": "2026-11-30",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/eVqcN5e4i2zH0Lz4i5dZ83K"
+ },
+ {
+  "id": "920203777502",
+  "title": "Nike Ja 1 Scratch 2.0 White Black Basketball / Size: Men US 10.5 / Women US 12",
+  "price": "$53.12",
+  "price_direct": 45.15,
+  "image": "https://i.ebayimg.com/images/g/HewAAeSwaLprDjG3/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920203777502",
+  "brand": "Nike",
+  "department": "Men",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/HewAAeSwaLprDjG3/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/pzkAAeSw8HZrDjG~/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/0l0AAeSw3JprDjG6/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/0R0AAeSwNARrDjIp/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/qw0AAeSwHwlrDjIq/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/0PsAAeSwrStrDjIw/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/RQAAAeSwTyprDjIy/s-l1600.jpg"
+  ],
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "The Nike Ja 1 Scratch 2.0 in White and Black, Ja Morant's signature basketball shoe, size Men US 10.5 / Women US 12. Lightweight court shoe with scratch-mark detailing. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 6
+  },
+  "size": "US 10.5",
+  "added": "2026-11-30",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/7sY9ATaS6gqx1PD15TdZ83L"
+ },
+ {
+  "id": "920203746001",
+  "title": "Nike Air Max SNDR Bright Crimson Ceramic / Size: Women US 10 / Men US 8.5",
+  "price": "$72.11",
+  "price_direct": 61.29,
+  "image": "https://i.ebayimg.com/images/g/rMwAAeSw8-hrDjAk/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920203746001",
+  "brand": "Nike",
+  "department": "Women",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/rMwAAeSw8-hrDjAk/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/itQAAeSw9rJrDjAl/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/hTIAAeSwauVrDjAt/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/-BcAAeSwu2prDjAo/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/EPAAAeSwR8xrDjAn/s-l1600.jpg"
+  ],
+  "weight_lbs": 2.5,
+  "weight_estimated": true,
+  "description": "The Nike Air Max SNDR in Bright Crimson and Bright Ceramic, size Women US 10 / Men US 8.5. Bold gradient upper with zip closure and visible Air cushioning. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 6
+  },
+  "size": "US 10",
+  "added": "2026-11-30",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/6oU9ATf8m7U12TH5m9dZ83M"
+ },
+ {
+  "id": "920203697359",
+  "title": "Nike Air Force 1 Summit White Burgundy Ash / Size: Kids US 6.5Y / Women US 8",
+  "price": "$55.00",
+  "price_direct": 46.75,
+  "image": "https://i.ebayimg.com/images/g/x-IAAeSwwQ9rDizK/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920203697359",
+  "brand": "Nike",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/x-IAAeSwwQ9rDizK/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/xWAAAeSwKl9rDizM/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/kg8AAeSwI2xrDizN/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/bq8AAeSwSL5rDizQ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/wDYAAeSwYCZrDizS/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/08oAAeSwyLNrDizT/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/oh0AAeSwM35rDizV/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/yXsAAeSwyUFrDizW/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Nike Air Force 1 for big kids in Summit White with Burgundy Ash and a gum sole, size Kids US 6.5Y / Women US 8. Classic low-top leather sneaker with an orange Swoosh. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 6
+  },
+  "size": "US 6.5Y",
+  "added": "2026-11-30",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/eVq3cv5xMb6dgKxeWJdZ83N"
+ },
+ {
+  "id": "920203693216",
+  "title": "Nike Downshifter 13 Blue Tint Psychic Blue / Size: Women US 11.5 / Men US 10",
+  "price": "$42.73",
+  "price_direct": 36.32,
+  "image": "https://i.ebayimg.com/images/g/hhkAAeSw8rJrDixb/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920203693216",
+  "brand": "Nike",
+  "department": "Women",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/hhkAAeSw8rJrDixb/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/zegAAeSwrJBrDixd/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/AT0AAeSwoCVrDixe/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/sVMAAeSwV5NrDixf/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/xEMAAeSwiJRrDixg/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/nwcAAeSw~xtrDixi/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/0JYAAeSwyLNrDixj/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/JDoAAeSw-yhrDixl/s-l1600.jpg"
+  ],
+  "weight_lbs": 2.5,
+  "weight_estimated": true,
+  "description": "The Nike Downshifter 13 in Blue Tint and Psychic Blue for women, size Women US 11.5 / Men US 10. Lightweight everyday running shoe with a soft foam midsole. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 6
+  },
+  "size": "US 11.5",
+  "added": "2026-11-30",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/4gM4gzd0efmt51P4i5dZ83O"
+ },
+ {
+  "id": "920203634118",
+  "title": "Nike A'One King of the Court Bleached Turquoise / Size: Kids US 6Y / Women 7.5",
+  "price": "$42.11",
+  "price_direct": 35.79,
+  "image": "https://i.ebayimg.com/images/g/k-EAAeSwYLdrDic8/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920203634118",
+  "brand": "Nike",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/k-EAAeSwYLdrDic8/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/XQkAAeSw7gZrDic9/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/mewAAeSwHQZrDic~/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/sIsAAeSwrJBrDidB/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/zB0AAeSwdIJrDidC/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Nike A'One King of the Court in Bleached Turquoise for kids, A'ja Wilson's signature basketball shoe, size Kids US 6Y / Women US 7.5. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 6
+  },
+  "size": "US 6Y",
+  "added": "2026-11-30",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/9B6bJ12lAcaheCp7uhdZ83P"
+ },
+ {
+  "id": "920203623061",
+  "title": "Nike Court Borough Mid 2 GS White Game Royal Volt / Size: Kids US 6Y / Women 7.5",
+  "price": "$35.11",
+  "price_direct": 29.84,
+  "image": "https://i.ebayimg.com/images/g/Nf4AAeSwoaNrDiUr/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920203623061",
+  "brand": "Nike",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/Nf4AAeSwoaNrDiUr/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/f6wAAeSw5ahrDiUv/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/l~wAAeSwzuNrDiUA/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/suUAAeSwv9ZrDiUk/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ZjgAAeSwWP5rDiUl/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/pJAAAeSwrJBrDiUn/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/tbEAAeSwfu1rDiUo/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/WMYAAeSwH2prDiUr/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Nike Court Borough Mid 2 GS in White, Game Royal and Volt for kids, size Kids US 6Y / Women US 7.5. Mid-top court style with a durable leather upper. Brand new with its original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 6
+  },
+  "size": "US 6Y",
+  "added": "2026-11-30",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/00w3cvbWa4HP2TH15TdZ83Q"
+ },
+ {
+  "id": "920203593440",
+  "title": "Adidas Lite Racer Adapt 7.0 K Cloud White Black / Size: Kids US 7Y / Women US 8",
+  "price": "$33.23",
+  "price_direct": 28.25,
+  "image": "https://i.ebayimg.com/images/g/fVEAAeSwyndrDiNU/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920203593440",
+  "brand": "Adidas",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/fVEAAeSwyndrDiNU/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/LzoAAeSw5z1rDiNW/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/tzYAAeSwGRlrDiNX/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/Q2UAAeSw-UNrDiNZ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/fh8AAeSwtzFrDiNb/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Adidas Lite Racer Adapt 7.0 K in Cloud White and Black for kids, size Kids US 7Y / Women US 8. Slip-on sneaker with a lightweight knit upper. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 6
+  },
+  "size": "US 7Y",
+  "added": "2026-11-30",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/eVqaEXf8m0rzfGtbKxdZ83R"
+ },
+ {
+  "id": "920203300278",
+  "title": "Adidas Samba OG Preschool Cloud White Lucid Pink / Size: Kids US 12C / EU 30",
+  "price": "$43.11",
+  "price_direct": 36.64,
+  "image": "https://i.ebayimg.com/images/g/znQAAeSwiWRrDhJO/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920203300278",
+  "brand": "Adidas",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/znQAAeSwiWRrDhJO/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/LjYAAeSwHtlrDhJU/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/VO4AAeSw3YRrDhJS/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/FmQAAeSwi01rDhJa/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/LhUAAeSwFTlrDhJn/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/N6UAAeSwyLNrDhJp/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Adidas Samba OG Preschool in Cloud White and Lucid Pink, size Kids US 12C. Classic low-top with a leather upper, suede toe overlay and gum outsole. Brand new with its original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 6
+  },
+  "size": "US 12C",
+  "added": "2026-11-30",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/14A28r8JYb6d2TH7uhdZ83S"
+ },
+ {
+  "id": "920203846079",
+  "title": "Nike Air Max Command Royal Blue Obsidian / Size: Men US 10 / Women US 11.5",
+  "price": "$64.95",
+  "price_direct": 55.21,
+  "image": "https://i.ebayimg.com/images/g/TNIAAeSwEaJrDjhQ/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920203846079",
+  "brand": "Nike",
+  "department": "Men",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/TNIAAeSwEaJrDjhQ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/OHUAAeSwOPZrDjhW/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/zWQAAeSwJmNrDjhS/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/FGYAAeSwyLNrDjhV/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/FaMAAeSwVJJrDjha/s-l1600.jpg"
+  ],
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "The Nike Air Max Command in Royal Blue and Obsidian, size Men US 10 / Women US 11.5. Leather and mesh upper with visible Max Air cushioning. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 6
+  },
+  "size": "US 10",
+  "added": "2026-11-30",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/eVq7sL0ds0rzgKxdSFdZ83T"
  }
 ]
