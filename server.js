@@ -1245,6 +1245,11 @@ function newArrivalImg(p) {
 // Product card for the multi-pair emails, copied from the approved
 // mockups: photo on top, then centered name, size and big price. Two of
 // these sit side by side per row (see productGrid).
+// PHOTO RULE (Maria, 2026-12-01 — «nada sale feo en esos correos»): grid
+// card photos ALWAYS render COMPLETE at natural aspect (width:100%,
+// height:auto, white background). NEVER a fixed height or object-fit:
+// cover — that cropped the Jordan Relentless Bred photo in the first
+// Hot Deals send. Uniformity comes from the white card, never cropping.
 function newArrivalCard(p) {
   const link = 'https://andysshoesupply.com/#item-' + encodeURIComponent(p.id);
   const img = escHtml(newArrivalImg(p));
@@ -1252,7 +1257,7 @@ function newArrivalCard(p) {
   const price = '$' + Number(p.price_direct || p.price || 0).toFixed(2);
   const sizeLine = p.size ? `<div style="font-size:14px;color:#555555;margin-top:4px">Size ${escHtml(p.size)}</div>` : '';
   return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:2px solid #eeeeee;border-radius:16px;overflow:hidden">'
-    + `<tr><td style="padding:0"><a href="${link}" style="text-decoration:none"><img src="${img}" alt="${title}" width="272" style="width:100%;height:190px;object-fit:cover;display:block;border:0"></a></td></tr>`
+    + `<tr><td style="padding:0;background:#ffffff"><a href="${link}" style="text-decoration:none"><img src="${img}" alt="${title}" width="272" style="width:100%;height:auto;display:block;border:0"></a></td></tr>`
     + '<tr><td align="center" style="padding:12px 14px 16px;text-align:center">'
     + `<a href="${link}" style="text-decoration:none;color:#111111"><div style="font-size:16px;font-weight:900;color:#111111;line-height:1.25">${title}</div></a>`
     + sizeLine
@@ -1271,7 +1276,7 @@ function hotDealCard(p) {
   const ebay = '$' + ebayPriceOf(p).toFixed(2);
   const sizeLine = p.size ? `<div style="font-size:14px;color:#555555;margin-top:4px">Size ${escHtml(p.size)}</div>` : '';
   return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:2px solid #eeeeee;border-radius:16px;overflow:hidden">'
-    + `<tr><td style="padding:0"><a href="${link}" style="text-decoration:none"><img src="${img}" alt="${title}" width="272" style="width:100%;height:190px;object-fit:cover;display:block;border:0"></a></td></tr>`
+    + `<tr><td style="padding:0;background:#ffffff"><a href="${link}" style="text-decoration:none"><img src="${img}" alt="${title}" width="272" style="width:100%;height:auto;display:block;border:0"></a></td></tr>`
     + '<tr><td align="center" style="padding:12px 14px 16px;text-align:center">'
     + `<a href="${link}" style="text-decoration:none;color:#111111"><div style="font-size:16px;font-weight:900;color:#111111;line-height:1.25">${title}</div></a>`
     + sizeLine
@@ -1936,7 +1941,7 @@ function cartReminderCard({ it, p, baseId }) {
     ? `<div style="font-size:17px;color:#555555;margin-top:6px">${size ? 'Size: ' + escHtml(size) : ''}${size && qty > 1 ? ' · ' : ''}${qty > 1 ? 'Qty ' + qty : ''}</div>`
     : '';
   return '<div style="padding:14px 34px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:2px solid #eeeeee;border-radius:18px;overflow:hidden">'
-    + `<tr><td style="padding:0"><a href="${link}" style="text-decoration:none"><img src="${img}" alt="${title}" width="572" style="width:100%;height:auto;display:block;border:0"></a></td></tr>`
+    + `<tr><td style="padding:0;background:#ffffff"><a href="${link}" style="text-decoration:none"><img src="${img}" alt="${title}" width="572" style="width:100%;height:auto;display:block;border:0"></a></td></tr>`
     + '<tr><td align="center" style="padding:20px 24px 24px;text-align:center">'
     + `<a href="${link}" style="text-decoration:none;color:#111111"><div style="font-size:23px;font-weight:900;color:#111111;line-height:1.25">${title}</div></a>`
     + sizeLine
