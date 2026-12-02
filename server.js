@@ -56,6 +56,11 @@ const storePriceOf = (p) => {
   const e = Number(String(p?.price ?? '').replace(/[^0-9.]/g, ''));
   return Number.isFinite(e) && e > 0 ? e * (1 - DISCOUNT) : 0;
 };
+// The numeric eBay price (p.price is a text string like "$69.00").
+const ebayPriceOf = (p) => {
+  const e = Number(String(p?.price ?? '').replace(/[^0-9.]/g, ''));
+  return Number.isFinite(e) ? e : 0;
+};
 
 // ---------- Database ----------
 const DB_PATH = process.env.DB_PATH || './store.db';
@@ -485,22 +490,54 @@ const EMAIL_SIGNING_SECRET = process.env.EMAIL_SECRET || ADMIN_TOKEN || '';
 const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const textToHtml = (s) => escHtml(s).replace(/\n/g, '<br>');
 
-// Store logo shown at the top of every outgoing email. The image is a
-// dark wordmark banner hosted on the store domain (assets/logo-email.png
-// in the store source + deploy folder) so it blends with the dark
-// header band the standalone templates already use.
-const EMAIL_LOGO_URL = 'https://andysshoesupply.com/assets/logo-email.png';
-const EMAIL_LOGO_IMG = (width) => '<img src="' + EMAIL_LOGO_URL + '" alt="Andy\'s Shoe Supply" width="' + width + '" style="display:inline-block;width:' + width + 'px;max-width:90%;height:auto;border:0">';
-const EMAIL_LOGO_HEADER = '<div style="text-align:center;margin:0 0 20px">' + EMAIL_LOGO_IMG(240) + '</div>';
+// ---------- Brand email design (Maria, approved 2026-12-01) ----------
+// One visual language for EVERY email the store sends, copied from the
+// mockups Maria approved (diseno-correo-carrito): giant red serif
+// ANDY'S wordmark + SHOE SUPPLY pill + "— EST. 2026 —" header, a red
+// band with dashed white borders for headlines, product cards with
+// photos, big black buttons, the categories row and the Hereford
+// footer. Email-safe: tables + inline styles only.
+const EMAIL_BRAND_HEADER =
+  '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:30px 20px 4px;text-align:center">'
+  + '<div style="font-family:Georgia,\'Times New Roman\',serif;font-size:92px;font-weight:900;letter-spacing:2px;color:#e01a22;line-height:.95">ANDY\'S</div>'
+  + '<div style="margin-top:10px"><span style="display:inline-block;border:3px solid #111111;border-radius:999px;padding:4px 26px 6px;font-size:24px;font-weight:900;letter-spacing:6px;color:#111111">SHOE SUPPLY</span></div>'
+  + '<div style="margin-top:12px;font-size:14px;font-weight:700;letter-spacing:4px;color:#e01a22">— EST. 2026 —</div>'
+  + '</td></tr></table>';
+
+const EMAIL_CATS_ROW = '<div style="text-align:center;padding:20px 10px 2px;font-size:15px;font-weight:900;color:#111111">👟 Shoes <span style="margin:0 8px;color:#999999;font-weight:400">·</span> 👕 Clothing <span style="margin:0 8px;color:#999999;font-weight:400">·</span> 🧸 Toys <span style="margin:0 8px;color:#999999;font-weight:400">·</span> 📱 Electronics <span style="margin:0 8px;color:#999999;font-weight:400">·</span> 🚗 Vehicles</div>';
+
+const EMAIL_FOOTER =
+  EMAIL_CATS_ROW
+  + '<div style="text-align:center;padding:6px 30px 28px;font-size:13.5px;line-height:1.7;color:#666666">Andy\'s Shoe Supply · (806) 344-8673 · Hereford, TX</div>';
+
+// Red headline band from the mockups: solid #d3112e with dashed white
+// borders inset top and bottom, spaced kicker, giant white headline.
+function emailBand(kicker, headlineHtml) {
+  return '<div style="font-size:0;line-height:0;height:22px">&nbsp;</div>'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:#d3112e;padding:7px 0">'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="border-top:5px dashed #ffffff;border-bottom:5px dashed #ffffff;padding:26px 24px 30px;text-align:center">'
+    + (kicker ? `<div style="font-size:15px;font-weight:900;letter-spacing:5px;color:#ffc9cd">${kicker}</div>` : '')
+    + `<div style="font-size:48px;font-weight:900;line-height:1.05;color:#ffffff;text-transform:uppercase;margin-top:8px">${headlineHtml}</div>`
+    + '</td></tr></table></td></tr></table>';
+}
+
+// Padded text block for prose sections (the mockups inset body copy).
+const emailBody = (inner) => `<div style="padding:24px 34px 2px;font-size:16px;line-height:1.6;color:#222222">${inner}</div>`;
+
+// Big black block button from the mockups.
+const emailCta = (href, label) => `<div style="padding:24px 34px 4px"><a href="${href}" style="display:block;background:#111111;color:#ffffff;font-size:22px;font-weight:900;letter-spacing:1px;text-decoration:none;text-align:center;padding:18px 10px;border-radius:14px;text-transform:uppercase">${label}</a></div>`;
 
 function emailShell(innerHtml) {
-  return '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1a1a1a">'
-    + EMAIL_LOGO_HEADER
+  return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>'
+    + '<body style="margin:0;padding:0;background:#e9e9e9;font-family:Arial,Helvetica,sans-serif">'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e9e9e9"><tr><td align="center" style="padding:0">'
+    + '<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#ffffff">'
+    + '<tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1a1a1a">'
+    + EMAIL_BRAND_HEADER
     + innerHtml
-    + '<hr style="border:none;border-top:1px solid #ddd;margin:24px 0">'
-    + '<p style="font-size:13px;color:#666">Thanks for shopping small!<br>'
-    + 'Andy\'s Shoe Supply · Hereford, TX · <a href="https://andysshoesupply.com">andysshoesupply.com</a></p>'
-    + '</div>';
+    + EMAIL_FOOTER
+    + '</td></tr></table>'
+    + '</td></tr></table></body></html>';
 }
 
 // Never throws: callers fire-and-forget. Returns { ok, id } / { skipped: true } / { ok: false, error }.
@@ -571,26 +608,28 @@ Andy's Shoe Supply · Hereford, TX
 By creating an account you agree to our Terms & Conditions: https://andysshoesupply.com/terms`;
   const html = ''
     + '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>'
-    + '<body style="margin:0;padding:0;background:#f4f1ea;font-family:Arial,Helvetica,sans-serif">'
-    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f1ea"><tr><td align="center" style="padding:24px 12px">'
-    + '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:14px;overflow:hidden">'
-    + '<tr><td style="background:#111111;padding:34px 28px;text-align:center">'
-    + EMAIL_LOGO_IMG(320)
+    + '<body style="margin:0;padding:0;background:#e9e9e9;font-family:Arial,Helvetica,sans-serif">'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e9e9e9"><tr><td align="center" style="padding:24px 12px">'
+    + '<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#ffffff;border-radius:14px;overflow:hidden">'
+    + '<tr><td style="background:#ffffff">'
+    + EMAIL_BRAND_HEADER
     + '</td></tr>'
-    + '<tr><td style="padding:34px 30px 6px;color:#1a1a1a">'
+    + '<tr><td style="padding:26px 30px 6px;color:#1a1a1a">'
     + `<p style="font-size:22px;font-weight:700;margin:0 0 12px">Hi${first ? ' ' + escHtml(first) : ''}, welcome aboard!</p>`
     + '<p style="font-size:16px;line-height:1.6;margin:0 0 18px">Thanks for creating your account at <strong>Andy\'s Shoe Supply</strong>. You now get our direct-store prices on every pair we carry — Nike, Jordan, Hoka, adidas and more, with new pairs landing all the time.</p>'
     + '</td></tr>'
-    + '<tr><td style="padding:4px 30px"><div style="background:#fff7e0;border:2px dashed #f5c518;border-radius:12px;padding:20px;text-align:center">'
+    + '<tr><td style="padding:4px 30px"><div style="background:#ffffff;border:2px dashed #e01a22;border-radius:12px;padding:20px;text-align:center">'
     + '<div style="font-size:34px;font-weight:800;color:#111111">15% OFF</div>'
     + '<div style="font-size:15px;color:#444444;margin-top:6px">Every pair in our direct store, every day — no code needed.</div>'
     + '</div></td></tr>'
-    + '<tr><td style="padding:26px 30px 8px;text-align:center">'
-    + '<a href="https://andysshoesupply.com" style="display:inline-block;background:#111111;color:#ffffff;font-size:18px;font-weight:700;text-decoration:none;padding:16px 44px;border-radius:999px">Start shopping</a>'
+    + '<tr><td style="padding:8px 30px">'
+    + '<a href="https://andysshoesupply.com" style="display:block;background:#111111;color:#ffffff;font-size:22px;font-weight:900;letter-spacing:1px;text-decoration:none;text-align:center;padding:18px 10px;border-radius:14px;text-transform:uppercase">Start shopping</a>'
     + '</td></tr>'
-    + '<tr><td style="padding:18px 30px 30px;color:#666666;font-size:13px;line-height:1.6;text-align:center">'
-    + '<p style="margin:0 0 10px">Thanks for shopping small!<br>Andy\'s Shoe Supply · Hereford, TX · <a href="https://andysshoesupply.com" style="color:#666666">andysshoesupply.com</a></p>'
+    + '<tr><td style="padding:6px 30px 0;color:#666666;font-size:13px;line-height:1.6;text-align:center">'
     + '<p style="margin:0;font-size:12px;color:#888888">By creating an account you agree to our <a href="https://andysshoesupply.com/terms" style="color:#888888;text-decoration:underline">Terms &amp; Conditions</a>: andysshoesupply.com/terms</p>'
+    + '</td></tr>'
+    + '<tr><td>'
+    + EMAIL_FOOTER
     + '</td></tr>'
     + '</table>'
     + '</td></tr></table>'
@@ -614,20 +653,20 @@ This link expires in 48 hours. If you didn't create this account, just ignore th
 Andy's Shoe Supply · Hereford, TX`;
   const html = ''
     + '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>'
-    + '<body style="margin:0;padding:0;background:#f4f1ea;font-family:Arial,Helvetica,sans-serif">'
-    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f1ea"><tr><td align="center" style="padding:24px 12px">'
-    + '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:14px;overflow:hidden">'
-    + '<tr><td style="background:#111111;padding:34px 28px;text-align:center">'
-    + EMAIL_LOGO_IMG(320)
+    + '<body style="margin:0;padding:0;background:#e9e9e9;font-family:Arial,Helvetica,sans-serif">'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e9e9e9"><tr><td align="center" style="padding:24px 12px">'
+    + '<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#ffffff;border-radius:14px;overflow:hidden">'
+    + '<tr><td style="background:#ffffff">'
+    + EMAIL_BRAND_HEADER
     + '</td></tr>'
-    + '<tr><td style="padding:34px 30px 8px;color:#1a1a1a;text-align:center">'
+    + '<tr><td style="padding:26px 30px 8px;color:#1a1a1a;text-align:center">'
     + `<p style="font-size:24px;font-weight:800;margin:0 0 12px">One last step, ${first ? escHtml(first) : 'friend'}! ✉️</p>`
     + '<p style="font-size:16px;line-height:1.65;margin:0 0 22px">Tap the button below to <strong>confirm your email</strong> and finish creating your account. Then you can shop every pair at <strong>15% OFF the eBay price</strong>.</p>'
-    + `<a href="${link}" style="display:inline-block;background:#d22;color:#ffffff;font-size:18px;font-weight:700;text-decoration:none;padding:16px 44px;border-radius:999px">Confirm my email</a>`
+    + `<a href="${link}" style="display:block;background:#111111;color:#ffffff;font-size:20px;font-weight:900;letter-spacing:1px;text-decoration:none;padding:18px 10px;border-radius:14px;text-align:center;text-transform:uppercase">Confirm my email</a>`
     + '<p style="font-size:13px;color:#888888;margin:18px 0 0">This link expires in 48 hours.<br>If you didn\'t create this account, just ignore this email.</p>'
     + '</td></tr>'
-    + '<tr><td style="padding:18px 30px 30px;color:#666666;font-size:13px;line-height:1.6;text-align:center">'
-    + '<p style="margin:0">Andy\'s Shoe Supply · Hereford, TX · <a href="https://andysshoesupply.com" style="color:#666666">andysshoesupply.com</a></p>'
+    + '<tr><td>'
+    + EMAIL_FOOTER
     + '</td></tr>'
     + '</table>'
     + '</td></tr></table>'
@@ -713,8 +752,8 @@ How was your experience? Review our store:
 ${storeUrl}
 ${itemLinks.length ? `\nReview your items too — your review gets a Verified Purchase badge:\n${itemLinks.map(l => `• ${l.label}: ${l.url}`).join('\n')}\n` : ''}
 — Andy's Shoe Supply`;
-  const html = emailShell(
-    '<p>Thanks for your order!</p>'
+  const html = emailShell(emailBody(
+    '<p style="margin-top:0">Thanks for your order!</p>'
     + (orderLine ? `<p><strong>${escHtml(orderLine)}</strong></p>` : '')
     + '<p>Your payment went through and we\'re getting everything ready. Here\'s your order:</p>'
     + '<ul>' + lines.map(l => `<li>${escHtml(l.label)}${l.qty > 1 ? ` × ${l.qty}` : ''}</li>`).join('') + '</ul>'
@@ -725,7 +764,7 @@ ${itemLinks.length ? `\nReview your items too — your review gets a Verified Pu
       ? '<p>Review your items too — your review gets a <strong>Verified Purchase</strong> badge:</p><ul>'
         + itemLinks.map(l => `<li><a href="${l.url}">${escHtml(l.label)}</a></li>`).join('') + '</ul>'
       : '')
-  );
+  ));
   return sendEmail({ to, subject: "Your Andy's Shoe Supply order is confirmed", html, text });
 }
 
@@ -748,14 +787,14 @@ function sendOrderNotification(session, items, orderId) {
     ? `<p><strong>🎁 ENVOLVER PARA REGALO</strong>${session.metadata.gift_message ? `<br>Mensaje del cliente: ${escHtml(session.metadata.gift_message)}` : ''}</p>`
     : '';
   const text = `¡Nueva venta en tu tienda!\n\nOrden #${orderId || ''}\nCliente: ${shipName} <${buyer}>\n\n${lines.join('\n')}${giftText}\n\nTotal cobrado: $${total}\n\nVela en tu panel: https://andysshoesupply.com/admin\n— Andy's Shoe Supply`;
-  const html = emailShell(
-    '<p><strong>¡Nueva venta en tu tienda!</strong></p>'
+  const html = emailShell(emailBody(
+    '<p style="margin-top:0"><strong>¡Nueva venta en tu tienda!</strong></p>'
     + `<p>Orden #${orderId || ''} — Cliente: ${escHtml(shipName)} &lt;${escHtml(buyer)}&gt;</p>`
     + '<ul>' + lines.map(l => `<li>${escHtml(l.replace(/^• /, ''))}</li>`).join('') + '</ul>'
     + giftHtml
     + `<p><strong>Total cobrado: $${total}</strong></p>`
     + '<p><a href="https://andysshoesupply.com/admin">Verla en tu panel</a></p>'
-  );
+  ));
   return Promise.all(ORDER_NOTIFY_EMAILS.map(to =>
     sendEmail({ to, subject: `Nueva venta en tu tienda — $${total}`, html, text })));
 }
@@ -802,14 +841,14 @@ Tracking number: ${tn}
 ${trackUrl ? `Track your package: ${trackUrl}\n` : ''}
 Thanks for shopping with us!
 — Andy's Shoe Supply`;
-  const html = emailShell(
-    '<p><strong>Good news — your order is on its way!</strong></p>'
+  const html = emailShell(emailBody(
+    '<p style="margin-top:0"><strong>Good news — your order is on its way!</strong></p>'
     + `<p>Order #${order.id}</p>`
     + '<ul>' + lines.map(l => `<li>${escHtml(l.label)}${l.qty > 1 ? ` × ${l.qty}` : ''}</li>`).join('') + '</ul>'
     + `<p>Tracking number: <strong>${escHtml(tn)}</strong></p>`
     + (trackUrl ? `<p><a href="${trackUrl}">Track your package</a></p>` : '')
     + '<p>Thanks for shopping with us!</p>'
-  );
+  ));
   return sendEmail({ to, subject: `Your Andy's Shoe Supply order #${order.id} is on its way`, html, text });
 }
 
@@ -857,8 +896,8 @@ Enjoying them? A quick review helps our small family store a lot:
 Review our store: ${storeUrl}
 ${itemLinks.length ? `\nReview your items too:\n${itemLinks.map(l => `• ${l.label}: ${l.url}`).join('\n')}\n` : ''}
 — Andy's Shoe Supply`;
-  const html = emailShell(
-    '<p><strong>Your order was delivered!</strong></p>'
+  const html = emailShell(emailBody(
+    '<p style="margin-top:0"><strong>Your order was delivered!</strong></p>'
     + `<p>Order #${order.id}</p>`
     + '<ul>' + lines.map(l => `<li>${escHtml(l.label)}${l.qty > 1 ? ` × ${l.qty}` : ''}</li>`).join('') + '</ul>'
     + '<p>Thank you for shopping with Andy\'s Shoe Supply — we hope you love your pair!</p>'
@@ -867,7 +906,7 @@ ${itemLinks.length ? `\nReview your items too:\n${itemLinks.map(l => `• ${l.la
       ? '<p>Review your items too:</p><ul>'
         + itemLinks.map(l => `<li><a href="${l.url}">${escHtml(l.label)}</a></li>`).join('') + '</ul>'
       : '')
-  );
+  ));
   return sendEmail({ to, subject: `Delivered: your Andy's Shoe Supply order #${order.id}`, html, text });
 }
 
@@ -999,7 +1038,7 @@ app.post('/api/admin/send-promo', requireAdmin, async (req, res) => {
     const promoProducts = productIds
       .map(id => CATALOG.find(p => p && String(p.id) === id))
       .filter(p => p && !digestExcluded(p));
-    const cardsHtml = promoProducts.map(newArrivalCard).join('');
+    const cardsHtml = productGrid(promoProducts);
     const cardsText = promoProducts.map(p => `\u2022 ${p.title || p.name || 'Pair'} \u2014 $${Number(p.price_direct || p.price || 0).toFixed(2)} \u2014 https://andysshoesupply.com/#item-${encodeURIComponent(p.id)}`).join('\n');
     if (!RESEND_API_KEY) return res.status(503).json({ error: 'email not configured (set RESEND_API_KEY)' });
     const users = db.prepare('SELECT id, email, name FROM users WHERE unsubscribed = 0 ORDER BY id').all()
@@ -1011,9 +1050,9 @@ app.post('/api/admin/send-promo', requireAdmin, async (req, res) => {
         to: u.email,
         subject,
         html: emailShell(
-          `<div>${textToHtml(text)}</div>`
+          emailBody(`<div>${textToHtml(text)}</div>`)
           + cardsHtml
-          + `<p style="font-size:12px;color:#888;margin-top:20px">You're receiving this because you have an account at Andy's Shoe Supply. <a href="${unsub}">Unsubscribe</a></p>`
+          + emailBody(`<p style="font-size:12px;color:#888;margin:0">You're receiving this because you have an account at Andy's Shoe Supply. <a href="${unsub}">Unsubscribe</a></p>`)
         ),
         text: `${text}${cardsText ? `\n\n${cardsText}` : ''}\n\n—\nDon't want these emails? Unsubscribe here: ${unsub}`,
         headers: { 'List-Unsubscribe': `<${unsub}>` },
@@ -1027,9 +1066,9 @@ app.post('/api/admin/send-promo', requireAdmin, async (req, res) => {
       await sendOwnerPromoCopy({
         subject,
         html: emailShell(
-          `<div>${textToHtml(text)}</div>`
+          emailBody(`<div>${textToHtml(text)}</div>`)
           + cardsHtml
-          + `<p style="font-size:12px;color:#888;margin-top:20px">Review copy for the owner — not sent to customers.</p>`
+          + emailBody(`<p style="font-size:12px;color:#888;margin:0">Review copy for the owner — not sent to customers.</p>`)
         ),
         text,
       });
@@ -1090,8 +1129,8 @@ app.post('/api/cron/send-giveaway-promo', async (req, res) => {
         to: u.email,
         subject: GIVEAWAY_PROMO_SUBJECT,
         html: emailShell(
-          `<div>${textToHtml(GIVEAWAY_PROMO_TEXT)}</div>`
-          + `<p style="font-size:12px;color:#888;margin-top:20px">You're receiving this because you have an account at Andy's Shoe Supply. <a href="${unsub}">Unsubscribe</a></p>`
+          emailBody(`<div>${textToHtml(GIVEAWAY_PROMO_TEXT)}</div>`)
+          + emailBody(`<p style="font-size:12px;color:#888;margin:0">You're receiving this because you have an account at Andy's Shoe Supply. <a href="${unsub}">Unsubscribe</a></p>`)
         ),
         text: `${GIVEAWAY_PROMO_TEXT}\n\n—\nDon't want these emails? Unsubscribe here: ${unsub}`,
         headers: { 'List-Unsubscribe': `<${unsub}>` },
@@ -1106,8 +1145,8 @@ app.post('/api/cron/send-giveaway-promo', async (req, res) => {
       await sendOwnerPromoCopy({
         subject: GIVEAWAY_PROMO_SUBJECT,
         html: emailShell(
-          `<div>${textToHtml(GIVEAWAY_PROMO_TEXT)}</div>`
-          + `<p style="font-size:12px;color:#888;margin-top:20px">Review copy for the owner — not sent to customers.</p>`
+          emailBody(`<div>${textToHtml(GIVEAWAY_PROMO_TEXT)}</div>`)
+          + emailBody(`<p style="font-size:12px;color:#888;margin:0">Review copy for the owner — not sent to customers.</p>`)
         ),
         text: GIVEAWAY_PROMO_TEXT,
       });
@@ -1203,22 +1242,55 @@ function newArrivalImg(p) {
   return /^https?:\/\//i.test(raw) ? raw : ('https://andysshoesupply.com/' + raw.replace(/^\/+/, ''));
 }
 
+// Product card for the multi-pair emails, copied from the approved
+// mockups: photo on top, then centered name, size and big price. Two of
+// these sit side by side per row (see productGrid).
 function newArrivalCard(p) {
   const link = 'https://andysshoesupply.com/#item-' + encodeURIComponent(p.id);
   const img = escHtml(newArrivalImg(p));
   const title = escHtml(p.title || p.name || 'New arrival');
   const price = '$' + Number(p.price_direct || p.price || 0).toFixed(2);
   const sizeLine = p.size ? `<div style="font-size:14px;color:#555555;margin-top:4px">Size ${escHtml(p.size)}</div>` : '';
-  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px;background:#ffffff;border:1px solid #eeeeee;border-radius:14px;overflow:hidden">'
-    + '<tr><td align="center" style="padding:0;background:#ffffff">'
-    + `<a href="${link}" style="text-decoration:none;color:#111111"><img src="${img}" alt="${title}" width="560" style="width:100%;max-width:560px;height:auto;display:block;border:0"></a>`
-    + '</td></tr>'
-    + '<tr><td style="padding:16px 20px 20px;background:#ffffff">'
-    + `<a href="${link}" style="text-decoration:none;color:#111111"><div style="font-size:17px;font-weight:700;color:#111111">${title}</div></a>`
-    + `<div style="font-size:22px;font-weight:800;color:#111111;margin-top:8px">${price} <span style="font-size:12px;font-weight:700;color:#ffffff;background:#d22;padding:3px 9px;border-radius:6px;vertical-align:middle">15% OFF</span></div>`
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:2px solid #eeeeee;border-radius:16px;overflow:hidden">'
+    + `<tr><td style="padding:0"><a href="${link}" style="text-decoration:none"><img src="${img}" alt="${title}" width="272" style="width:100%;height:190px;object-fit:cover;display:block;border:0"></a></td></tr>`
+    + '<tr><td align="center" style="padding:12px 14px 16px;text-align:center">'
+    + `<a href="${link}" style="text-decoration:none;color:#111111"><div style="font-size:16px;font-weight:900;color:#111111;line-height:1.25">${title}</div></a>`
     + sizeLine
-    + `<div style="margin-top:12px"><a href="${link}" style="display:inline-block;background:#111111;color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;padding:12px 30px;border-radius:999px">See this pair</a></div>`
+    + `<div style="font-size:25px;font-weight:900;color:#111111;margin-top:7px">${price}</div>`
     + '</td></tr></table>';
+}
+
+// Hot Deals card (approved mockup): same grid card, plus the red
+// SAVE 15% badge next to the store price and the struck-through eBay
+// price underneath.
+function hotDealCard(p) {
+  const link = 'https://andysshoesupply.com/#item-' + encodeURIComponent(p.id);
+  const img = escHtml(newArrivalImg(p));
+  const title = escHtml(p.title || p.name || 'Hot deal');
+  const price = '$' + storePriceOf(p).toFixed(2);
+  const ebay = '$' + ebayPriceOf(p).toFixed(2);
+  const sizeLine = p.size ? `<div style="font-size:14px;color:#555555;margin-top:4px">Size ${escHtml(p.size)}</div>` : '';
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:2px solid #eeeeee;border-radius:16px;overflow:hidden">'
+    + `<tr><td style="padding:0"><a href="${link}" style="text-decoration:none"><img src="${img}" alt="${title}" width="272" style="width:100%;height:190px;object-fit:cover;display:block;border:0"></a></td></tr>`
+    + '<tr><td align="center" style="padding:12px 14px 16px;text-align:center">'
+    + `<a href="${link}" style="text-decoration:none;color:#111111"><div style="font-size:16px;font-weight:900;color:#111111;line-height:1.25">${title}</div></a>`
+    + sizeLine
+    + `<div style="font-size:25px;font-weight:900;color:#111111;margin-top:7px">${price} <span style="display:inline-block;background:#e01a22;color:#ffffff;font-size:13px;font-weight:900;border-radius:999px;padding:4px 12px;vertical-align:middle">SAVE 15%</span></div>`
+    + `<div style="font-size:15px;color:#999999;font-weight:700;text-decoration:line-through;margin-top:3px">eBay ${ebay}</div>`
+    + '</td></tr></table>';
+}
+
+// Lays products out in the mockups' 2-per-row grid.
+function productGrid(products, cardFn = newArrivalCard) {
+  const list = (products || []).filter(Boolean);
+  let rows = '';
+  for (let i = 0; i < list.length; i += 2) {
+    rows += '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+      + '<td width="50%" valign="top" style="padding:0 8px 16px 0">' + cardFn(list[i]) + '</td>'
+      + '<td width="50%" valign="top" style="padding:0 0 16px 8px">' + (list[i + 1] ? cardFn(list[i + 1]) : '') + '</td>'
+      + '</tr></table>';
+  }
+  return `<div style="padding:16px 26px 0">${rows}</div>`;
 }
 
 // ---------- Featured-picks fallback (Maria, 2026-11-08) ----------
@@ -1239,6 +1311,15 @@ function daysSinceSetting(key) {
   return v ? (Date.now() - new Date(v).getTime()) / 86400000 : Infinity;
 }
 
+// Shared anti-spam gate (Maria): NO promotional email of ANY kind may
+// go out less than FEATURED_MIN_DAYS after the previous one. The
+// new-arrivals digest, the featured picks and Hot Deals all read (and
+// stamp) the same markers, so promos never bunch up in an inbox.
+const PROMO_LAST_SENT_KEYS = ['newarrivals_last_sent', 'featured_last_sent', 'hotdeals_last_sent'];
+function daysSinceLastPromo() {
+  return Math.min(...PROMO_LAST_SENT_KEYS.map(daysSinceSetting));
+}
+
 app.post('/api/cron/new-arrivals', async (req, res) => {
   try {
     const secret = process.env.CRON_SECRET;
@@ -1256,18 +1337,18 @@ app.post('/api/cron/new-arrivals', async (req, res) => {
     // mailed. Works even before the threshold is reached.
     if (dry && testTo) {
       if (!RESEND_API_KEY) return res.status(503).json({ ok: false, error: 'email not configured (set RESEND_API_KEY)' });
-      const cards = candidates.slice(0, 10).map(newArrivalCard).join('');
+      const cards = productGrid(candidates.slice(0, 10));
       await sendEmail({
         to: testTo,
         subject: `[Preview] ${pending} new pairs at Andy's Shoe Supply`,
-        html: emailShell(`<p style="font-size:14px;font-weight:700;letter-spacing:2px;color:#d22;margin:0 0 4px">👀 PREVIEW — NOT MAILED TO ANYONE</p>`
-          + `<p style="font-size:30px;font-weight:800;margin:0 0 10px;color:#111111">NEW ARRIVALS JUST LANDED 👟</p>`
-          + `<p style="font-size:16px;line-height:1.65;color:#333333;margin:0 0 12px">${pending} brand-new pairs just hit our direct store — and remember, everything at Andy's Shoe Supply is always <strong>15% OFF the eBay price</strong>. No codes, no games, every day.</p>`
-          + `<p style="font-size:15px;line-height:1.6;color:#555555;margin:0 0 20px">This is exactly how the email your subscribers would get looks. Here are 10 of the ${pending} fresh pairs:</p>`
+        html: emailShell(emailBody(`<p style="font-size:14px;font-weight:700;letter-spacing:2px;color:#d22;margin:0">👀 PREVIEW — NOT MAILED TO ANYONE</p>`)
+          + emailBand('JUST LANDED', 'New Arrivals')
+          + `<p style="text-align:center;font-size:18.5px;line-height:1.6;color:#222222;padding:24px 40px 2px;margin:0">${pending} brand-new pairs just hit our direct store — and remember, everything at Andy's Shoe Supply is always <strong>15% OFF the eBay price</strong>. No codes, no games, every day.</p>`
+          + `<p style="text-align:center;font-size:15px;line-height:1.6;color:#555555;padding:8px 40px 0;margin:0">This is exactly how the email your subscribers would get looks. Here are 10 of the ${pending} fresh pairs:</p>`
           + cards
-          + `<p style="font-size:15px;line-height:1.6;color:#333333;margin:4px 0 18px">And that's just a taste — there are <strong>${pending} fresh pairs</strong> waiting. They go fast, so don't sleep on your size.</p>`
-          + `<p style="text-align:center;margin:6px 0 18px"><a href="https://andysshoesupply.com/#new-arrivals-rail" style="display:inline-block;background:#d22;color:#fff;font-size:17px;font-weight:700;text-decoration:none;padding:15px 40px;border-radius:999px">Shop all new arrivals</a></p>`
-          + `<p style="font-size:13px;color:#888888;text-align:center;margin:0">100% authentic · Fast US shipping · Free pickup in Hereford, TX</p>`),
+          + emailBody(`<p style="font-size:15px;line-height:1.6;color:#333333;margin:0">And that's just a taste — there are <strong>${pending} fresh pairs</strong> waiting. They go fast, so don't sleep on your size.</p>`)
+          + emailCta('https://andysshoesupply.com/#new-arrivals-rail', 'Shop new arrivals →')
+          + `<p style="text-align:center;color:#444444;font-size:15px;padding:14px 30px 2px;margin:0">100% authentic · Fast US shipping · <strong>FREE pickup in Hereford, TX</strong></p>`),
         text: `PREVIEW (not mailed). NEW ARRIVALS JUST LANDED: ${pending} brand-new pairs at Andy's Shoe Supply, always 15% OFF the eBay price. See: https://andysshoesupply.com/#new-arrivals-rail`,
       });
       return res.json({ ok: true, sent: 0, reason: 'preview', pending, previewTo: testTo });
@@ -1276,7 +1357,7 @@ app.post('/api/cron/new-arrivals', async (req, res) => {
     if (pending < NEWARRIVALS_THRESHOLD) {
       // No batch ready — featured-picks fallback, at most one promo
       // email of any kind every 4 days (Maria, 2026-11-08).
-      const lastAny = Math.min(daysSinceSetting('newarrivals_last_sent'), daysSinceSetting('featured_last_sent'));
+      const lastAny = daysSinceLastPromo();
       if (lastAny < FEATURED_MIN_DAYS)
         return res.json({ ok: true, sent: 0, reason: 'not_ready', pending, threshold: NEWARRIVALS_THRESHOLD });
       const picks = featuredPicks();
@@ -1289,21 +1370,19 @@ app.post('/api/cron/new-arrivals', async (req, res) => {
         .all()
         .filter(u => !isHouseEmail(u.email));
       const fsubject = `10 pairs picked for you: Hoka, Nike, Jordan & New Balance — Andy's Shoe Supply`;
-      const cards = picks.map(newArrivalCard).join('');
+      const cards = productGrid(picks);
       let fsent = 0, ffailed = 0, fsampleHtml = null, fsampleText = null, fsampleUnsub = '';
       for (const u of fusers) {
         const first = String(u.name || '').trim().split(/\s+/)[0];
         const unsub = unsubscribeUrl(req, u.id, u.email);
         const mailHtml = emailShell(
-            `<p style="font-size:14px;font-weight:700;letter-spacing:2px;color:#d22;margin:0 0 4px">TOP BRANDS · FRESH PICKS</p>`
-            + `<p style="font-size:30px;font-weight:800;margin:0 0 10px;color:#111111">10 PAIRS WE PICKED FOR YOU 👟</p>`
-            + `<p style="font-size:17px;font-weight:700;color:#333333;margin:0 0 10px">Hi${first ? ' ' + escHtml(first) : ''}! 👋</p>`
-            + `<p style="font-size:16px;line-height:1.65;color:#333333;margin:0 0 12px">We pulled <strong>10 pairs</strong> from the brands everyone asks for — <strong>Hoka, Nike, Jordan and New Balance</strong> — all in stock right now, and always <strong>15% OFF the eBay price</strong>. No codes, no games, every day.</p>`
+            emailBand('MOST WANTED', 'Top Sellers')
+            + `<p style="text-align:center;font-size:18.5px;line-height:1.6;color:#222222;padding:24px 40px 2px;margin:0">Hi${first ? ' ' + escHtml(first) : ''}! 👋 We pulled <strong>10 pairs</strong> from the brands everyone asks for — <strong>Hoka, Nike, Jordan and New Balance</strong> — all in stock right now, and always <strong>15% OFF the eBay price</strong>. No codes, no games, every day.</p>`
             + cards
-            + `<p style="font-size:15px;line-height:1.6;color:#333333;margin:4px 0 18px">Sizes go fast — if your size is here, grab it before someone else does.</p>`
-            + `<p style="text-align:center;margin:6px 0 18px"><a href="https://andysshoesupply.com/" style="display:inline-block;background:#d22;color:#fff;font-size:17px;font-weight:700;text-decoration:none;padding:15px 40px;border-radius:999px">Shop the store</a></p>`
-            + `<p style="font-size:13px;color:#888888;text-align:center;margin:0 0 10px">100% authentic · Fast US shipping · Free pickup in Hereford, TX</p>`
-            + `<p style="font-size:12px;color:#888;margin-top:10px">You're receiving this because you have an account at Andy's Shoe Supply. <a href="${unsub}">Unsubscribe</a></p>`
+            + emailBody(`<p style="font-size:15px;line-height:1.6;color:#333333;margin:0">Sizes go fast — if your size is here, grab it before someone else does.</p>`)
+            + emailCta('https://andysshoesupply.com/', 'Shop top sellers →')
+            + `<p style="text-align:center;color:#444444;font-size:15px;padding:14px 30px 2px;margin:0">100% authentic · Fast US shipping · <strong>FREE pickup in Hereford, TX</strong></p>`
+            + emailBody(`<p style="font-size:12px;color:#888;margin:0">You're receiving this because you have an account at Andy's Shoe Supply. <a href="${unsub}">Unsubscribe</a></p>`)
           );
         const mailText = `Hi${first ? ' ' + first : ''}! We picked 10 pairs for you from Hoka, Nike, Jordan and New Balance at Andy's Shoe Supply (always 15% OFF the eBay price). See them: https://andysshoesupply.com/\n\n—\nDon't want these emails? Unsubscribe here: ${unsub}`;
         const r = await sendEmail({ to: u.email, subject: fsubject, html: mailHtml, text: mailText, headers: { 'List-Unsubscribe': `<${unsub}>` } });
@@ -1322,6 +1401,11 @@ app.post('/api/cron/new-arrivals', async (req, res) => {
 
     const lastSent = getSetting('newarrivals_last_sent', null);
     if (lastSent && (Date.now() - new Date(lastSent).getTime()) < NEWARRIVALS_MIN_DAYS * 24 * 3600 * 1000)
+      return res.json({ ok: true, sent: 0, reason: 'cooldown', pending });
+
+    // Shared gate: a featured-picks or Hot Deals email inside the last
+    // FEATURED_MIN_DAYS also holds the digest (promos never bunch up).
+    if (Math.min(daysSinceSetting('featured_last_sent'), daysSinceSetting('hotdeals_last_sent')) < FEATURED_MIN_DAYS)
       return res.json({ ok: true, sent: 0, reason: 'cooldown', pending });
 
     if (dry)
@@ -1346,16 +1430,14 @@ app.post('/api/cron/new-arrivals', async (req, res) => {
         ? `Picked for you — ${escHtml([u.favorite_brand, u.favorite_size && ('size ' + u.favorite_size)].filter(Boolean).join(' · '))}.`
         : `Here are 10 of the ${pending} freshest pairs:`;
       const mailHtml = emailShell(
-          `<p style="font-size:14px;font-weight:700;letter-spacing:2px;color:#d22;margin:0 0 4px">FRESH IN STORE</p>`
-          + `<p style="font-size:30px;font-weight:800;margin:0 0 10px;color:#111111">NEW ARRIVALS JUST LANDED 👟</p>`
-          + `<p style="font-size:17px;font-weight:700;color:#333333;margin:0 0 10px">Hi${first ? ' ' + escHtml(first) : ''}! 👋</p>`
-          + `<p style="font-size:16px;line-height:1.65;color:#333333;margin:0 0 12px"><strong>${pending} brand-new pairs</strong> just hit our direct store — and remember, everything at Andy's Shoe Supply is always <strong>15% OFF the eBay price</strong>. No codes, no games, every day.</p>`
-          + `<p style="font-size:15px;line-height:1.6;color:#555555;margin:0 0 20px">${personal}</p>`
-          + picks.map(newArrivalCard).join('')
-          + `<p style="font-size:15px;line-height:1.6;color:#333333;margin:4px 0 18px">And that's just a taste — there are <strong>${pending} fresh pairs</strong> waiting for you. They go fast, so don't sleep on your size.</p>`
-          + `<p style="text-align:center;margin:6px 0 18px"><a href="https://andysshoesupply.com/#new-arrivals-rail" style="display:inline-block;background:#d22;color:#fff;font-size:17px;font-weight:700;text-decoration:none;padding:15px 40px;border-radius:999px">Shop all ${pending} new arrivals</a></p>`
-          + `<p style="font-size:13px;color:#888888;text-align:center;margin:0 0 10px">100% authentic · Fast US shipping · Free pickup in Hereford, TX</p>`
-          + `<p style="font-size:12px;color:#888;margin-top:10px">You're receiving this because you have an account at Andy's Shoe Supply. <a href="${unsub}">Unsubscribe</a></p>`
+          emailBand('JUST LANDED', 'New Arrivals')
+          + `<p style="text-align:center;font-size:18.5px;line-height:1.6;color:#222222;padding:24px 40px 2px;margin:0">Hi${first ? ' ' + escHtml(first) : ''}! 👋 <strong>${pending} brand-new pairs</strong> just hit our direct store — and remember, everything at Andy's Shoe Supply is always <strong>15% OFF the eBay price</strong>. No codes, no games, every day.</p>`
+          + `<p style="text-align:center;font-size:15px;line-height:1.6;color:#555555;padding:8px 40px 0;margin:0">${personal}</p>`
+          + productGrid(picks)
+          + emailBody(`<p style="font-size:15px;line-height:1.6;color:#333333;margin:0">And that's just a taste — there are <strong>${pending} fresh pairs</strong> waiting for you. They go fast, so don't sleep on your size.</p>`)
+          + emailCta('https://andysshoesupply.com/#new-arrivals-rail', 'Shop new arrivals →')
+          + `<p style="text-align:center;color:#444444;font-size:15px;padding:14px 30px 2px;margin:0">100% authentic · Fast US shipping · <strong>FREE pickup in Hereford, TX</strong></p>`
+          + emailBody(`<p style="font-size:12px;color:#888;margin:0">You're receiving this because you have an account at Andy's Shoe Supply. <a href="${unsub}">Unsubscribe</a></p>`)
         );
       const mailText = `Hi${first ? ' ' + first : ''}! ${pending} new pairs just landed at Andy's Shoe Supply (always 15% OFF the eBay price). See them: https://andysshoesupply.com/#new-arrivals-rail\n\n—\nDon't want these emails? Unsubscribe here: ${unsub}`;
       const r = await sendEmail({
@@ -1404,20 +1486,19 @@ app.post('/api/cron/preferences-nudge', async (req, res) => {
     const previewTo = String(req.query.to || '').trim().toLowerCase();
     const accountLink = 'https://andysshoesupply.com/#preferences';
     const bodyHtml = (first, unsub) =>
-      `<p style="font-size:14px;font-weight:700;letter-spacing:2px;color:#d22;margin:0 0 4px">MAKE IT YOURS</p>`
-      + `<p style="font-size:28px;font-weight:800;margin:0 0 10px;color:#111111">Get picks made for YOU 👟</p>`
-      + `<p style="font-size:17px;font-weight:700;color:#333333;margin:0 0 10px">Hi${first ? ' ' + escHtml(first) : ''}! 👋</p>`
+      emailBand('MAKE IT YOURS', 'Get picks made for you')
+      + emailBody(`<p style="font-size:17px;font-weight:700;color:#333333;margin:0 0 10px">Hi${first ? ' ' + escHtml(first) : ''}! 👋</p>`
       + `<p style="font-size:16px;line-height:1.65;color:#333333;margin:0 0 12px">Quick favor that takes 20 seconds: add your <strong>favorite brand</strong> and your <strong>shoe size</strong> to your account. That way, when new pairs land, the email we send you shows the ones <strong>you'll actually love</strong> — your brand, your size, first.</p>`
-      + `<p style="font-size:15px;line-height:1.6;color:#555555;margin:0 0 20px">Go to <strong>My Account → My preferences</strong>, pick your brand and size, hit save. Done. ✅</p>`
-      + `<p style="text-align:center;margin:6px 0 18px"><a href="${accountLink}" style="display:inline-block;background:#d22;color:#fff;font-size:17px;font-weight:700;text-decoration:none;padding:15px 40px;border-radius:999px">Update my preferences</a></p>`
-      + `<p style="font-size:13px;color:#888888;text-align:center;margin:0 0 10px">100% authentic · Always 15% OFF the eBay price · Free pickup in Hereford, TX</p>`
-      + (unsub ? `<p style="font-size:12px;color:#888;margin-top:10px">You're receiving this because you have an account at Andy's Shoe Supply. <a href="${unsub}">Unsubscribe</a></p>` : '');
+      + `<p style="font-size:15px;line-height:1.6;color:#555555;margin:0">Go to <strong>My Account → My preferences</strong>, pick your brand and size, hit save. Done. ✅</p>`)
+      + emailCta(accountLink, 'Update my preferences')
+      + `<p style="text-align:center;color:#444444;font-size:15px;padding:14px 30px 2px;margin:0">100% authentic · Always 15% OFF the eBay price · <strong>FREE pickup in Hereford, TX</strong></p>`
+      + (unsub ? emailBody(`<p style="font-size:12px;color:#888;margin:0">You're receiving this because you have an account at Andy's Shoe Supply. <a href="${unsub}">Unsubscribe</a></p>`) : '');
 
     if (previewTo) {
       await sendEmail({
         to: previewTo,
         subject: `[Preview] Get picks made for you — Andy's Shoe Supply`,
-        html: emailShell(`<p style="font-size:14px;font-weight:700;letter-spacing:2px;color:#d22;margin:0 0 4px">👀 PREVIEW — NOT MAILED TO ANYONE</p>` + bodyHtml('', '')),
+        html: emailShell(emailBody(`<p style="font-size:14px;font-weight:700;letter-spacing:2px;color:#d22;margin:0">👀 PREVIEW — NOT MAILED TO ANYONE</p>`) + bodyHtml('', '')),
         text: `PREVIEW (not mailed). Add your favorite brand and size in My Account so our new-arrivals emails show your pairs first: ${accountLink}`,
       });
       return res.json({ ok: true, sent: 0, reason: 'preview', previewTo });
@@ -1455,6 +1536,114 @@ app.post('/api/cron/preferences-nudge', async (req, res) => {
   } catch (e) {
     console.error('preferences nudge error:', e.message);
     res.status(500).json({ ok: false, error: 'nudge failed', detail: e.message });
+  }
+});
+
+// ---------- Hot Deals promo (Maria, 2026-12-01) ----------
+// A fourth promo flavor in the approved brand design: 4 TOP pairs
+// (Hoka, Nike, Jordan, New Balance, adidas Samba/Gazelle — the brands
+// everyone asks for), in stock, distinct models, ordered by the
+// BIGGEST dollar saving (eBay price − store price). NOT the cheapest
+// pairs — Maria corrected the first brief: Hot Deals = top shoes.
+// Fired manually / by an external cron via POST /api/cron/hot-deals
+// (header x-cron-secret); nothing here schedules it. It shares the
+// global anti-spam gate with the digest and the featured picks
+// (daysSinceLastPromo / FEATURED_MIN_DAYS), and stamps
+// hotdeals_last_sent when it goes out, so no two promos ever land
+// less than 4 days apart.
+const HOT_DEAL_BRANDS = ['hoka', 'nike', 'jordan', 'new balance'];
+function isHotDealProduct(p) {
+  const brand = String(p.brand || '').trim().toLowerCase();
+  if (HOT_DEAL_BRANDS.includes(brand)) return true;
+  if (brand === 'adidas') {
+    const t = String(p.title || p.name || '').toLowerCase();
+    return t.includes('samba') || t.includes('gazelle');
+  }
+  return false;
+}
+function hotDealPicks() {
+  const saving = (p) => ebayPriceOf(p) - storePriceOf(p);
+  const pool = CATALOG.filter(p => p && (p.qty || 0) > 0 && !digestExcluded(p) && isHotDealProduct(p) && saving(p) > 0);
+  const sorted = pool.slice().sort((a, b) => saving(b) - saving(a));
+  return dedupeByModel(sorted).slice(0, 4);
+}
+
+app.post('/api/cron/hot-deals', async (req, res) => {
+  try {
+    const secret = process.env.CRON_SECRET;
+    if (!secret) return res.status(503).json({ ok: false, error: 'CRON_SECRET not configured' });
+    const a = Buffer.from(req.get('x-cron-secret') || ''), b = Buffer.from(secret);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b))
+      return res.status(401).json({ ok: false, error: 'unauthorized' });
+    if (!RESEND_API_KEY) return res.status(503).json({ ok: false, error: 'email not configured (set RESEND_API_KEY)' });
+
+    const dry = req.query.dry === '1';
+    const testTo = String(req.query.to || '').trim().toLowerCase();
+    const picks = hotDealPicks();
+    if (picks.length < 4)
+      return res.json({ ok: true, sent: 0, reason: 'not_ready', picks: picks.length });
+    const lowest = Math.min(...picks.map(p => storePriceOf(p)));
+    const subject = `🔥 Hot Deals: pairs from $${lowest.toFixed(2)} — 15% less than eBay`;
+    const bodyHtml = (first, unsub) =>
+      emailBand('THIS WEEK ONLY', 'Hot Deals 🔥')
+      + `<p style="text-align:center;font-size:18.5px;line-height:1.6;color:#222222;padding:24px 40px 2px;margin:0">Hi${first ? ' ' + escHtml(first) : ''}! 👋 Real deals, priced to move — <strong>15% less than on eBay</strong> and gone when they're gone:</p>`
+      + productGrid(picks, hotDealCard)
+      + emailCta('https://andysshoesupply.com/', 'Shop hot deals →')
+      + `<p style="text-align:center;color:#444444;font-size:15px;padding:14px 30px 2px;margin:0">100% authentic · <strong>FREE pickup in Hereford, TX</strong> · Fast shipping anywhere in the US</p>`
+      + (unsub ? emailBody(`<p style="font-size:12px;color:#888;margin:0">You're receiving this because you have an account at Andy's Shoe Supply. <a href="${unsub}">Unsubscribe</a></p>`) : '');
+    const bodyText = (first, unsub) =>
+      `Hi${first ? ' ' + first : ''}! This week's Hot Deals at Andy's Shoe Supply — top pairs, 15% less than on eBay:\n\n`
+      + picks.map(p => `🔥 ${p.title || p.name} — $${storePriceOf(p).toFixed(2)} (eBay $${ebayPriceOf(p).toFixed(2)}) — https://andysshoesupply.com/#item-${encodeURIComponent(p.id)}`).join('\n')
+      + `\n\nShop: https://andysshoesupply.com/\n\n—\nDon't want these emails? Unsubscribe here: ${unsub}`;
+
+    // Preview to a single address, without touching the gate.
+    if (dry && testTo) {
+      await sendEmail({
+        to: testTo,
+        subject: `[Preview] ${subject}`,
+        html: emailShell(emailBody(`<p style="font-size:14px;font-weight:700;letter-spacing:2px;color:#d22;margin:0">👀 PREVIEW — NOT MAILED TO ANYONE</p>`) + bodyHtml('', '')),
+        text: `PREVIEW (not mailed). ${subject}. See: https://andysshoesupply.com/`,
+      });
+      return res.json({ ok: true, sent: 0, reason: 'preview', previewTo: testTo, picks: picks.map(p => String(p.id)) });
+    }
+    if (dry)
+      return res.json({ ok: true, sent: 0, reason: 'dry_run', picks: picks.map(p => ({ id: p.id, title: p.title, price: ebayPriceOf(p), price_direct: storePriceOf(p), saving: ebayPriceOf(p) - storePriceOf(p) })) });
+
+    // Shared anti-spam gate: no promo of any kind in the last 4 days.
+    // {"force": true} skips ONLY this gate — Maria's direct order for
+    // the first Hot Deals send (2026-12-01: «Sí, envíalo a todos»).
+    // Every other condition (verified subscribers, house exclusions,
+    // top in-stock pairs, distinct models) always applies.
+    const force = (req.body && req.body.force === true) || req.query.force === '1';
+    if (!force && daysSinceLastPromo() < FEATURED_MIN_DAYS)
+      return res.json({ ok: true, sent: 0, reason: 'cooldown', lastPromoDays: daysSinceLastPromo() });
+    if (force) console.log('[email] hot deals: gate skipped by force (Maria\'s direct order)');
+
+    const users = db.prepare('SELECT id, email, name FROM users WHERE unsubscribed = 0 AND email_verified = 1 ORDER BY id')
+      .all()
+      .filter(u => !isHouseEmail(u.email));
+    let sent = 0, failed = 0;
+    let sampleHtml = null, sampleText = null, sampleUnsub = ''; // first successful send, for the owner's review copy
+    for (const u of users) {
+      const first = String(u.name || '').trim().split(/\s+/)[0];
+      const unsub = unsubscribeUrl(req, u.id, u.email);
+      const mailHtml = emailShell(bodyHtml(first, unsub));
+      const mailText = bodyText(first, unsub);
+      const r = await sendEmail({ to: u.email, subject, html: mailHtml, text: mailText, headers: { 'List-Unsubscribe': `<${unsub}>` } });
+      if (r.ok) { sent++; if (!sampleHtml) { sampleHtml = mailHtml; sampleText = mailText; sampleUnsub = unsub; } } else failed++;
+      if (users.length > 1) await new Promise(done => setTimeout(done, 350));
+    }
+    console.log(`[email] hot deals: ${sent} sent, ${failed} failed, ${users.length} recipients`);
+    if (sent > 0) setSetting('hotdeals_last_sent', new Date().toISOString());
+    if (sent > 0 && sampleHtml) {
+      const safeHtml = sampleUnsub ? sampleHtml.split(sampleUnsub).join('#') : sampleHtml;
+      const safeText = sampleUnsub ? sampleText.split(sampleUnsub).join('(unsubscribe link disabled in your review copy)') : sampleText;
+      await sendOwnerPromoCopy({ subject, html: safeHtml, text: safeText });
+    }
+    res.json({ ok: true, sent, failed, recipients: users.length, picks: picks.map(p => String(p.id)), ownerCopy: sent > 0 && !!sampleHtml });
+  } catch (e) {
+    console.error('hot deals error:', e.message);
+    res.status(500).json({ ok: false, error: 'hot deals failed', detail: e.message });
   }
 });
 
@@ -1612,14 +1801,14 @@ function sendCartNotification(items, itemCount, subtotalCents, email) {
   const lines = (items || []).map(it => `• ${orderItemTitle(it)}${Number(it.qty) > 1 ? ` × ${it.qty}` : ''}`);
   const who = email ? `Cliente: ${email}` : 'Visitante (sin cuenta)';
   const text = `¡Carrito nuevo en tu página!\n\n${who}\n\n${lines.join('\n')}\n\nSubtotal: $${subtotal}\n\nTodavía NO es venta — es un carrito activo. Si paga, te llega el aviso de venta.\nVelo en tu panel: https://andysshoesupply.com/admin\n— Andy's Shoe Supply`;
-  const html = emailShell(
-    '<p><strong>¡Carrito nuevo en tu página!</strong></p>'
+  const html = emailShell(emailBody(
+    '<p style="margin-top:0"><strong>¡Carrito nuevo en tu página!</strong></p>'
     + `<p>${escHtml(who)}</p>`
     + '<ul>' + lines.map(l => `<li>${escHtml(l.replace(/^• /, ''))}</li>`).join('') + '</ul>'
     + `<p><strong>Subtotal: $${subtotal}</strong></p>`
     + '<p>Todavía NO es venta — es un carrito activo. Si paga, te llega el aviso de venta.</p>'
     + '<p><a href="https://andysshoesupply.com/admin">Verlo en tu panel</a></p>'
-  );
+  ));
   return Promise.all(ORDER_NOTIFY_EMAILS.map(to =>
     sendEmail({ to, subject: `🛒 Carrito nuevo en tu página — $${subtotal}`, html, text })));
 }
@@ -1686,8 +1875,8 @@ app.get('/api/admin/carts', requireAdmin, (req, res) => {
 
 // ---------- Abandoned-cart reminder (Maria, approved 2026-12-01) ----------
 // ONE courtesy email per cart, ever — big-brand style ("Still thinking it
-// over?"), in the New Arrivals visual language: brand header, big
-// headline and a photo card per item (Maria, 2026-12-01: the plain-text
+// over?"), in the approved brand design: brand header, red band headline
+// and a photo card per item (Maria, 2026-12-01: the plain-text
 // first version "salió mal" — the reminder must be pretty, with the
 // shoe's photo, and always sent from the store's own account/mailer).
 // Sent only when ALL of these hold:
@@ -1731,10 +1920,10 @@ function cartReminderSizeOf(it, p) {
   return p && p.size ? String(p.size) : '';
 }
 
-// One product card in the New Arrivals visual language (photo on top,
-// name, price with the 15% OFF badge, size line, black pill button) but
-// linking to the product's own page /p/<id>/. Maria (2026-12-01): the
-// reminder must look like New Arrivals and carry the shoe's PHOTO —
+// One product card in the approved mockup's big-card style (photo on
+// top, centered name, size, giant price with the black 15% OFF VS EBAY
+// badge) linking to the product's own page /p/<id>/. Maria (2026-12-01):
+// the reminder must carry the shoe's PHOTO in the pretty brand design —
 // the first version's plain text list "salió mal".
 function cartReminderCard({ it, p, baseId }) {
   const link = `https://andysshoesupply.com/p/${baseId}/`;
@@ -1744,18 +1933,15 @@ function cartReminderCard({ it, p, baseId }) {
   const size = cartReminderSizeOf(it, p);
   const qty = Math.max(1, Number(it.qty) || 1);
   const sizeLine = (size || qty > 1)
-    ? `<div style="font-size:14px;color:#555555;margin-top:4px">${size ? 'Size ' + escHtml(size) : ''}${size && qty > 1 ? ' · ' : ''}${qty > 1 ? 'Qty ' + qty : ''}</div>`
+    ? `<div style="font-size:17px;color:#555555;margin-top:6px">${size ? 'Size: ' + escHtml(size) : ''}${size && qty > 1 ? ' · ' : ''}${qty > 1 ? 'Qty ' + qty : ''}</div>`
     : '';
-  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px;background:#ffffff;border:1px solid #eeeeee;border-radius:14px;overflow:hidden">'
-    + '<tr><td align="center" style="padding:0;background:#ffffff">'
-    + `<a href="${link}" style="text-decoration:none;color:#111111"><img src="${img}" alt="${title}" width="560" style="width:100%;max-width:560px;height:auto;display:block;border:0"></a>`
-    + '</td></tr>'
-    + '<tr><td style="padding:16px 20px 20px;background:#ffffff">'
-    + `<a href="${link}" style="text-decoration:none;color:#111111"><div style="font-size:17px;font-weight:700;color:#111111">${title}</div></a>`
-    + `<div style="font-size:22px;font-weight:800;color:#111111;margin-top:8px">${price} <span style="font-size:12px;font-weight:700;color:#ffffff;background:#d22;padding:3px 9px;border-radius:6px;vertical-align:middle">15% OFF</span></div>`
+  return '<div style="padding:14px 34px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:2px solid #eeeeee;border-radius:18px;overflow:hidden">'
+    + `<tr><td style="padding:0"><a href="${link}" style="text-decoration:none"><img src="${img}" alt="${title}" width="572" style="width:100%;height:auto;display:block;border:0"></a></td></tr>`
+    + '<tr><td align="center" style="padding:20px 24px 24px;text-align:center">'
+    + `<a href="${link}" style="text-decoration:none;color:#111111"><div style="font-size:23px;font-weight:900;color:#111111;line-height:1.25">${title}</div></a>`
     + sizeLine
-    + `<div style="margin-top:12px"><a href="${link}" style="display:inline-block;background:#111111;color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;padding:12px 30px;border-radius:999px">Complete your order</a></div>`
-    + '</td></tr></table>';
+    + `<div style="margin-top:12px"><span style="font-size:44px;font-weight:900;color:#111111">${price}</span> <span style="display:inline-block;background:#111111;color:#ffffff;font-size:14px;font-weight:900;letter-spacing:1px;padding:5px 14px;border-radius:999px;vertical-align:middle">15% OFF VS EBAY</span></div>`
+    + '</td></tr></table></div>';
 }
 
 // Builds and sends the reminder for ONE cart row. Returns { sent: true }
@@ -1801,18 +1987,16 @@ async function sendCartReminder(row, { force = false } = {}) {
     : 'Good news — everything in your cart is still available.';
   const text = `Hi there,\n\nYou left this in your cart at Andy's Shoe Supply:\n\n${itemText.join('\n')}\n\n${urgencyText}\n\n👉 Complete your order here:\n${heroUrl}\n\nFREE pickup in Hereford, TX, or fast shipping anywhere in the US.\n\n— Andy's Shoe Supply\nThis is a one-time courtesy reminder. No spam, ever.`;
   const urgencyHtml = urgent
-    ? `<p style="font-size:16px;line-height:1.6;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:12px 16px;margin:0 0 18px">${escHtml(urgencyText)}</p>`
-    : `<p style="font-size:16px;line-height:1.6;color:#333333;margin:0 0 18px">${escHtml(urgencyText)}</p>`;
+    ? `<div style="padding:20px 34px 0"><div style="background:#e01a22;color:#ffffff;text-align:center;font-size:19px;font-weight:900;padding:14px 16px;border-radius:12px">${escHtml(urgencyText)}</div></div>`
+    : `<p style="font-size:16px;line-height:1.6;color:#333333;text-align:center;padding:20px 40px 0;margin:0">${escHtml(urgencyText)}</p>`;
   const html = emailShell(
-    '<p style="font-size:14px;font-weight:700;letter-spacing:2px;color:#d22;margin:0 0 4px">YOUR CART MISSES YOU</p>'
-    + '<p style="font-size:30px;font-weight:800;margin:0 0 10px;color:#111111">STILL THINKING IT OVER? 👟</p>'
-    + '<p style="font-size:17px;font-weight:700;color:#333333;margin:0 0 10px">Hi there! 👋</p>'
-    + '<p style="font-size:16px;line-height:1.65;color:#333333;margin:0 0 16px">You left this in your cart at Andy\'s Shoe Supply — we saved it for you, but we can\'t hold it forever:</p>'
+    emailBand('YOUR CART MISSES YOU', 'Still thinking<br>it over?')
+    + '<p style="text-align:center;font-size:19px;line-height:1.6;color:#222222;padding:26px 40px 4px;margin:0">Hi there! 👋 You left this in your cart at Andy\'s Shoe Supply — we saved it for you, but we can\'t hold it forever:</p>'
     + lines.map(cartReminderCard).join('')
     + urgencyHtml
-    + `<p style="text-align:center;margin:6px 0 18px"><a href="${heroUrl}" style="display:inline-block;background:#d22;color:#fff;font-size:17px;font-weight:700;text-decoration:none;padding:15px 40px;border-radius:999px">Complete your order</a></p>`
-    + '<p style="font-size:13px;color:#888888;text-align:center;margin:0 0 10px">100% authentic · FREE pickup in Hereford, TX · Fast shipping anywhere in the US</p>'
-    + '<p style="font-size:13px;color:#666666;text-align:center;margin:0">This is a one-time courtesy reminder. No spam, ever.</p>'
+    + emailCta(heroUrl, 'Complete your order →')
+    + '<p style="text-align:center;color:#444444;font-size:15px;padding:16px 30px 2px;margin:0">100% authentic · <strong>FREE pickup in Hereford, TX</strong> · Fast shipping anywhere in the US</p>'
+    + '<p style="text-align:center;font-size:12.5px;color:#999999;padding:2px 30px 4px;margin:0">This is a one-time courtesy reminder. No spam, ever.</p>'
   );
 
   // Claim this cart's one reminder before sending (atomic: a second
@@ -2075,7 +2259,7 @@ function offerPublicView(o) {
     status: offerStatus(o), round: o.round || 1, expires_at: o.expires_at, lang: o.lang };
 }
 async function offerAlertOwners(subject, textBody) {
-  const html = emailShell('<p>' + escHtml(textBody).replace(/\n/g, '<br>') + '</p>');
+  const html = emailShell(emailBody('<p style="margin:0">' + escHtml(textBody).replace(/\n/g, '<br>') + '</p>'));
   await Promise.all(OFFER_ALERT_EMAILS.map(to => sendEmail({ to, subject, html, text: textBody })))
     .catch(e => console.error('offer owner alert failed:', e.message));
 }
@@ -2126,14 +2310,14 @@ app.post('/api/offers', async (req, res) => {
     const house = isHouseEmail(email);
     {
       const text = `¡Nueva oferta en tu página!\n\nProducto: ${title}${size ? `\nTalla: ${size}` : ''}\nPrecio en tu página: $${listed.toFixed(2)}\nOFERTA DEL CLIENTE: $${amount.toFixed(2)}${pct != null ? ` (${pct}% menos)` : ''}\n\nCliente: ${name}\nCorreo: ${email}${phone ? `\nTeléfono: ${phone}` : ''}${message ? `\nMensaje: ${message}` : ''}\n\nRespóndele directo a su correo (${email}).\nVer el producto: ${productUrl}\nTodas las ofertas: https://andysshoesupply.com/ofertas\n— Andy's Shoe Supply`;
-      const html = emailShell(
-        '<p><strong>¡Nueva oferta en tu página!</strong></p>'
+      const html = emailShell(emailBody(
+        '<p style="margin-top:0"><strong>¡Nueva oferta en tu página!</strong></p>'
         + `<p><strong>Producto:</strong> ${escHtml(title)}${size ? `<br><strong>Talla:</strong> ${escHtml(size)}` : ''}</p>`
         + `<p>Precio en tu página: $${listed.toFixed(2)}<br><strong style="font-size:20px">Oferta del cliente: $${amount.toFixed(2)}</strong>${pct != null ? ` (${pct}% menos)` : ''}</p>`
         + `<p><strong>Cliente:</strong> ${escHtml(name)}<br><strong>Correo:</strong> <a href="mailto:${escHtml(email)}">${escHtml(email)}</a>${phone ? `<br><strong>Teléfono:</strong> ${escHtml(phone)}` : ''}${message ? `<br><strong>Mensaje:</strong> ${escHtml(message)}` : ''}</p>`
         + `<p>Respóndele directo a su correo.</p>`
         + `<p><a href="${productUrl}">Ver el producto</a> · <a href="https://andysshoesupply.com/ofertas">Ver todas las ofertas</a></p>`
-      );
+      ));
       Promise.all(OFFER_ALERT_EMAILS.map(to =>
         sendEmail({ to, subject: `💰 Nueva oferta: $${amount.toFixed(2)} por ${title.slice(0, 60)}`, html, text })))
         .catch(e => console.error('offer owner email failed:', e.message));
@@ -2142,9 +2326,9 @@ app.post('/api/offers', async (req, res) => {
       const cText = lang === 'es'
         ? `¡Hola ${name}! Recibimos tu oferta de $${amount.toFixed(2)} por ${title}${size ? ` (talla ${size})` : ''}. Te respondemos en menos de 24 horas a este correo.\n\nTu código de oferta: ${newCode}\nCon tu correo y este código puedes ver el estado de tu oferta, aceptar una contraoferta y pagar directo en la página del producto (${productUrl}), en «Ya mandé una oferta». ¡Gracias por tu oferta!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`
         : `Hi ${name}! We received your offer of $${amount.toFixed(2)} for ${title}${size ? ` (size ${size})` : ''}. We reply within 24 hours to this email.\n\nYour offer code: ${newCode}\nWith your email and this code you can check your offer's status, accept a counteroffer and pay right on the product page (${productUrl}), under "I already sent an offer". Thanks for your offer!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`;
-      const cHtml = emailShell(lang === 'es'
-        ? `<p>¡Hola ${escHtml(name)}! Recibimos tu oferta de <strong>$${amount.toFixed(2)}</strong> por <strong>${escHtml(title)}</strong>${size ? ` (talla ${escHtml(size)})` : ''}.</p><p>La revisamos y te respondemos a este correo muy pronto. ¡Gracias por tu oferta!</p>`
-        : `<p>Hi ${escHtml(name)}! We received your offer of <strong>$${amount.toFixed(2)}</strong> for <strong>${escHtml(title)}</strong>${size ? ` (size ${escHtml(size)})` : ''}.</p><p>We'll review it and reply to this email very soon. Thanks for your offer!</p>`);
+      const cHtml = emailShell(emailBody(lang === 'es'
+        ? `<p style="margin-top:0">¡Hola ${escHtml(name)}! Recibimos tu oferta de <strong>$${amount.toFixed(2)}</strong> por <strong>${escHtml(title)}</strong>${size ? ` (talla ${escHtml(size)})` : ''}.</p><p>La revisamos y te respondemos a este correo muy pronto. ¡Gracias por tu oferta!</p>`
+        : `<p style="margin-top:0">Hi ${escHtml(name)}! We received your offer of <strong>$${amount.toFixed(2)}</strong> for <strong>${escHtml(title)}</strong>${size ? ` (size ${escHtml(size)})` : ''}.</p><p>We'll review it and reply to this email very soon. Thanks for your offer!</p>`));
       sendEmail({ to: email, subject: lang === 'es' ? 'Recibimos tu oferta — Andy\'s Shoe Supply' : 'We received your offer — Andy\'s Shoe Supply', html: cHtml, text: cText })
         .catch(e => console.error('offer customer email failed:', e.message));
       }
@@ -2194,8 +2378,12 @@ app.post('/api/admin/offers/:id/accept', requireAdmin, async (req, res) => {
       ? `¡Hola ${o.name}! ¡ACEPTAMOS tu oferta de $${amt} por ${title}${sizeBit}!\n\nPaga tu par aquí:\n${payUrl}\n\nTotal al pagar: $${amt} + $9.00 de envío. ¿Prefieres recoger gratis en Hereford, TX? Respóndenos a este correo ANTES de pagar y te lo ajustamos.\nOjo: el par sigue a la venta hasta que se complete el pago; si alguien más lo compra primero, te avisamos.\n\nTu código de oferta: ${code}\n¿Prefieres pagar directo en la página? Entra a ${productUrl}, abre «Haz una oferta» y usa tu correo y este código en «Ya mandé una oferta».\n\n¡Gracias!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`
       : `Hi ${o.name}! We ACCEPTED your offer of $${amt} for ${title}${sizeBit}!\n\nPay for your pair here:\n${payUrl}\n\nTotal at checkout: $${amt} + $9.00 shipping. Prefer free pickup in Hereford, TX? Reply to this email BEFORE paying and we'll set it up.\nNote: the pair stays listed until payment is completed; if someone else buys it first, we'll let you know.\n\nYour offer code: ${code}\nPrefer to pay right on the page? Go to ${productUrl}, open "Make an offer" and use your email and this code under "I already sent an offer".\n\nThank you!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`;
     const html = emailShell(o.lang === 'es'
-      ? `<p>¡Hola ${escHtml(o.name)}! <strong>¡ACEPTAMOS tu oferta de $${amt}</strong> por <strong>${escHtml(title)}</strong>${escHtml(sizeBit)}.</p><p style="font-size:18px"><a href="${payUrl}"><strong>👉 Pagar mi par — $${amt}</strong></a></p><p>Total al pagar: $${amt} + $9.00 de envío. ¿Prefieres recoger gratis en Hereford, TX? Respóndenos a este correo <strong>antes</strong> de pagar y te lo ajustamos.</p><p>Tu código de oferta: <strong>${code}</strong> — ¿prefieres pagar directo en la página? Entra a <a href="${productUrl}">la página del producto</a>, abre «Haz una oferta» y usa tu correo y este código en «Ya mandé una oferta».</p><p>El par sigue a la venta hasta que se complete el pago.</p>`
-      : `<p>Hi ${escHtml(o.name)}! <strong>We ACCEPTED your offer of $${amt}</strong> for <strong>${escHtml(title)}</strong>${escHtml(sizeBit)}.</p><p style="font-size:18px"><a href="${payUrl}"><strong>👉 Pay for my pair — $${amt}</strong></a></p><p>Total at checkout: $${amt} + $9.00 shipping. Prefer free pickup in Hereford, TX? Reply to this email <strong>before</strong> paying and we'll set it up.</p><p>Your offer code: <strong>${code}</strong> — prefer to pay right on the page? Go to <a href="${productUrl}">the product page</a>, open "Make an offer" and use your email and this code under "I already sent an offer".</p><p>The pair stays listed until payment is completed.</p>`);
+      ? emailBody(`<p style="margin-top:0">¡Hola ${escHtml(o.name)}! <strong>¡ACEPTAMOS tu oferta de $${amt}</strong> por <strong>${escHtml(title)}</strong>${escHtml(sizeBit)}.</p>`)
+        + emailCta(payUrl, `👉 Pagar mi par — $${amt}`)
+        + emailBody(`<p style="margin-top:0">Total al pagar: $${amt} + $9.00 de envío. ¿Prefieres recoger gratis en Hereford, TX? Respóndenos a este correo <strong>antes</strong> de pagar y te lo ajustamos.</p><p>Tu código de oferta: <strong>${code}</strong> — ¿prefieres pagar directo en la página? Entra a <a href="${productUrl}">la página del producto</a>, abre «Haz una oferta» y usa tu correo y este código en «Ya mandé una oferta».</p><p>El par sigue a la venta hasta que se complete el pago.</p>`)
+      : emailBody(`<p style="margin-top:0">Hi ${escHtml(o.name)}! <strong>We ACCEPTED your offer of $${amt}</strong> for <strong>${escHtml(title)}</strong>${escHtml(sizeBit)}.</p>`)
+        + emailCta(payUrl, `👉 Pay for my pair — $${amt}`)
+        + emailBody(`<p style="margin-top:0">Total at checkout: $${amt} + $9.00 shipping. Prefer free pickup in Hereford, TX? Reply to this email <strong>before</strong> paying and we'll set it up.</p><p>Your offer code: <strong>${code}</strong> — prefer to pay right on the page? Go to <a href="${productUrl}">the product page</a>, open "Make an offer" and use your email and this code under "I already sent an offer".</p><p>The pair stays listed until payment is completed.</p>`));
     await sendEmail({ to: o.email, subject: o.lang === 'es' ? `✅ ¡Aceptamos tu oferta de $${amt}! Paga aquí tu par` : `✅ We accepted your $${amt} offer! Pay for your pair here`, html, text });
     res.json({ ok: true, payUrl });
   } catch (e) {
@@ -2218,9 +2406,9 @@ app.post('/api/admin/offers/:id/reject', requireAdmin, async (req, res) => {
     const text = o.lang === 'es'
       ? `Hola ${o.name}, gracias por tu oferta de $${amt} por ${title}. Esta vez no la podemos aceptar${listed ? `; el precio en la página es $${listed}` : ''}. Si quieres, mándanos otra oferta o compra el par directo aquí: ${productUrl}\n\n¡Gracias por pensar en nosotros!\n— Andy's Shoe Supply · Hereford, TX`
       : `Hi ${o.name}, thanks for your offer of $${amt} for ${title}. We can't accept that one this time${listed ? `; the listed price on our site is $${listed}` : ''}. You're welcome to send another offer, or grab the pair right away here: ${productUrl}\n\nThanks for thinking of us!\n— Andy's Shoe Supply · Hereford, TX`;
-    const html = emailShell(o.lang === 'es'
-      ? `<p>Hola ${escHtml(o.name)}, gracias por tu oferta de <strong>$${amt}</strong> por <strong>${escHtml(title)}</strong>. Esta vez no la podemos aceptar${listed ? `; el precio en la página es <strong>$${listed}</strong>` : ''}.</p><p>Si quieres, mándanos otra oferta o <a href="${productUrl}">compra el par directo aquí</a>.</p><p>¡Gracias por pensar en nosotros!</p>`
-      : `<p>Hi ${escHtml(o.name)}, thanks for your offer of <strong>$${amt}</strong> for <strong>${escHtml(title)}</strong>. We can't accept that one this time${listed ? `; the listed price on our site is <strong>$${listed}</strong>` : ''}.</p><p>You're welcome to send another offer, or <a href="${productUrl}">grab the pair right away here</a>.</p><p>Thanks for thinking of us!</p>`);
+    const html = emailShell(emailBody(o.lang === 'es'
+      ? `<p style="margin-top:0">Hola ${escHtml(o.name)}, gracias por tu oferta de <strong>$${amt}</strong> por <strong>${escHtml(title)}</strong>. Esta vez no la podemos aceptar${listed ? `; el precio en la página es <strong>$${listed}</strong>` : ''}.</p><p>Si quieres, mándanos otra oferta o <a href="${productUrl}">compra el par directo aquí</a>.</p><p>¡Gracias por pensar en nosotros!</p>`
+      : `<p style="margin-top:0">Hi ${escHtml(o.name)}, thanks for your offer of <strong>$${amt}</strong> for <strong>${escHtml(title)}</strong>. We can't accept that one this time${listed ? `; the listed price on our site is <strong>$${listed}</strong>` : ''}.</p><p>You're welcome to send another offer, or <a href="${productUrl}">grab the pair right away here</a>.</p><p>Thanks for thinking of us!</p>`));
     sendEmail({ to: o.email, subject: o.lang === 'es' ? 'Sobre tu oferta — Andy\'s Shoe Supply' : 'About your offer — Andy\'s Shoe Supply', html, text })
       .catch(e => console.error('offer reject email failed:', e.message));
     res.json({ ok: true });
@@ -2271,8 +2459,12 @@ app.post('/api/admin/offers/:id/counter', requireAdmin, async (req, res) => {
       ? `¡Hola ${o.name}! Gracias por tu oferta de $${amt} por ${title}${sizeBit}. No llegamos a ese precio, pero te hacemos una CONTRAOFERTA: $${ctr}.\n\nSi te sirve, paga tu par aquí:\n${payUrl}\n\nTotal al pagar: $${ctr} + $9.00 de envío. ¿Prefieres recoger gratis en Hereford, TX? Respóndenos a este correo ANTES de pagar y te lo ajustamos.\nTu código de oferta: ${code} — también puedes pagar directo en la página del producto (${productUrl}) con tu correo y este código, en «Ya mandé una oferta».\nEsta contraoferta vence en 96 horas (4 días). ¿No te sirve? Puedes aceptarla, rechazarla o contraofertar de nuevo desde la página del producto, en «Ya mandé una oferta», con tu correo y tu código.\n\n¡Gracias!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`
       : `Hi ${o.name}! Thanks for your offer of $${amt} for ${title}${sizeBit}. We can't quite do that price, but here's our COUNTEROFFER: $${ctr}.\n\nIf that works for you, pay for your pair here:\n${payUrl}\n\nTotal at checkout: $${ctr} + $9.00 shipping. Prefer free pickup in Hereford, TX? Reply to this email BEFORE paying and we'll set it up.\nYour offer code: ${code} — you can also pay right on the product page (${productUrl}) with your email and this code, under "I already sent an offer".\nThis counteroffer expires in 96 hours (4 days). Doesn't work? You can accept it, decline it, or counter back from the product page, under "I already sent an offer", with your email and your code.\n\nThank you!\n— Andy's Shoe Supply · Hereford, TX · https://andysshoesupply.com`;
     const html = emailShell(o.lang === 'es'
-      ? `<p>¡Hola ${escHtml(o.name)}! Gracias por tu oferta de <strong>$${amt}</strong> por <strong>${escHtml(title)}</strong>${escHtml(sizeBit)}. No llegamos a ese precio, pero te hacemos una <strong>contraoferta: $${ctr}</strong>.</p><p style="font-size:18px"><a href="${payUrl}"><strong>👉 Pagar mi par — $${ctr}</strong></a></p><p>Total al pagar: $${ctr} + $9.00 de envío. ¿Prefieres recoger gratis en Hereford, TX? Respóndenos a este correo <strong>antes</strong> de pagar.</p><p>Tu código de oferta: <strong>${code}</strong> — también puedes pagar directo en <a href="${productUrl}">la página del producto</a>, en «Ya mandé una oferta». ¿No te sirve? Mándanos otra oferta desde ahí.</p>`
-      : `<p>Hi ${escHtml(o.name)}! Thanks for your offer of <strong>$${amt}</strong> for <strong>${escHtml(title)}</strong>${escHtml(sizeBit)}. We can't quite do that price, but here's our <strong>counteroffer: $${ctr}</strong>.</p><p style="font-size:18px"><a href="${payUrl}"><strong>👉 Pay for my pair — $${ctr}</strong></a></p><p>Total at checkout: $${ctr} + $9.00 shipping. Prefer free pickup in Hereford, TX? Reply to this email <strong>before</strong> paying.</p><p>Your offer code: <strong>${code}</strong> — you can also pay right on <a href="${productUrl}">the product page</a>, under "I already sent an offer". Doesn't work? Send us another offer from there.</p>`);
+      ? emailBody(`<p style="margin-top:0">¡Hola ${escHtml(o.name)}! Gracias por tu oferta de <strong>$${amt}</strong> por <strong>${escHtml(title)}</strong>${escHtml(sizeBit)}. No llegamos a ese precio, pero te hacemos una <strong>contraoferta: $${ctr}</strong>.</p>`)
+        + emailCta(payUrl, `👉 Pagar mi par — $${ctr}`)
+        + emailBody(`<p style="margin-top:0">Total al pagar: $${ctr} + $9.00 de envío. ¿Prefieres recoger gratis en Hereford, TX? Respóndenos a este correo <strong>antes</strong> de pagar.</p><p>Tu código de oferta: <strong>${code}</strong> — también puedes pagar directo en <a href="${productUrl}">la página del producto</a>, en «Ya mandé una oferta». ¿No te sirve? Mándanos otra oferta desde ahí.</p>`)
+      : emailBody(`<p style="margin-top:0">Hi ${escHtml(o.name)}! Thanks for your offer of <strong>$${amt}</strong> for <strong>${escHtml(title)}</strong>${escHtml(sizeBit)}. We can't quite do that price, but here's our <strong>counteroffer: $${ctr}</strong>.</p>`)
+        + emailCta(payUrl, `👉 Pay for my pair — $${ctr}`)
+        + emailBody(`<p style="margin-top:0">Total at checkout: $${ctr} + $9.00 shipping. Prefer free pickup in Hereford, TX? Reply to this email <strong>before</strong> paying.</p><p>Your offer code: <strong>${code}</strong> — you can also pay right on <a href="${productUrl}">the product page</a>, under "I already sent an offer". Doesn't work? Send us another offer from there.</p>`));
     await sendEmail({ to: o.email, subject: o.lang === 'es' ? `↩️ Nuestra contraoferta: $${ctr} por tu par` : `↩️ Our counteroffer: $${ctr} for your pair`, html, text });
     res.json({ ok: true, payUrl, code });
   } catch (e) {
