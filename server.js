@@ -1686,7 +1686,11 @@ app.get('/api/admin/carts', requireAdmin, (req, res) => {
 
 // ---------- Abandoned-cart reminder (Maria, approved 2026-12-01) ----------
 // ONE courtesy email per cart, ever — big-brand style ("Still thinking it
-// over?"), sent only when ALL of these hold:
+// over?"), in the New Arrivals visual language: brand header, big
+// headline and a photo card per item (Maria, 2026-12-01: the plain-text
+// first version "salió mal" — the reminder must be pretty, with the
+// shoe's photo, and always sent from the store's own account/mailer).
+// Sent only when ALL of these hold:
 //   - the cart carries a real customer email (guest carts store none; house
 //     accounts and the store's own address are never customers),
 //   - the cart has sat untouched for at least CART_REMINDER_IDLE_HOURS — it
@@ -1715,7 +1719,153 @@ function cartReminderShortName(p) {
   return t || 'your pair';
 }
 
-async function runAbandonedCartReminders() {
+// Size label for a cart line, found the same way orderItemTitle finds
+// it: the "__size_X" embedded in the id (Payment Link flow) or the
+// item's own size field (dynamic checkout); the catalog size is the
+// fallback.
+function cartReminderSizeOf(it, p) {
+  const raw = String(it.id || '');
+  const m = raw.match(/__size_(.+)$/);
+  if (m) return m[1];
+  if (it.size != null && String(it.size) !== '') return String(it.size);
+  return p && p.size ? String(p.size) : '';
+}
+
+// One product card in the New Arrivals visual language (photo on top,
+// name, price with the 15% OFF badge, size line, black pill button) but
+// linking to the product's own page /p/<id>/. Maria (2026-12-01): the
+// reminder must look like New Arrivals and carry the shoe's PHOTO —
+// the first version's plain text list "salió mal".
+function cartReminderCard({ it, p, baseId }) {
+  const link = `https://andysshoesupply.com/p/${baseId}/`;
+  const img = escHtml(newArrivalImg(p));
+  const title = escHtml(p.title || p.name || 'Your pair');
+  const price = '$' + storePriceOf(p).toFixed(2);
+  const size = cartReminderSizeOf(it, p);
+  const qty = Math.max(1, Number(it.qty) || 1);
+  const sizeLine = (size || qty > 1)
+    ? `<div style="font-size:14px;color:#555555;margin-top:4px">${size ? 'Size ' + escHtml(size) : ''}${size && qty > 1 ? ' · ' : ''}${qty > 1 ? 'Qty ' + qty : ''}</div>`
+    : '';
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px;background:#ffffff;border:1px solid #eeeeee;border-radius:14px;overflow:hidden">'
+    + '<tr><td align="center" style="padding:0;background:#ffffff">'
+    + `<a href="${link}" style="text-decoration:none;color:#111111"><img src="${img}" alt="${title}" width="560" style="width:100%;max-width:560px;height:auto;display:block;border:0"></a>`
+    + '</td></tr>'
+    + '<tr><td style="padding:16px 20px 20px;background:#ffffff">'
+    + `<a href="${link}" style="text-decoration:none;color:#111111"><div style="font-size:17px;font-weight:700;color:#111111">${title}</div></a>`
+    + `<div style="font-size:22px;font-weight:800;color:#111111;margin-top:8px">${price} <span style="font-size:12px;font-weight:700;color:#ffffff;background:#d22;padding:3px 9px;border-radius:6px;vertical-align:middle">15% OFF</span></div>`
+    + sizeLine
+    + `<div style="margin-top:12px"><a href="${link}" style="display:inline-block;background:#111111;color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;padding:12px 30px;border-radius:999px">Complete your order</a></div>`
+    + '</td></tr></table>';
+}
+
+// Builds and sends the reminder for ONE cart row. Returns { sent: true }
+// or { sent: false, reason }. With force=true the caller is explicitly
+// re-sending to this cart (ops endpoint): the marker is refreshed
+// instead of required to be NULL, and restored untouched if the send
+// does not actually go out — so even a forced resend can never produce
+// a duplicate delivered email.
+async function sendCartReminder(row, { force = false } = {}) {
+  const email = String(row.email || '').trim();
+  if (!email || isCartReminderExcludedEmail(email)) return { sent: false, reason: 'excluded_email' };
+  let items = []; try { items = JSON.parse(row.items || '[]'); } catch {}
+  if (!items.length) return { sent: false, reason: 'empty_cart' };
+  // Stock gate: every line must resolve to a live catalog product with
+  // at least the carted quantity still in inventory.
+  const lines = [];
+  let allInStock = true, scarcest = null;
+  for (const it of items) {
+    const baseId = String(it.id || '').split('__size_')[0];
+    const p = byId.get(baseId);
+    const need = Math.max(1, Number(it.qty) || 1);
+    const have = p ? invQty(baseId) : 0;
+    if (!p || have < need) { allInStock = false; break; }
+    const line = { it, p, baseId, have };
+    lines.push(line);
+    if (!scarcest || have < scarcest.have) scarcest = line;
+  }
+  if (!allInStock || !lines.length || !scarcest) return { sent: false, reason: 'out_of_stock' };
+
+  const urgent = scarcest.have === 1;
+  const hero = urgent ? scarcest : lines[0];
+  const heroName = cartReminderShortName(hero.p);
+  const heroUrl = `https://andysshoesupply.com/p/${hero.baseId}/`;
+  const subject = urgent
+    ? `Still thinking it over? Your ${heroName} is almost gone 👀`
+    : "Your cart is waiting at Andy's Shoe Supply";
+  const itemText = lines.map(({ it, p, baseId }) =>
+    `👟 ${orderItemTitle(it)} — $${storePriceOf(p).toFixed(2)}\n   https://andysshoesupply.com/p/${baseId}/`);
+  const urgencyText = urgent
+    ? (lines.length > 1
+      ? `⏰ Heads up: there's only 1 pair left of the ${heroName} in this size, and we can't hold carts — when it's gone, it's gone.`
+      : `⏰ Heads up: there's only 1 pair left in this size, and we can't hold carts — when it's gone, it's gone.`)
+    : 'Good news — everything in your cart is still available.';
+  const text = `Hi there,\n\nYou left this in your cart at Andy's Shoe Supply:\n\n${itemText.join('\n')}\n\n${urgencyText}\n\n👉 Complete your order here:\n${heroUrl}\n\nFREE pickup in Hereford, TX, or fast shipping anywhere in the US.\n\n— Andy's Shoe Supply\nThis is a one-time courtesy reminder. No spam, ever.`;
+  const urgencyHtml = urgent
+    ? `<p style="font-size:16px;line-height:1.6;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:12px 16px;margin:0 0 18px">${escHtml(urgencyText)}</p>`
+    : `<p style="font-size:16px;line-height:1.6;color:#333333;margin:0 0 18px">${escHtml(urgencyText)}</p>`;
+  const html = emailShell(
+    '<p style="font-size:14px;font-weight:700;letter-spacing:2px;color:#d22;margin:0 0 4px">YOUR CART MISSES YOU</p>'
+    + '<p style="font-size:30px;font-weight:800;margin:0 0 10px;color:#111111">STILL THINKING IT OVER? 👟</p>'
+    + '<p style="font-size:17px;font-weight:700;color:#333333;margin:0 0 10px">Hi there! 👋</p>'
+    + '<p style="font-size:16px;line-height:1.65;color:#333333;margin:0 0 16px">You left this in your cart at Andy\'s Shoe Supply — we saved it for you, but we can\'t hold it forever:</p>'
+    + lines.map(cartReminderCard).join('')
+    + urgencyHtml
+    + `<p style="text-align:center;margin:6px 0 18px"><a href="${heroUrl}" style="display:inline-block;background:#d22;color:#fff;font-size:17px;font-weight:700;text-decoration:none;padding:15px 40px;border-radius:999px">Complete your order</a></p>`
+    + '<p style="font-size:13px;color:#888888;text-align:center;margin:0 0 10px">100% authentic · FREE pickup in Hereford, TX · Fast shipping anywhere in the US</p>'
+    + '<p style="font-size:13px;color:#666666;text-align:center;margin:0">This is a one-time courtesy reminder. No spam, ever.</p>'
+  );
+
+  // Claim this cart's one reminder before sending (atomic: a second
+  // sweep hitting the same row sees reminder_sent_at already set). A
+  // forced resend refreshes the marker instead of requiring it NULL.
+  const claim = force
+    ? db.prepare(`UPDATE carts SET reminder_sent_at = datetime('now') WHERE cart_key = ?`).run(row.cart_key)
+    : db.prepare(`UPDATE carts SET reminder_sent_at = datetime('now')
+        WHERE cart_key = ? AND reminder_sent_at IS NULL`).run(row.cart_key);
+  if (!claim.changes) return { sent: false, reason: 'already_claimed' };
+  const r = await sendEmail({ to: email, subject, html, text });
+  if (r && r.ok) {
+    console.log(`[cart-reminder] sent to ${email} (cart ${row.cart_key}, ${urgent ? 'urgent qty=1' : 'still available'}${force ? ', forced resend' : ''})`);
+    return { sent: true };
+  }
+  // Nothing actually went out — release the claim so a later sweep
+  // can retry; a forced resend restores the marker it found. Either
+  // way the customer still gets at most one delivered email per claim.
+  if (force) db.prepare('UPDATE carts SET reminder_sent_at = ? WHERE cart_key = ?').run(row.reminder_sent_at ?? null, row.cart_key);
+  else db.prepare('UPDATE carts SET reminder_sent_at = NULL WHERE cart_key = ?').run(row.cart_key);
+  return { sent: false, reason: 'send_failed' };
+}
+
+async function runAbandonedCartReminders(opts = {}) {
+  // Explicit one-off resend (ops endpoint only): re-send the reminder
+  // to the cart belonging to ONE customer email, even if that cart's
+  // reminder already went out (Maria, 2026-12-01: re-send the pretty
+  // version to the customer who got the plain manual one). Only that
+  // cart is touched; house addresses stay excluded and the stock gate
+  // still applies.
+  const forceEmail = String((opts && opts.forceEmail) || '').trim();
+  if (forceEmail) {
+    if (isCartReminderExcludedEmail(forceEmail))
+      return { forced: true, email: forceEmail, sent: 0, skipped: 1, reason: 'excluded_email' };
+    let row = db.prepare(`SELECT cart_key, email, items, reminder_sent_at FROM carts
+      WHERE lower(email) = lower(?) AND item_count > 0
+      ORDER BY updated_at DESC LIMIT 1`).get(forceEmail);
+    if (!row) { // fall back to the normalized form (e.g. +tag variants)
+      const target = normalizeEmail(forceEmail);
+      row = db.prepare(`SELECT cart_key, email, items, reminder_sent_at FROM carts
+        WHERE email IS NOT NULL AND email <> '' AND item_count > 0 ORDER BY updated_at DESC`).all()
+        .find(r => normalizeEmail(r.email) === target) || null;
+    }
+    if (!row) return { forced: true, email: forceEmail, sent: 0, skipped: 1, reason: 'cart_not_found' };
+    try {
+      const r = await sendCartReminder(row, { force: true });
+      return { forced: true, email: forceEmail, sent: r.sent ? 1 : 0, skipped: r.sent ? 0 : 1, ...(r.reason ? { reason: r.reason } : {}) };
+    } catch (e) {
+      console.error('[cart-reminder] forced resend failed for', forceEmail, e.message);
+      return { forced: true, email: forceEmail, sent: 0, skipped: 1, reason: 'error' };
+    }
+  }
+
   const now = Date.now();
   const idleCutoff = sqliteTs(new Date(now - CART_REMINDER_IDLE_HOURS * 3600 * 1000));
   const ageCutoff = sqliteTs(new Date(now - CART_REMINDER_MAX_AGE_DAYS * 24 * 3600 * 1000));
@@ -1727,67 +1877,8 @@ async function runAbandonedCartReminders() {
   let sent = 0, skipped = 0;
   for (const row of rows) {
     try {
-      const email = String(row.email || '').trim();
-      if (!email || isCartReminderExcludedEmail(email)) { skipped++; continue; }
-      let items = []; try { items = JSON.parse(row.items || '[]'); } catch {}
-      if (!items.length) { skipped++; continue; }
-      // Stock gate: every line must resolve to a live catalog product with
-      // at least the carted quantity still in inventory.
-      const lines = [];
-      let allInStock = true, scarcest = null;
-      for (const it of items) {
-        const baseId = String(it.id || '').split('__size_')[0];
-        const p = byId.get(baseId);
-        const need = Math.max(1, Number(it.qty) || 1);
-        const have = p ? invQty(baseId) : 0;
-        if (!p || have < need) { allInStock = false; break; }
-        const line = { it, p, baseId, have };
-        lines.push(line);
-        if (!scarcest || have < scarcest.have) scarcest = line;
-      }
-      if (!allInStock || !lines.length || !scarcest) { skipped++; continue; }
-
-      const urgent = scarcest.have === 1;
-      const hero = urgent ? scarcest : lines[0];
-      const heroName = cartReminderShortName(hero.p);
-      const heroUrl = `https://andysshoesupply.com/p/${hero.baseId}/`;
-      const subject = urgent
-        ? `Still thinking it over? Your ${heroName} is almost gone 👀`
-        : "Your cart is waiting at Andy's Shoe Supply";
-      const itemText = lines.map(({ it, p, baseId }) =>
-        `👟 ${orderItemTitle(it)} — $${storePriceOf(p).toFixed(2)}\n   https://andysshoesupply.com/p/${baseId}/`);
-      const urgencyText = urgent
-        ? (lines.length > 1
-          ? `⏰ Heads up: there's only 1 pair left of the ${heroName} in this size, and we can't hold carts — when it's gone, it's gone.`
-          : `⏰ Heads up: there's only 1 pair left in this size, and we can't hold carts — when it's gone, it's gone.`)
-        : 'Good news — everything in your cart is still available.';
-      const text = `Hi there,\n\nYou left this in your cart at Andy's Shoe Supply:\n\n${itemText.join('\n')}\n\n${urgencyText}\n\n👉 Complete your order here:\n${heroUrl}\n\nFREE pickup in Hereford, TX, or fast shipping anywhere in the US.\n\n— Andy's Shoe Supply\nThis is a one-time courtesy reminder. No spam, ever.`;
-      const html = emailShell(
-        '<p>Hi there,</p>'
-        + '<p>You left this in your cart at Andy\'s Shoe Supply:</p>'
-        + '<ul>' + lines.map(({ it, p, baseId }) =>
-          `<li><a href="https://andysshoesupply.com/p/${baseId}/">${escHtml(orderItemTitle(it))}</a> — <strong>$${storePriceOf(p).toFixed(2)}</strong></li>`).join('') + '</ul>'
-        + `<p>${escHtml(urgencyText)}</p>`
-        + `<p>👉 <a href="${heroUrl}"><strong>Complete your order here</strong></a></p>`
-        + '<p>FREE pickup in Hereford, TX, or fast shipping anywhere in the US.</p>'
-        + '<p>— Andy\'s Shoe Supply<br><span style="font-size:13px;color:#666">This is a one-time courtesy reminder. No spam, ever.</span></p>'
-      );
-
-      // Claim this cart's one reminder before sending (atomic: a second
-      // sweep hitting the same row sees reminder_sent_at already set).
-      const claim = db.prepare(`UPDATE carts SET reminder_sent_at = datetime('now')
-        WHERE cart_key = ? AND reminder_sent_at IS NULL`).run(row.cart_key);
-      if (!claim.changes) { skipped++; continue; }
-      const r = await sendEmail({ to: email, subject, html, text });
-      if (r && r.ok) {
-        sent++;
-        console.log(`[cart-reminder] sent to ${email} (cart ${row.cart_key}, ${urgent ? 'urgent qty=1' : 'still available'})`);
-      } else {
-        // Nothing actually went out — release the claim so a later sweep
-        // can retry; the customer still gets at most one delivered email.
-        db.prepare('UPDATE carts SET reminder_sent_at = NULL WHERE cart_key = ?').run(row.cart_key);
-        skipped++;
-      }
+      const r = await sendCartReminder(row);
+      if (r.sent) sent++; else skipped++;
     } catch (e) {
       console.error('[cart-reminder] failed for cart', row.cart_key, e.message);
       skipped++;
@@ -1814,6 +1905,10 @@ setInterval(() => { cartReminderSweep().catch(() => {}); }, CART_REMINDER_SWEEP_
 
 // Manual/ops trigger for the same sweep (x-cron-secret, like the other
 // /api/cron jobs). Safe to call anytime: the per-cart claim is atomic.
+// With a JSON body { "force_email": "customer@example.com" } (or the
+// ?force_email= query param) it instead re-sends the reminder to that
+// ONE customer's cart only — even if already reminded — and refreshes
+// its marker. No force_email = the plain sweep, unchanged.
 app.post('/api/cron/cart-reminders', async (req, res) => {
   try {
     const secret = process.env.CRON_SECRET;
@@ -1821,7 +1916,8 @@ app.post('/api/cron/cart-reminders', async (req, res) => {
     const a = Buffer.from(req.get('x-cron-secret') || ''), b = Buffer.from(secret);
     if (a.length !== b.length || !crypto.timingSafeEqual(a, b))
       return res.status(401).json({ ok: false, error: 'unauthorized' });
-    const r = await runAbandonedCartReminders();
+    const forceEmail = String((req.body && req.body.force_email) || req.query.force_email || '').trim();
+    const r = await runAbandonedCartReminders(forceEmail ? { forceEmail } : {});
     res.json({ ok: true, ...r });
   } catch (e) {
     console.error('cart reminders cron error:', e.message);
