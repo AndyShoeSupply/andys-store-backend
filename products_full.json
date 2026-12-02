@@ -12027,36 +12027,6 @@
   "units_sold": 0
  },
  {
-  "id": "920115884202",
-  "title": "Skechers Slip-ins Max Cushioning Endeavour Off White Pink / Size: Women US 9",
-  "price": "$44.99",
-  "price_direct": 38.24,
-  "image": "https://i.ebayimg.com/images/g/2IYAAeSwxZ1q71xL/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920115884202",
-  "brand": "Skechers",
-  "department": "Women",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/2IYAAeSwxZ1q71xL/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/F~gAAeSw935q71xN/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/B1UAAeSw~~tq71xP/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/HEsAAeSwnWlq71xR/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/Hv4AAeSws~hq71xT/s-l1600.jpg"
-  ],
-  "payment_url": "https://buy.stripe.com/3cI14n5xMfmtcuhbKxdZ81W",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Skechers Slip-ins Max Cushioning Endeavour in off white and pink are a stylish and comfortable pair for everyday wear. Brand new and comes with its box.",
-  "parcel_in": {
-   "l": 14,
-   "w": 12,
-   "h": 9
-  },
-  "size": "US 9",
-  "added": "2026-11-07",
-  "units_sold": 0
- },
- {
   "id": "920115851780",
   "title": "Iron Age Trencher IA5002 Men's 6\" Work Boot in Brown. Old-school tough work boot",
   "price": "$61.21",
