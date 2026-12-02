@@ -5287,35 +5287,6 @@
   "units_sold": 0
  },
  {
-  "id": "398389833894",
-  "title": "10 Women or 9 Men - adidas Japan White Black W",
-  "price": "$62.00",
-  "price_direct": 52.7,
-  "image": "https://i.ebayimg.com/images/g/3fkAAeSwId5qpkfW/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398389833894",
-  "brand": "Adidas",
-  "department": "Women",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/7sY3cv5xM6PXgKxbKxdZ716",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The adidas Japan White Black W brings classic Adidas style to your everyday lineup. Sized at 10. Comes brand new with its box included.",
-  "parcel_in": {
-   "l": 12,
-   "w": 7,
-   "h": 4.5
-  },
-  "size": "US 10",
-  "photos": [
-   "https://i.ebayimg.com/images/g/3fkAAeSwId5qpkfW/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/7kYAAeSwICxqpkfp/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/YlwAAeSwIIxqpkfP/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/z1YAAeSwwDVqpkfh/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/zxkAAeSw1Gpqpkfm/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398389662635",
   "title": "Adidas Swift Run 1.0 Animal Print W 9.5 Women or 8.5 Men",
   "price": "$62.00",
