@@ -3569,6 +3569,36 @@ app.post('/api/visit', async (req, res) => {
   } catch (e) { console.error('visit log failed:', e.message); }
   res.status(204).end();
 });
+
+// Maria 2026-12-01: dwell-time + human-interaction signals for the activity
+// feed. The storefront sends a heartbeat every ~20s while the tab is visible
+// and a one-time interact beacon on the first scroll/tap/click/keypress.
+// Servers and link-checkers never send either, so a visitor with heartbeats
+// or an interaction is a person; time inside = last event - first event.
+app.post('/api/visit/heartbeat', (req, res) => {
+  try {
+    const ua = String(req.get('user-agent') || '');
+    if (!/bot|crawler|spider|headless|lighthouse/i.test(ua)) {
+      const { ip, visitor } = visitorOf(req);
+      const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date());
+      logVisitEvent(req, { ua, day, visitor, kind: 'heartbeat',
+        path: String((req.body || {}).path || '').slice(0, 200), geo: geoCache.get(ip) || null });
+    }
+  } catch (e) {}
+  res.status(204).end();
+});
+app.post('/api/visit/interact', (req, res) => {
+  try {
+    const ua = String(req.get('user-agent') || '');
+    if (!/bot|crawler|spider|headless|lighthouse/i.test(ua)) {
+      const { ip, visitor } = visitorOf(req);
+      const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date());
+      logVisitEvent(req, { ua, day, visitor, kind: 'interact',
+        path: String((req.body || {}).path || '').slice(0, 200), geo: geoCache.get(ip) || null });
+    }
+  } catch (e) {}
+  res.status(204).end();
+});
 // Maria 2026-10-11: product view tracking for the admin "Más vistos" list.
 // Fire-and-forget from the storefront when a product is viewed.
 app.post('/api/views', (req, res) => {
@@ -3756,7 +3786,8 @@ app.get('/api/admin/visits', requireAdmin, (req, res) => {
 // where they came from and which products they viewed (Maria 2026-11-24).
 app.get('/api/admin/visit-events', requireAdmin, (req, res) => {
   try {
-    const rows = db.prepare('SELECT * FROM visit_events ORDER BY id DESC LIMIT 400').all();
+    const todayChicago = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date());
+    const rows = db.prepare('SELECT * FROM visit_events WHERE day = ? ORDER BY id DESC LIMIT 5000').all(todayChicago);
     const fmt = new Intl.DateTimeFormat('es-MX', { timeZone: 'America/Chicago', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
     const fmtTime = new Intl.DateTimeFormat('es-MX', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', hour12: true });
     const toLocal = (ts, f) => { try { return f.format(new Date(String(ts).replace(' ', 'T') + 'Z')); } catch (e) { return ''; } };
@@ -3768,7 +3799,7 @@ app.get('/api/admin/visit-events', requireAdmin, (req, res) => {
         g = { day: r.day, lastTs: r.ts, firstTs: r.ts, email: null, name: null,
               device: r.device || '', browser: r.browser || '',
               city: r.city || '', region: r.region || '', country: r.country || '',
-              referrer: '', products: [], entries: 0, hosting: 0, isp: '' };
+              referrer: '', products: [], entries: 0, hosting: 0, isp: '', interacted: 0 };
         groups.set(key, g);
       }
       g.firstTs = r.ts;
@@ -3778,13 +3809,14 @@ app.get('/api/admin/visit-events', requireAdmin, (req, res) => {
       if (!g.city && r.city) { g.city = r.city; g.region = r.region || ''; g.country = r.country || ''; }
       if (r.kind === 'product' && r.product_title && !g.products.includes(r.product_title)) g.products.push(r.product_title);
       if (r.hosting) g.hosting = 1;
+      if (r.kind === 'interact') g.interacted = 1;
       if (r.isp && !g.isp) g.isp = r.isp;
     }
     const DC_CITIES = ['clonee','prineville','boardman','ashburn','council bluffs','papillion','altoona','forest city','the dalles','hillsboro','quincy','new albany','socorro','mesa'];
     const DC_ISP = /facebook|meta|amazon|google|microsoft|ovh|digitalocean|linode|vultr|hetzner|cloudflare|leaseweb|contabo|data ?center|hosting/i;
     const isMachine = (g) => !!(g.hosting || DC_ISP.test(g.isp || '') ||
       (DC_CITIES.includes(String(g.city || '').toLowerCase()) && g.referrer === 'facebook.com' && g.products.length === 0));
-    const out = [...groups.values()].slice(0, 40).map(g => ({
+    const out = [...groups.values()].slice(0, 300).map(g => ({
       day: g.day,
       when: toLocal(g.lastTs, fmt),
       from: toLocal(g.firstTs, fmtTime),
@@ -3794,6 +3826,9 @@ app.get('/api/admin/visit-events', requireAdmin, (req, res) => {
       city: g.city, region: g.region, country: g.country,
       referrer: g.referrer,
       machine: isMachine(g), isp: g.isp || '',
+      secondsInside: Math.max(0, Math.round((new Date(String(g.lastTs).replace(' ', 'T') + 'Z') - new Date(String(g.firstTs).replace(' ', 'T') + 'Z')) / 1000) || 0),
+      interacted: !!g.interacted,
+      verdict: isMachine(g) ? 'machine' : ((g.products.length > 0 || g.interacted) ? 'person' : 'unknown'),
       products: g.products.slice(0, 8),
       entries: g.entries,
     }));
