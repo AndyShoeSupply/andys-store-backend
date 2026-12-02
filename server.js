@@ -306,6 +306,8 @@ db.exec(`CREATE TABLE IF NOT EXISTS visit_events (
   region TEXT,
   country TEXT
 )`);
+try { db.exec("ALTER TABLE visit_events ADD COLUMN hosting INTEGER"); } catch (e) {}
+try { db.exec("ALTER TABLE visit_events ADD COLUMN isp TEXT"); } catch (e) {} // Maria 2026-12-01: separate real people from data-center machines in the activity feed
 // One-time cleanup (2026-11-24, Maria: "no te pongas ahí tú"): drop the
 // automated store-review visits from the activity feed's first day. Scoped to
 // that day + desktop Chrome with no geolocation, which is the review browser.
@@ -3523,10 +3525,10 @@ async function geoForIp(ip) {
   try {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 1800);
-    const r = await fetch('http://ip-api.com/json/' + encodeURIComponent(ip) + '?fields=status,city,regionName,country', { signal: ctl.signal });
+    const r = await fetch('http://ip-api.com/json/' + encodeURIComponent(ip) + '?fields=status,city,regionName,country,hosting,mobile,isp,org', { signal: ctl.signal });
     clearTimeout(timer);
     const j = await r.json();
-    if (j && j.status === 'success') geo = { city: j.city || '', region: j.regionName || '', country: j.country || '' };
+    if (j && j.status === 'success') geo = { city: j.city || '', region: j.regionName || '', country: j.country || '', hosting: j.hosting ? 1 : 0, mobile: j.mobile ? 1 : 0, isp: j.isp || j.org || '' };
   } catch (e) { /* geo is best-effort only */ }
   if (geoCache.size > 500) geoCache.clear();
   if (geo) geoCache.set(ip, geo); // failures are not cached: next visit retries
@@ -3542,12 +3544,13 @@ function logVisitEvent(req, ev) {
     if (isHouseRequest(req)) return; // house devices/accounts never appear
     const u = accountUser(req);
     const { device, browser } = parseDevice(ev.ua);
-    db.prepare(`INSERT INTO visit_events (day, visitor, user_email, user_name, kind, path, product_id, product_title, referrer, device, browser, city, region, country)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
+    db.prepare(`INSERT INTO visit_events (day, visitor, user_email, user_name, kind, path, product_id, product_title, referrer, device, browser, city, region, country, hosting, isp)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
       ev.day, ev.visitor, u ? u.email : null, u ? (u.name || '') : null,
       ev.kind || 'visit', ev.path || null, ev.productId || null, ev.productTitle || null,
       ev.referrer || null, device, browser,
-      ev.geo ? (ev.geo.city || null) : null, ev.geo ? (ev.geo.region || null) : null, ev.geo ? (ev.geo.country || null) : null);
+      ev.geo ? (ev.geo.city || null) : null, ev.geo ? (ev.geo.region || null) : null, ev.geo ? (ev.geo.country || null) : null,
+      ev.geo ? (ev.geo.hosting ? 1 : 0) : null, ev.geo ? (ev.geo.isp || null) : null);
   } catch (e) { console.error('visit event log failed:', e.message); }
 }
 app.post('/api/visit', async (req, res) => {
@@ -3765,7 +3768,7 @@ app.get('/api/admin/visit-events', requireAdmin, (req, res) => {
         g = { day: r.day, lastTs: r.ts, firstTs: r.ts, email: null, name: null,
               device: r.device || '', browser: r.browser || '',
               city: r.city || '', region: r.region || '', country: r.country || '',
-              referrer: '', products: [], entries: 0 };
+              referrer: '', products: [], entries: 0, hosting: 0, isp: '' };
         groups.set(key, g);
       }
       g.firstTs = r.ts;
@@ -3774,7 +3777,13 @@ app.get('/api/admin/visit-events', requireAdmin, (req, res) => {
       if (r.referrer && !g.referrer) g.referrer = r.referrer;
       if (!g.city && r.city) { g.city = r.city; g.region = r.region || ''; g.country = r.country || ''; }
       if (r.kind === 'product' && r.product_title && !g.products.includes(r.product_title)) g.products.push(r.product_title);
+      if (r.hosting) g.hosting = 1;
+      if (r.isp && !g.isp) g.isp = r.isp;
     }
+    const DC_CITIES = ['clonee','prineville','boardman','ashburn','council bluffs','papillion','altoona','forest city','the dalles','hillsboro','quincy','new albany','socorro','mesa'];
+    const DC_ISP = /facebook|meta|amazon|google|microsoft|ovh|digitalocean|linode|vultr|hetzner|cloudflare|leaseweb|contabo|data ?center|hosting/i;
+    const isMachine = (g) => !!(g.hosting || DC_ISP.test(g.isp || '') ||
+      (DC_CITIES.includes(String(g.city || '').toLowerCase()) && g.referrer === 'facebook.com' && g.products.length === 0));
     const out = [...groups.values()].slice(0, 40).map(g => ({
       day: g.day,
       when: toLocal(g.lastTs, fmt),
@@ -3784,6 +3793,7 @@ app.get('/api/admin/visit-events', requireAdmin, (req, res) => {
       device: g.device, browser: g.browser,
       city: g.city, region: g.region, country: g.country,
       referrer: g.referrer,
+      machine: isMachine(g), isp: g.isp || '',
       products: g.products.slice(0, 8),
       entries: g.entries,
     }));
