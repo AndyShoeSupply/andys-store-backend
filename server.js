@@ -2816,7 +2816,10 @@ async function providerQuote(lines, dest) {
     const sh = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error('Shippo quote failed: ' + JSON.stringify(sh).slice(0, 200));
     const rates = sh.rates || [];
-    const pick = rates.find(x => /ground advantage/i.test(x.servicelevel?.name || '') && /usps/i.test(x.provider || ''))
+    // Cheapest USPS Ground Advantage rate (Maria 2026-12-03: cheapest rate
+    // only — the shipment payload never requests insurance/extras/signature).
+    const pick = rates.filter(x => /ground advantage/i.test(x.servicelevel?.name || '') && /usps/i.test(x.provider || ''))
+        .sort((a, b) => Number(a.amount) - Number(b.amount))[0]
       || rates.filter(x => /usps/i.test(x.provider || '')).sort((a, b) => Number(a.amount) - Number(b.amount))[0]
       || rates.slice().sort((a, b) => Number(a.amount) - Number(b.amount))[0];
     if (pick && Number(pick.amount) > 0) return { dollars: Number(pick.amount), source: 'shippo' };
@@ -2827,7 +2830,9 @@ async function providerQuote(lines, dest) {
 async function computeShipping(lines, dest) {
   // Calculated shipping (Maria's call, 2026-12-01; replaces the flat $9.00):
   // real provider rate when configured, else the weight/zone estimate,
-  // rounded UP to the next $0.05 and capped at SHIPPING_CAP_CENTS ($12.95).
+  // charged EXACTLY to the cent and capped at SHIPPING_CAP_CENTS ($12.95).
+  // Maria 2026-12-03: NO rounding padding, NO insurance/protection, NO
+  // extras — always the cheapest USPS Ground Advantage rate.
   const state = normalizeState(dest?.state);
   const { totalLb } = cartWeightParcel(lines);
   let dollars = null, source = 'estimate';
@@ -2838,9 +2843,9 @@ async function computeShipping(lines, dest) {
     console.warn('shipping quote: provider failed, using estimate:', e.message);
   }
   if (dollars == null) dollars = estimateShippingDollars(totalLb, state);
-  const rounded = Math.ceil(dollars * 20 - 1e-6) / 20; // round UP to the next $0.05
-  const capped = rounded > SHIPPING_CAP_CENTS / 100;
-  return { amount_cents: Math.min(Math.round(rounded * 100), SHIPPING_CAP_CENTS), source, capped };
+  const exactCents = Math.round(dollars * 100); // exact carrier rate, to the cent — no padding (Maria 2026-12-03)
+  const capped = exactCents > SHIPPING_CAP_CENTS;
+  return { amount_cents: Math.min(exactCents, SHIPPING_CAP_CENTS), source, capped };
 }
 
 // ---------- Stripe checkout ----------
@@ -3257,8 +3262,10 @@ async function buyLabelShippo(orderId) {
   const shipment = await shipmentRes.json();
   if (!shipmentRes.ok) throw new Error('Shippo shipment failed: ' + JSON.stringify(shipment).slice(0, 300));
   const rates = shipment.rates || [];
-  // Prefer USPS Ground Advantage, else cheapest USPS, else cheapest overall
-  const pick = rates.find(r => /ground advantage/i.test(r.servicelevel?.name || '') && /usps/i.test(r.provider || ''))
+  // Cheapest USPS Ground Advantage, else cheapest USPS, else cheapest overall.
+  // No insurance/extras/signature is ever requested in the payload (Maria 2026-12-03).
+  const pick = rates.filter(r => /ground advantage/i.test(r.servicelevel?.name || '') && /usps/i.test(r.provider || ''))
+      .sort((a, b) => Number(a.amount) - Number(b.amount))[0]
     || rates.filter(r => /usps/i.test(r.provider || '')).sort((a, b) => Number(a.amount) - Number(b.amount))[0]
     || rates.sort((a, b) => Number(a.amount) - Number(b.amount))[0];
   if (!pick) throw new Error('Shippo returned no rates');
