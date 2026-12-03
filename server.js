@@ -2863,10 +2863,12 @@ async function providerQuote(lines, dest) {
         method: 'POST', headers: shippoHeaders(),
         body: JSON.stringify({ address_from: SHIP_FROM, address_to, parcels, async: false }),
       });
-      const j = await r.json().catch(() => ({}));
+      const rawText = await r.text().catch(() => '');
+      let j = {};
+      try { j = JSON.parse(rawText); } catch { /* non-JSON body — keep raw text for the log */ }
       if (r.ok && Array.isArray(j.rates) && j.rates.length) { sh = j; break; }
       const msgs = Array.isArray(j.messages) ? j.messages.map(m => `${m.source || ''}: ${m.text || ''}`).join('; ') : '';
-      lastErr = new Error('Shippo quote failed: ' + (JSON.stringify(j).slice(0, 250) + (msgs ? ' | messages: ' + msgs.slice(0, 250) : '')));
+      lastErr = new Error(`Shippo quote failed: HTTP ${r.status} | body: ` + (rawText.slice(0, 300) || JSON.stringify(j).slice(0, 250)) + (msgs ? ' | messages: ' + msgs.slice(0, 250) : ''));
     }
     if (!sh) throw lastErr || new Error('Shippo returned no rates');
     const pick = pickCheapestShippoRate(sh.rates || []);
