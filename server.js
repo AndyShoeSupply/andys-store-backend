@@ -3275,10 +3275,10 @@ app.post('/api/usps/label', requireAdmin, async (req, res) => {
 });
 
 // ---------- Shippo: automatic label purchase (commercial USPS rates via API) ----------
-const SHIPPO_API = 'https://api.shippo.com';
+const SHIPPO_API = 'https://api.goshippo.com'; // was api.shippo.com — that host now returns HTTP 404 with an empty body (found 2026-12-03); the live API is api.goshippo.com
 function shippoHeaders() {
   if (!process.env.SHIPPO_TOKEN) throw new Error('SHIPPO_TOKEN not configured');
-  return { 'Authorization': `ShippoToken ${process.env.SHIPPO_TOKEN}`, 'Content-Type': 'application/json' };
+  return { 'Authorization': `ShippoToken ${process.env.SHIPPO_TOKEN}`, 'Content-Type': 'application/json', 'Shippo-API-Version': '2018-02-08' };
 }
 const SHIP_FROM = {
   name: process.env.SHIP_FROM_NAME || 'Andys Shoe Supply',
