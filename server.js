@@ -2786,6 +2786,45 @@ function estimateShippingDollars(totalLb, state) {
   else if (state === 'AK' || state === 'HI') adder = 6.00;
   return base + adder;
 }
+// Destination city for a ZIP (Shippo REQUIRES a complete address_to —
+// street1 + city + state + zip — to return rates at all; the earlier
+// city:'' / no-street shapes were rejected and EVERY live quote silently
+// fell back to the estimate table, found 2026-12-03). Keyless lookup via
+// Zippopotam, cached per ZIP, short timeout; null when it cannot resolve
+// (the caller then still tries the minimal shape before giving up).
+const _zipCityCache = new Map();
+async function zipCity(zip) {
+  const z = String(zip || '').slice(0, 5);
+  if (!/^\d{5}$/.test(z)) return null;
+  if (_zipCityCache.has(z)) return _zipCityCache.get(z);
+  let city = null;
+  try {
+    const ctl = new AbortController();
+    const to = setTimeout(() => ctl.abort(), 1500);
+    const r = await fetch(`https://api.zippopotam.us/us/${z}`, { signal: ctl.signal });
+    clearTimeout(to);
+    if (r.ok) {
+      const j = await r.json().catch(() => ({}));
+      city = (Array.isArray(j.places) && j.places[0] && j.places[0]['place name']) || null;
+    }
+  } catch { city = null; }
+  _zipCityCache.set(z, city);
+  return city;
+}
+// Cheapest rate across EVERY carrier/service the provider returns
+// (Maria 2026-12-03: «lo más barato posible» — review USPS, UPS, FedEx,
+// whoever is cheapest for the zone; cubic-priced USPS rates, when the
+// account returns them, win automatically through this same pick).
+function pickCheapestShippoRate(rates) {
+  return (rates || [])
+    .filter(x => Number(x.amount) > 0)
+    .sort((a, b) => Number(a.amount) - Number(b.amount))[0] || null;
+}
+function shippoServiceLabel(rate) {
+  const svc = rate?.servicelevel?.name || '';
+  const prov = rate?.provider || '';
+  return (prov && svc) ? `${prov} ${svc}` : (svc || prov || null);
+}
 // Real carrier rate when a provider is configured. Throws on any provider
 // failure; computeShipping catches and falls back to the estimate.
 async function providerQuote(lines, dest) {
@@ -2793,26 +2832,31 @@ async function providerQuote(lines, dest) {
   const zip = String(dest.zip || '');
   if (process.env.EASYPOST_API_KEY) {
     const shipment = await epCreateShipment({
-      name: 'Customer', street1: 'Address at checkout', city: '', state: dest.state,
+      name: 'Customer', street1: 'Address at checkout', city: (await zipCity(zip)) || '', state: dest.state,
       zip, country: 'US',
     }, parcel);
     const pick = epPickRate(shipment.rates);
-    if (pick && Number(pick.rate) > 0) return { dollars: Number(pick.rate), source: 'easypost' };
+    if (pick && Number(pick.rate) > 0) return { dollars: Number(pick.rate), source: 'easypost', service: pick.carrier ? `${pick.carrier} ${pick.service || ''}`.trim() : null };
     throw new Error('EasyPost returned no usable rate');
   }
   if (process.env.SHIPPO_TOKEN) {
-    // Shippo can reject the quote address shape (empty city + placeholder
-    // street failed validation and silently forced the estimate fallback —
-    // found 2026-12-03: EVERY live quote came back source:'estimate'). Try
-    // the full shape first, then a minimal ZIP+state shape, before giving up.
+    // Shippo rejects incomplete quote addresses (empty city / missing
+    // street1 failed validation and silently forced the estimate fallback —
+    // found 2026-12-03: EVERY live quote came back source:'estimate' even
+    // after the first shape retry). Try a COMPLETE address first (real
+    // city for the ZIP + a generic street line — USPS/UPS/FedEx rate by
+    // ZIP, the street line is never used for delivery on a quote), then
+    // the minimal ZIP+state shape, before giving up. The full provider
+    // error (field errors + carrier messages) is kept in the thrown error
+    // so the Render log shows the real cause if it still fails.
     const parcels = [{
       length: String(parcel.boxL), width: String(parcel.boxW), height: String(parcel.boxH),
       distance_unit: 'in', weight: String(parcel.weightLb), mass_unit: 'lb',
     }];
-    const addressShapes = [
-      { name: 'Customer', street1: 'Address at checkout', city: '', state: dest.state, zip, country: 'US' },
-      { name: 'Customer', state: dest.state, zip, country: 'US' },
-    ];
+    const city = await zipCity(zip);
+    const addressShapes = [];
+    if (city) addressShapes.push({ name: 'Customer', street1: '1 Main St', city, state: dest.state, zip, country: 'US' });
+    addressShapes.push({ name: 'Customer', state: dest.state, zip, country: 'US' });
     let sh = null, lastErr = null;
     for (const address_to of addressShapes) {
       const r = await fetch(`${SHIPPO_API}/shipments/`, {
@@ -2821,17 +2865,12 @@ async function providerQuote(lines, dest) {
       });
       const j = await r.json().catch(() => ({}));
       if (r.ok && Array.isArray(j.rates) && j.rates.length) { sh = j; break; }
-      lastErr = new Error('Shippo quote failed: ' + JSON.stringify(j).slice(0, 200));
+      const msgs = Array.isArray(j.messages) ? j.messages.map(m => `${m.source || ''}: ${m.text || ''}`).join('; ') : '';
+      lastErr = new Error('Shippo quote failed: ' + (JSON.stringify(j).slice(0, 250) + (msgs ? ' | messages: ' + msgs.slice(0, 250) : '')));
     }
     if (!sh) throw lastErr || new Error('Shippo returned no rates');
-    const rates = sh.rates || [];
-    // Cheapest USPS Ground Advantage rate (Maria 2026-12-03: cheapest rate
-    // only — the shipment payload never requests insurance/extras/signature).
-    const pick = rates.filter(x => /ground advantage/i.test(x.servicelevel?.name || '') && /usps/i.test(x.provider || ''))
-        .sort((a, b) => Number(a.amount) - Number(b.amount))[0]
-      || rates.filter(x => /usps/i.test(x.provider || '')).sort((a, b) => Number(a.amount) - Number(b.amount))[0]
-      || rates.slice().sort((a, b) => Number(a.amount) - Number(b.amount))[0];
-    if (pick && Number(pick.amount) > 0) return { dollars: Number(pick.amount), source: 'shippo' };
+    const pick = pickCheapestShippoRate(sh.rates || []);
+    if (pick) return { dollars: Number(pick.amount), source: 'shippo', service: shippoServiceLabel(pick) };
     throw new Error('Shippo returned no rates');
   }
   return null;
@@ -2841,20 +2880,40 @@ async function computeShipping(lines, dest) {
   // real provider rate when configured, else the weight/zone estimate,
   // charged EXACTLY to the cent and capped at SHIPPING_CAP_CENTS ($12.95).
   // Maria 2026-12-03: NO rounding padding, NO insurance/protection, NO
-  // extras — always the cheapest USPS Ground Advantage rate.
+  // extras — always the CHEAPEST rate across every carrier in the account.
   const state = normalizeState(dest?.state);
   const { totalLb } = cartWeightParcel(lines);
-  let dollars = null, source = 'estimate';
+  let dollars = null, source = 'estimate', service = null;
   try {
     const pq = await providerQuote(lines, { state, zip: dest?.zip });
-    if (pq && Number.isFinite(pq.dollars) && pq.dollars > 0) { dollars = pq.dollars; source = pq.source; }
+    if (pq && Number.isFinite(pq.dollars) && pq.dollars > 0) { dollars = pq.dollars; source = pq.source; service = pq.service || null; }
   } catch (e) {
     console.warn('shipping quote: provider failed, using estimate:', e.message);
   }
   if (dollars == null) dollars = estimateShippingDollars(totalLb, state);
   const exactCents = Math.round(dollars * 100); // exact carrier rate, to the cent — no padding (Maria 2026-12-03)
   const capped = exactCents > SHIPPING_CAP_CENTS;
-  return { amount_cents: Math.min(exactCents, SHIPPING_CAP_CENTS), source, capped };
+  const baseCents = Math.min(exactCents, SHIPPING_CAP_CENTS);
+  // $2 OFF shipping per unit priced over $30 (Maria 2026-12-03: «todos los
+  // zapatos por arriba de treinta dólares le vamos a hacer un descuento de
+  // dos dólares [en el envío]»). The unit price is the store price the
+  // customer sees — Maria's admin override when set, else price_direct —
+  // computed HERE from the catalog so the public quote (/api/shipping/
+  // quote, /envio/) and /api/checkout return the IDENTICAL amount for the
+  // identical cart. Applied AFTER the cap so the customer always gets the
+  // full $2; the shipping charge never drops below $0.
+  const overrides = getOverrides();
+  let discountCents = 0, discountItems = 0;
+  for (const l of lines) {
+    const ov = overrides[l.id];
+    const unit = ov && Number(ov.price_direct) > 0 ? Number(ov.price_direct) : storePriceOf(l.p);
+    if (unit > 30) { const q = Number(l.qty) || 1; discountCents += 200 * q; discountItems += q; }
+  }
+  return {
+    amount_cents: Math.max(0, baseCents - discountCents),
+    source, capped, service,
+    base_cents: baseCents, discount_cents: discountCents, discount_items: discountItems,
+  };
 }
 
 // ---------- Stripe checkout ----------
@@ -3052,6 +3111,9 @@ app.post('/api/checkout', async (req, res) => {
       const q = await computeShipping(lines, { state: destState, zip: destZip });
       params.metadata.shipping_cents = String(q.amount_cents);
       params.metadata.shipping_source = q.source;
+      params.metadata.shipping_base_cents = String(q.base_cents);
+      params.metadata.shipping_discount_cents = String(q.discount_cents);
+      if (q.service) params.metadata.shipping_service = q.service.slice(0, 120);
       params.metadata.ship_zip = destZip;
       params.metadata.ship_state = destState;
       params.shipping_address_collection = { allowed_countries: ['US'] };
@@ -3059,7 +3121,7 @@ app.post('/api/checkout', async (req, res) => {
         shipping_rate_data: {
           type: 'fixed_amount',
           fixed_amount: { amount: q.amount_cents, currency: 'usd' },
-          display_name: 'USPS Ground Advantage',
+          display_name: q.service || 'USPS Ground Advantage',
         },
       }];
     }
@@ -3271,12 +3333,11 @@ async function buyLabelShippo(orderId) {
   const shipment = await shipmentRes.json();
   if (!shipmentRes.ok) throw new Error('Shippo shipment failed: ' + JSON.stringify(shipment).slice(0, 300));
   const rates = shipment.rates || [];
-  // Cheapest USPS Ground Advantage, else cheapest USPS, else cheapest overall.
+  // Cheapest rate across EVERY carrier/service in the account — the same
+  // pick the quote used, so the label never costs more than what was
+  // quoted (Maria 2026-12-03: «lo más barato posible»).
   // No insurance/extras/signature is ever requested in the payload (Maria 2026-12-03).
-  const pick = rates.filter(r => /ground advantage/i.test(r.servicelevel?.name || '') && /usps/i.test(r.provider || ''))
-      .sort((a, b) => Number(a.amount) - Number(b.amount))[0]
-    || rates.filter(r => /usps/i.test(r.provider || '')).sort((a, b) => Number(a.amount) - Number(b.amount))[0]
-    || rates.sort((a, b) => Number(a.amount) - Number(b.amount))[0];
+  const pick = pickCheapestShippoRate(rates);
   if (!pick) throw new Error('Shippo returned no rates');
   const txRes = await fetch(`${SHIPPO_API}/transactions/`, {
     method: 'POST', headers: shippoHeaders(),
@@ -3391,7 +3452,13 @@ app.post('/api/shipping/quote', async (req, res) => {
     try { lines = resolveCartLines(rawItems); }
     catch (e) { return res.status(e.status || 400).json({ ok: false, error: e.message }); }
     const q = await computeShipping(lines, { state, zip });
-    res.json({ ok: true, amount_cents: q.amount_cents, amount: (q.amount_cents / 100).toFixed(2), source: q.source, capped: q.capped });
+    res.json({
+      ok: true, amount_cents: q.amount_cents, amount: (q.amount_cents / 100).toFixed(2),
+      source: q.source, capped: q.capped, service: q.service || null,
+      base_cents: q.base_cents, base: (q.base_cents / 100).toFixed(2),
+      discount_cents: q.discount_cents, discount: (q.discount_cents / 100).toFixed(2),
+      discount_items: q.discount_items,
+    });
   } catch (e) {
     res.status(500).json({ ok: false, error: 'Shipping quote error', detail: e.message });
   }
