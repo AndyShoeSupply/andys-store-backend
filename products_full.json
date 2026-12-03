@@ -11566,37 +11566,6 @@
   "units_sold": 0
  },
  {
-  "id": "920102793469",
-  "title": "Nike Air Force 1 Mid 07 Triple White/ Size: Men US 7 / Women US 8.5",
-  "price": "$74.21",
-  "price_direct": 63.08,
-  "image": "https://i.ebayimg.com/images/g/9uwAAeSw38Nq6q4K/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920102793469",
-  "brand": "Nike",
-  "department": "Women",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/9uwAAeSw38Nq6q4K/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/ABAAAeSwektq6q4N/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/-d4AAeSwy25q6q4P/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/BX0AAeSwtIRq6q4R/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/vXYAAeSw6kNq6q4U/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/uZEAAeSw~Hxq6q4W/s-l1600.jpg"
-  ],
-  "payment_url": "https://buy.stripe.com/6oU14n6BQb6deCp15TdZ81C",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Nike Air Force 1 Mid '07 in Triple White (CW2289-111), the all-white mid with ankle strap. Size Men US 7 / Women US 8.5. Brand new and comes with its box.",
-  "parcel_in": {
-   "l": 14.0,
-   "w": 12.0,
-   "h": 10.0
-  },
-  "size": "US 8.5",
-  "added": "2026-11-04",
-  "units_sold": 0
- },
- {
   "id": "920102788710",
   "title": "Jordan Stay Loyal 3/ Size: Men US 8 / Women US 9.5",
   "price": "$63.21",
