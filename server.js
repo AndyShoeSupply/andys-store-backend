@@ -2801,20 +2801,29 @@ async function providerQuote(lines, dest) {
     throw new Error('EasyPost returned no usable rate');
   }
   if (process.env.SHIPPO_TOKEN) {
-    const r = await fetch(`${SHIPPO_API}/shipments/`, {
-      method: 'POST', headers: shippoHeaders(),
-      body: JSON.stringify({
-        address_from: SHIP_FROM,
-        address_to: { name: 'Customer', street1: 'Address at checkout', city: '', state: dest.state, zip, country: 'US' },
-        parcels: [{
-          length: String(parcel.boxL), width: String(parcel.boxW), height: String(parcel.boxH),
-          distance_unit: 'in', weight: String(parcel.weightLb), mass_unit: 'lb',
-        }],
-        async: false,
-      }),
-    });
-    const sh = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error('Shippo quote failed: ' + JSON.stringify(sh).slice(0, 200));
+    // Shippo can reject the quote address shape (empty city + placeholder
+    // street failed validation and silently forced the estimate fallback —
+    // found 2026-12-03: EVERY live quote came back source:'estimate'). Try
+    // the full shape first, then a minimal ZIP+state shape, before giving up.
+    const parcels = [{
+      length: String(parcel.boxL), width: String(parcel.boxW), height: String(parcel.boxH),
+      distance_unit: 'in', weight: String(parcel.weightLb), mass_unit: 'lb',
+    }];
+    const addressShapes = [
+      { name: 'Customer', street1: 'Address at checkout', city: '', state: dest.state, zip, country: 'US' },
+      { name: 'Customer', state: dest.state, zip, country: 'US' },
+    ];
+    let sh = null, lastErr = null;
+    for (const address_to of addressShapes) {
+      const r = await fetch(`${SHIPPO_API}/shipments/`, {
+        method: 'POST', headers: shippoHeaders(),
+        body: JSON.stringify({ address_from: SHIP_FROM, address_to, parcels, async: false }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && Array.isArray(j.rates) && j.rates.length) { sh = j; break; }
+      lastErr = new Error('Shippo quote failed: ' + JSON.stringify(j).slice(0, 200));
+    }
+    if (!sh) throw lastErr || new Error('Shippo returned no rates');
     const rates = sh.rates || [];
     // Cheapest USPS Ground Advantage rate (Maria 2026-12-03: cheapest rate
     // only — the shipment payload never requests insurance/extras/signature).
