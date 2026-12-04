@@ -4318,35 +4318,6 @@
   "units_sold": 0
  },
  {
-  "id": "398412672764",
-  "title": "Adidas Samba OG Grade School",
-  "price": "$58.00",
-  "price_direct": 49.3,
-  "image": "https://i.ebayimg.com/images/g/vqAAAeSw9TBqr2Ai/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398412672764",
-  "brand": "Adidas",
-  "department": "Kids",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/bJe5kD1hweip9i56qddZ63y",
-  "weight_lbs": 2.0,
-  "weight_estimated": false,
-  "description": "Add some fresh style to your rotation with the Adidas Samba OG Grade School, a kids' sneaker in a head-turning colorway. See the listing title for the exact size details. Ships brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 4Y",
-  "photos": [
-   "https://i.ebayimg.com/images/g/vqAAAeSw9TBqr2Ai/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/Q3QAAeSwEU5qr2Ae/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/uXYAAeSw6Blqr2AV/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/sV4AAeSwh9Bqr2Ab/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/eGEAAeSwIWdqr2AY/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398452301408",
   "title": "Vans Hylane Brown",
   "price": "$59.00",
