@@ -150,7 +150,7 @@
    "w": 10,
    "h": 8
   },
-  "size": "US 1",
+  "size": "US 1Y",
   "units_sold": 0
  },
  {
@@ -201,7 +201,7 @@
    "w": 6,
    "h": 4
   },
-  "size": "US 11",
+  "size": "US 11C",
   "photos": [
    "https://i.ebayimg.com/images/g/QSMAAeSwqHVqtewR/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/uocAAeSwWw1qtewM/s-l1600.jpg",
@@ -268,7 +268,7 @@
    "w": 8,
    "h": 4
   },
-  "size": "US 4",
+  "size": "US 4C",
   "variants": [
    {
     "size": "4",
@@ -557,7 +557,7 @@
    "w": 6,
    "h": 4
   },
-  "size": "US 10",
+  "size": "US 10C",
   "photos": [
    "https://i.ebayimg.com/images/g/V8oAAeSwLGlqre45/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/sI4AAeSw69Rqre48/s-l1600.jpg",
@@ -586,7 +586,7 @@
    "w": 6,
    "h": 4
   },
-  "size": "US 13",
+  "size": "US 13C",
   "photos": [
    "https://i.ebayimg.com/images/g/V8oAAeSwLGlqre45/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/sI4AAeSw69Rqre48/s-l1600.jpg",
@@ -615,7 +615,7 @@
    "w": 6,
    "h": 4
   },
-  "size": "US 8",
+  "size": "US 8C",
   "photos": [
    "https://i.ebayimg.com/images/g/4~gAAeSwRrRqre3C/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/aNAAAeSwnsxqre3F/s-l1600.jpg",
@@ -673,7 +673,7 @@
    "w": 8,
    "h": 4
   },
-  "size": "US 6",
+  "size": "US 6C",
   "photos": [
    "assets/catalog/398409104372-1.jpg",
    "assets/catalog/398409104372-2.jpg",
@@ -703,7 +703,7 @@
    "w": 12,
    "h": 4
   },
-  "size": "US 7",
+  "size": "US 7C",
   "photos": [
    "https://i.ebayimg.com/images/g/QxIAAeSwx9pqref-/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/4iYAAeSwMaJqregB/s-l1600.jpg",
@@ -1670,7 +1670,7 @@
    "w": 10,
    "h": 8
   },
-  "size": "US 7",
+  "size": "US 7Y",
   "units_sold": 0
  },
  {
@@ -2077,7 +2077,7 @@
    "w": 8,
    "h": 6
   },
-  "size": "US 5",
+  "size": "US 5Y",
   "photos": [
    "https://i.ebayimg.com/images/g/dcgAAeSwiSVqtKGF/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/m5cAAeSwq2VqtKGO/s-l1600.jpg",
@@ -2138,7 +2138,7 @@
    "w": 12,
    "h": 9
   },
-  "size": "US 2.5",
+  "size": "US 2.5Y",
   "photos": [
    "assets/catalog/398399285270-1.webp",
    "assets/catalog/398399285270-2.webp",
@@ -2647,7 +2647,7 @@
    "w": 8,
    "h": 6
   },
-  "size": "US 5.5",
+  "size": "US 5.5Y",
   "photos": [
    "https://i.ebayimg.com/images/g/1dwAAeSwshlqs0UD/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/1oEAAeSwz8dqs0UG/s-l1600.jpg",
@@ -2766,7 +2766,7 @@
    "w": 8,
    "h": 6
   },
-  "size": "US 12",
+  "size": "US 12C",
   "photos": [
    "https://i.ebayimg.com/images/g/x~cAAeSw6wBqtfCG/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/A9UAAeSwl~pqtfB0/s-l1600.jpg",
@@ -4306,7 +4306,7 @@
    "w": 8,
    "h": 6
   },
-  "size": "US 5",
+  "size": "US 5C",
   "photos": [
    "https://i.ebayimg.com/images/g/IIsAAeSwVUdqtfSM/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/A9UAAeSwl~pqtfB0/s-l1600.jpg",
@@ -4948,7 +4948,7 @@
    "w": 8,
    "h": 6
   },
-  "size": "US 5",
+  "size": "US 5Y",
   "photos": [
    "https://i.ebayimg.com/images/g/BHEAAeSwE6lqrz4p/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/8~EAAeSwzU1qrz4v/s-l1600.jpg",
@@ -5725,7 +5725,7 @@
    "w": 12,
    "h": 9
   },
-  "size": "US 5",
+  "size": "US 5Y",
   "photos": [
    "https://i.ebayimg.com/images/g/5j8AAeSwXVhqoMiV/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/7W0AAeSwaklqoMiX/s-l1600.jpg",
@@ -5754,7 +5754,7 @@
    "w": 12,
    "h": 9
   },
-  "size": "US 6",
+  "size": "US 6Y",
   "photos": [
    "https://i.ebayimg.com/images/g/5j8AAeSwXVhqoMiV/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/7W0AAeSwaklqoMiX/s-l1600.jpg",
@@ -5772,7 +5772,7 @@
   "image": "https://i.ebayimg.com/images/g/ricAAeSwN-9qoLRM/s-l1600.jpg",
   "url": "https://www.ebay.com/itm/398375354755",
   "brand": "Puma",
-  "department": "Kids",
+  "department": "Men",
   "qty": 1,
   "payment_url": "https://buy.stripe.com/bJedR91hweip3XLaGtdZ71G",
   "weight_lbs": 3.0,
@@ -5870,7 +5870,7 @@
    "w": 10,
    "h": 8
   },
-  "size": "US 8",
+  "size": "US 6.5Y",
   "photos": [
    "https://i.ebayimg.com/images/g/F-cAAeSwNrpqvItB/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/GL0AAeSwNG5qvIut/s-l1600.jpg",
@@ -6289,7 +6289,7 @@
    "w": 8,
    "h": 6
   },
-  "size": "US 6",
+  "size": "US 6Y",
   "photos": [
    "https://i.ebayimg.com/images/g/B4wAAeSwwD1qs1f9/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/2ZAAAeSwNv5qs1f6/s-l1600.jpg",
@@ -6647,7 +6647,7 @@
    "w": 8,
    "h": 6
   },
-  "size": "US 6",
+  "size": "US 6Y",
   "photos": [
    "https://i.ebayimg.com/images/g/OoYAAeSwbz5qtyqt/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/~SsAAeSwTvFqr1-U/s-l1600.jpg",
@@ -6678,7 +6678,7 @@
    "w": 8,
    "h": 6
   },
-  "size": "US 5",
+  "size": "US 5Y",
   "photos": [
    "https://i.ebayimg.com/images/g/~SsAAeSwTvFqr1-U/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/qTwAAeSw1Xpqr1-X/s-l1600.jpg",
@@ -7010,7 +7010,7 @@
    "w": 10,
    "h": 8
   },
-  "size": "US 8",
+  "size": "US 6.5Y",
   "photos": [
    "https://i.ebayimg.com/images/g/IJQAAeSwNG5qvHle/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/H7wAAeSw9D9qvHli/s-l1600.jpg",
@@ -7042,7 +7042,7 @@
    "w": 10,
    "h": 8
   },
-  "size": "US 5.5",
+  "size": "US 4Y",
   "photos": [
    "https://i.ebayimg.com/images/g/IJQAAeSwNG5qvHle/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/H7wAAeSw9D9qvHli/s-l1600.jpg",
@@ -7224,7 +7224,7 @@
    "w": 10.0,
    "h": 8.0
   },
-  "size": "US 8.5",
+  "size": "US 7Y",
   "photos": [
    "https://i.ebayimg.com/images/g/0j8AAeSwWSVqvIXX/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/5ucAAeSwKRpqvIXa/s-l1600.jpg",
@@ -7253,7 +7253,7 @@
    "w": 10,
    "h": 8
   },
-  "size": "US 8.5",
+  "size": "US 7Y",
   "photos": [
    "https://i.ebayimg.com/images/g/IJQAAeSwNG5qvHle/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/H7wAAeSw9D9qvHli/s-l1600.jpg",
@@ -7377,7 +7377,7 @@
    "w": 8,
    "h": 6
   },
-  "size": "US 6",
+  "size": "US 6Y",
   "photos": [
    "https://i.ebayimg.com/images/g/BucAAeSwg1xqs1dX/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/MjwAAeSws1dqs1da/s-l1600.jpg",
@@ -7883,7 +7883,7 @@
    "w": 8,
    "h": 6
   },
-  "size": "US 6",
+  "size": "US 6Y",
   "photos": [
    "https://i.ebayimg.com/images/g/iSgAAeSwiCJqnQ8Q/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/NboAAeSwWOBqnQ50/s-l1600.jpg",
@@ -10072,7 +10072,7 @@
    "w": 10.0,
    "h": 8.0
   },
-  "size": "US 8.5",
+  "size": "US 7Y",
   "added": "2026-10-15",
   "units_sold": 0
  },
@@ -10324,7 +10324,7 @@
    "w": 10.0,
    "h": 8.0
   },
-  "size": "US 6.5",
+  "size": "US 5Y",
   "added": "2026-10-15",
   "units_sold": 0
  },
@@ -10825,7 +10825,7 @@
    "w": 10.0,
    "h": 8.0
   },
-  "size": "US 2",
+  "size": "US 2Y",
   "added": "2026-10-21",
   "units_sold": 0
  },
@@ -10911,7 +10911,7 @@
    "w": 12.0,
    "h": 4.0
   },
-  "size": "US 12",
+  "size": "US 12C",
   "photos": [
    "assets/catalog/398409083762-1.jpg",
    "assets/catalog/398409083762-2.jpg",
@@ -11410,7 +11410,7 @@
    "w": 10.0,
    "h": 8.0
   },
-  "size": "US 4",
+  "size": "US 4Y",
   "added": "2026-11-04",
   "units_sold": 0
  },
