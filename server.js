@@ -3759,13 +3759,56 @@ async function syncStoreOrders(){
 app.get('/api/admin/sales', requireAdmin, async (req, res) => {
   await syncStoreOrders();
   const rows = db.prepare('SELECT * FROM sales_ledger ORDER BY fecha DESC, id DESC LIMIT 600').all().map(saleRowOut);
-  const agg = (where) => db.prepare(`SELECT COUNT(*) n, COALESCE(SUM(neto_antes_costo),0) neto,
+  const AGGCOLS = `COUNT(*) n, COALESCE(SUM(precio),0) bruto, COALESCE(SUM(neto_antes_costo),0) neto,
     COALESCE(SUM(CASE WHEN costo_par IS NOT NULL THEN neto_antes_costo - costo_par END),0) ganancia,
-    COALESCE(SUM(CASE WHEN costo_par IS NULL THEN 1 ELSE 0 END),0) sin_costo FROM sales_ledger ${where}`).get();
-  const chicagoYM = (() => { try { const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit' }).formatToParts(new Date()); const y = (p.find(x => x.type === 'year') || {}).value, mo = (p.find(x => x.type === 'month') || {}).value; return y && mo ? y + '-' + mo : null; } catch (e) { return null; } })();
-  const month = chicagoYM ? agg("WHERE substr(fecha,1,7) = '" + chicagoYM + "'") : agg("WHERE substr(fecha,1,7) = strftime('%Y-%m','now','localtime')");
-  const by_platform = db.prepare("SELECT plataforma, COUNT(*) n, COALESCE(SUM(neto_antes_costo),0) neto, COALESCE(SUM(CASE WHEN costo_par IS NOT NULL THEN neto_antes_costo - costo_par END),0) ganancia, COALESCE(SUM(CASE WHEN costo_par IS NULL THEN 1 ELSE 0 END),0) sin_costo FROM sales_ledger GROUP BY plataforma ORDER BY n DESC").all();
-  res.json({ rows, total: agg(''), month, by_platform });
+    COALESCE(SUM(CASE WHEN costo_par IS NULL THEN 1 ELSE 0 END),0) sin_costo`;
+  const agg = (where) => db.prepare(`SELECT ${AGGCOLS} FROM sales_ledger ${where}`).get();
+  // Fechas calendario en hora de Chicago (las ventas guardan su fecha local YYYY-MM-DD)
+  const cp = (() => { try { const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' }).formatToParts(new Date()); const o = {}; for (const x of p) o[x.type] = x.value; return o; } catch (e) { return null; } })();
+  let periods = null, by_platform_period = null, by_day = null, by_month = null, month = null;
+  if (cp && cp.year) {
+    const todayStr = cp.year + '-' + cp.month + '-' + cp.day;
+    const base = new Date(Date.UTC(+cp.year, +cp.month - 1, +cp.day));
+    const fmtD = (dt) => dt.toISOString().slice(0, 10);
+    const dowMap = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+    const monday = new Date(base); monday.setUTCDate(base.getUTCDate() - (dowMap[cp.weekday] != null ? dowMap[cp.weekday] : 0));
+    const sunday = new Date(monday); sunday.setUTCDate(monday.getUTCDate() + 6);
+    const monthStr = todayStr.slice(0, 7), yearStr = todayStr.slice(0, 4);
+    const d30 = new Date(base); d30.setUTCDate(base.getUTCDate() - 29);
+    const PW = {
+      hoy: `WHERE fecha = '${todayStr}'`,
+      semana: `WHERE fecha BETWEEN '${fmtD(monday)}' AND '${fmtD(sunday)}'`,
+      mes: `WHERE substr(fecha,1,7) = '${monthStr}'`,
+      anio: `WHERE substr(fecha,1,4) = '${yearStr}'`,
+      todo: ''
+    };
+    periods = { hoy: agg(PW.hoy), semana: agg(PW.semana), mes: agg(PW.mes), anio: agg(PW.anio), todo: agg('') };
+    month = periods.mes;
+    const platMap = {};
+    for (const k of Object.keys(PW)) {
+      for (const r of db.prepare(`SELECT plataforma, ${AGGCOLS} FROM sales_ledger ${PW[k]} GROUP BY plataforma`).all()) {
+        if (!platMap[r.plataforma]) platMap[r.plataforma] = { plataforma: r.plataforma };
+        platMap[r.plataforma][k] = { n: r.n, bruto: r.bruto, neto: r.neto, ganancia: r.ganancia, sin_costo: r.sin_costo };
+      }
+    }
+    by_platform_period = Object.values(platMap).sort((a, b) => ((b.todo || {}).n || 0) - ((a.todo || {}).n || 0));
+    const groupPlat = (rowsG) => {
+      const map = {};
+      for (const r of rowsG) {
+        if (!map[r.k]) map[r.k] = { n: 0, bruto: 0, neto: 0, ganancia: 0, plataformas: [] };
+        map[r.k].n += r.n; map[r.k].bruto += r.bruto; map[r.k].neto += r.neto; map[r.k].ganancia += r.ganancia;
+        map[r.k].plataformas.push({ plataforma: r.plataforma, n: r.n, bruto: r.bruto, neto: r.neto, ganancia: r.ganancia });
+      }
+      return Object.keys(map).sort().reverse().map(k => Object.assign({ key: k }, map[k]));
+    };
+    by_day = groupPlat(db.prepare(`SELECT fecha AS k, plataforma, ${AGGCOLS} FROM sales_ledger WHERE fecha >= '${fmtD(d30)}' GROUP BY fecha, plataforma ORDER BY fecha DESC`).all())
+      .map(d => ({ fecha: d.key, n: d.n, bruto: d.bruto, neto: d.neto, ganancia: d.ganancia, plataformas: d.plataformas }));
+    by_month = groupPlat(db.prepare(`SELECT substr(fecha,1,7) AS k, plataforma, ${AGGCOLS} FROM sales_ledger GROUP BY substr(fecha,1,7), plataforma ORDER BY k DESC`).all())
+      .map(d => ({ mes: d.key, n: d.n, bruto: d.bruto, neto: d.neto, ganancia: d.ganancia, plataformas: d.plataformas }));
+  }
+  if (!month) month = agg("WHERE substr(fecha,1,7) = strftime('%Y-%m','now','localtime')");
+  const by_platform = db.prepare(`SELECT plataforma, ${AGGCOLS} FROM sales_ledger GROUP BY plataforma ORDER BY n DESC`).all();
+  res.json({ rows, total: agg(''), month, by_platform, periods, by_platform_period, by_day, by_month });
 });
 app.patch('/api/admin/sales/:id/cost', requireAdmin, (req, res) => {
   const c = req.body ? req.body.costo_par : undefined;
