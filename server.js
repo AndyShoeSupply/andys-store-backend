@@ -3763,9 +3763,10 @@ app.get('/api/admin/sales', requireAdmin, async (req, res) => {
     COALESCE(SUM(CASE WHEN costo_par IS NOT NULL THEN neto_antes_costo - costo_par END),0) ganancia,
     COALESCE(SUM(CASE WHEN costo_par IS NULL THEN 1 ELSE 0 END),0) sin_costo`;
   const agg = (where) => db.prepare(`SELECT ${AGGCOLS} FROM sales_ledger ${where}`).get();
+  const r2avg = x => Math.round((x + Number.EPSILON) * 100) / 100;
   // Fechas calendario en hora de Chicago (las ventas guardan su fecha local YYYY-MM-DD)
   const cp = (() => { try { const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' }).formatToParts(new Date()); const o = {}; for (const x of p) o[x.type] = x.value; return o; } catch (e) { return null; } })();
-  let periods = null, by_platform_period = null, by_day = null, by_month = null, month = null;
+  let periods = null, by_platform_period = null, by_day = null, by_month = null, month = null, promedios = null;
   if (cp && cp.year) {
     const todayStr = cp.year + '-' + cp.month + '-' + cp.day;
     const base = new Date(Date.UTC(+cp.year, +cp.month - 1, +cp.day));
@@ -3805,10 +3806,31 @@ app.get('/api/admin/sales', requireAdmin, async (req, res) => {
       .map(d => ({ fecha: d.key, n: d.n, bruto: d.bruto, neto: d.neto, ganancia: d.ganancia, plataformas: d.plataformas }));
     by_month = groupPlat(db.prepare(`SELECT substr(fecha,1,7) AS k, plataforma, ${AGGCOLS} FROM sales_ledger GROUP BY substr(fecha,1,7), plataforma ORDER BY k DESC`).all())
       .map(d => ({ mes: d.key, n: d.n, bruto: d.bruto, neto: d.neto, ganancia: d.ganancia, plataformas: d.plataformas }));
+    // Promedios sobre el periodo REAL de actividad: primera venta registrada -> hoy
+    if (periods.todo && periods.todo.n > 0) {
+      const first = db.prepare("SELECT MIN(fecha) AS f FROM sales_ledger WHERE fecha IS NOT NULL AND fecha <> ''").get();
+      if (first && first.f) {
+        const fp = String(first.f).split('-').map(Number);
+        const firstDate = new Date(Date.UTC(fp[0], fp[1] - 1, fp[2]));
+        const dias = Math.round((base - firstDate) / 86400000) + 1;
+        const tot = periods.todo, mesA = periods.mes, diasMes = +cp.day;
+        if (dias > 0) {
+          promedios = {
+            desde: first.f, hasta: todayStr, dias, n: tot.n, neto: tot.neto,
+            ventas_dia: r2avg(tot.n / dias), neto_dia: r2avg(tot.neto / dias),
+            ventas_semana: r2avg(tot.n / (dias / 7)), neto_semana: r2avg(tot.neto / (dias / 7)),
+            ventas_mes: r2avg(tot.n / (dias / 30.44)), neto_mes: r2avg(tot.neto / (dias / 30.44)),
+            ticket: r2avg(tot.neto / tot.n),
+            mes_actual: { n: mesA.n, neto: mesA.neto, dias: diasMes, ventas_dia: r2avg(mesA.n / diasMes), neto_dia: r2avg(mesA.neto / diasMes) }
+          };
+        }
+      }
+    }
   }
   if (!month) month = agg("WHERE substr(fecha,1,7) = strftime('%Y-%m','now','localtime')");
-  const by_platform = db.prepare(`SELECT plataforma, ${AGGCOLS} FROM sales_ledger GROUP BY plataforma ORDER BY n DESC`).all();
-  res.json({ rows, total: agg(''), month, by_platform, periods, by_platform_period, by_day, by_month });
+  const by_platform = db.prepare(`SELECT plataforma, ${AGGCOLS} FROM sales_ledger GROUP BY plataforma ORDER BY n DESC`).all()
+    .map(r => ({ ...r, ticket: r.n ? r2avg(r.neto / r.n) : 0 }));
+  res.json({ rows, total: agg(''), month, by_platform, periods, by_platform_period, by_day, by_month, promedios });
 });
 app.patch('/api/admin/sales/:id/cost', requireAdmin, (req, res) => {
   const c = req.body ? req.body.costo_par : undefined;
