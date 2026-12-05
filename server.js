@@ -3804,8 +3804,17 @@ app.get('/api/admin/sales', requireAdmin, async (req, res) => {
     };
     by_day = groupPlat(db.prepare(`SELECT fecha AS k, plataforma, ${AGGCOLS} FROM sales_ledger WHERE fecha >= '${fmtD(d30)}' GROUP BY fecha, plataforma ORDER BY fecha DESC`).all())
       .map(d => ({ fecha: d.key, n: d.n, bruto: d.bruto, neto: d.neto, ganancia: d.ganancia, plataformas: d.plataformas }));
+    const dimOf = (k) => { const p = String(k).split('-').map(Number); return new Date(Date.UTC(p[0], p[1], 0)).getUTCDate(); };
+    const firstRowM = db.prepare("SELECT MIN(fecha) AS f FROM sales_ledger WHERE fecha IS NOT NULL AND fecha <> ''").get();
+    const firstFechaM = firstRowM && firstRowM.f ? String(firstRowM.f) : null;
+    const firstMesKey = firstFechaM ? firstFechaM.slice(0, 7) : null;
+    const diasDeMes = (k) => {
+      if (k === monthStr) return Math.max(1, Number(cp.day) || 1); // mes en curso: dias transcurridos
+      if (firstMesKey && k === firstMesKey) return Math.max(1, dimOf(k) - Number(firstFechaM.slice(8, 10)) + 1); // primer mes: desde la primera venta
+      return dimOf(k);
+    };
     by_month = groupPlat(db.prepare(`SELECT substr(fecha,1,7) AS k, plataforma, ${AGGCOLS} FROM sales_ledger GROUP BY substr(fecha,1,7), plataforma ORDER BY k DESC`).all())
-      .map(d => ({ mes: d.key, n: d.n, bruto: d.bruto, neto: d.neto, ganancia: d.ganancia, plataformas: d.plataformas }));
+      .map(d => { const dias = diasDeMes(d.key); return { mes: d.key, n: d.n, bruto: d.bruto, neto: d.neto, ganancia: d.ganancia, plataformas: d.plataformas, dias, ventas_dia: dias > 0 ? r2avg(d.n / dias) : 0, neto_dia: dias > 0 ? r2avg(d.neto / dias) : 0, ticket: d.n ? r2avg(d.neto / d.n) : 0 }; });
     // Promedios sobre el periodo REAL de actividad: primera venta registrada -> hoy
     if (periods.todo && periods.todo.n > 0) {
       const first = db.prepare("SELECT MIN(fecha) AS f FROM sales_ledger WHERE fecha IS NOT NULL AND fecha <> ''").get();
