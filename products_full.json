@@ -31,47 +31,6 @@
   "units_sold": 0
  },
  {
-  "id": "398409123317",
-  "title": "Crocs Size 10 Unisex Kids Casual Clog",
-  "price": "$25.00",
-  "price_direct": 21.25,
-  "image": "https://i.ebayimg.com/images/g/KAMAAeSwYD5qrett/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398409123317",
-  "brand": "Crocs",
-  "department": "Kids",
-  "qty": 2,
-  "payment_url": "https://buy.stripe.com/8x24gz9O27U12TH6qddZ647",
-  "weight_lbs": 0.5,
-  "weight_estimated": false,
-  "description": "The Crocs Unisex Kids Casual Clog brings classic Crocs style to your everyday lineup. Available in 10. New with box, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 4
-  },
-  "size": "US 5",
-  "variants": [
-   {
-    "size": "5",
-    "qty": 1,
-    "payment_url": "https://buy.stripe.com/dRm14n2lAgqxfGteWJdZ73b"
-   },
-   {
-    "size": "6",
-    "qty": 1,
-    "payment_url": "https://buy.stripe.com/6oU28raS62zHbqdcOBdZ73c"
-   }
-  ],
-  "photos": [
-   "https://i.ebayimg.com/images/g/KAMAAeSwYD5qrett/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/fmYAAeSwZlFqretx/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/YcEAAeSw4FBqret1/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/4GMAAeSwfmBqret5/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/Kc0AAeSwfohqret~/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398408950883",
   "title": "Minnie Mouse “Minie High Top” – Toddler",
   "price": "$26.00",
@@ -3271,45 +3230,6 @@
    "https://i.ebayimg.com/images/g/mq0AAeSwi8lqqfRG/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/llAAAeSwfEZqqfRL/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/hCkAAeSwDK9qqfRR/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
-  "id": "398366041190",
-  "title": "Yeezy Slides Black YS-01 Original Bag As Pictures With Dust Bag-New",
-  "price": "$49.00",
-  "price_direct": 41.65,
-  "image": "assets/catalog/398366041190-1.webp",
-  "url": "https://www.ebay.com/itm/398366041190",
-  "brand": "Yeezy",
-  "department": "Unisex",
-  "qty": 3,
-  "payment_url": "https://buy.stripe.com/8x2cN5d0e0rz1PDaGtdZ71Q",
-  "variants": [
-   {
-    "size": "5",
-    "qty": 2,
-    "payment_url": "https://buy.stripe.com/eVq4gz9O25LTgKx3e1dZ72G"
-   },
-   {
-    "size": "6",
-    "qty": 1,
-    "payment_url": "https://buy.stripe.com/eVq7sL8JY4HPcuhaGtdZ72F"
-   }
-  ],
-  "weight_lbs": 2.0,
-  "weight_estimated": false,
-  "description": "Add some fresh style to your rotation with the Yeezy Slides Black YS-01 Original Bag As Pictures With Dust Bag-New, a unisex slide in a head-turning colorway. Select your size from the options — each size has its own Buy Now button. Ships brand new in its box.",
-  "parcel_in": {
-   "l": 14,
-   "w": 12,
-   "h": 9
-  },
-  "size": "US 5, US 6",
-  "photos": [
-   "assets/catalog/398366041190-1.webp",
-   "assets/catalog/398366041190-2.webp",
-   "assets/catalog/398366041190-3.webp"
   ],
   "units_sold": 0
  },
@@ -9773,38 +9693,6 @@
   "clearance_payment_url": "https://buy.stripe.com/4gM7sL6BQ5LT51PdSFdZ813"
  },
  {
-  "id": "920033435530",
-  "title": "Nike V5 RNR All White/ Size: Men US 7.5 / Women US 9",
-  "price": "$74.00",
-  "price_direct": 62.9,
-  "image": "https://i.ebayimg.com/images/g/rHsAAeSwqRlqzS45/s-l1600.webp",
-  "url": "https://www.ebay.com/itm/920033435530",
-  "brand": "Nike",
-  "department": "Women",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/rHsAAeSwqRlqzS45/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/QJ0AAeSwGg1qzS47/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/S6QAAeSwxaVqzS49/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/8-MAAeSwahRqzS4~/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/Y~UAAeSwJdhqzS5C/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/fiAAAeSwG7xqzS5E/s-l1600.webp"
-  ],
-  "payment_url": "https://buy.stripe.com/7sYdR95xM4HPam9cOBdZ73Z",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Nike V5 RNR in all white — mesh, swoosh and sole in clean white with light silver accents. Women US 9. New with box, ready to wear.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 9",
-  "added": "2026-10-12",
-  "units_sold": 0,
-  "clearance_payment_url": "https://buy.stripe.com/3cI00j9O24HPbqd6qddZ81b"
- },
- {
   "id": "920040173110",
   "title": "New Balance 550 Teal Mint/ Size: Men US 10.5 / Women US 12",
   "price": "$67.31",
@@ -15593,5 +15481,187 @@
   "added": "2026-12-03",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/4gMdR96BQfmtcuh15TdZ905"
+ },
+ {
+  "id": "920220086312",
+  "title": "Adidas Samba XLG Core Black Better Scarlet Gum / Size: Men US 7.5 / Women US 8.5",
+  "price": "$52.00",
+  "price_direct": 44.2,
+  "image": "https://i.ebayimg.com/images/g/26oAAeSweh1rE4EP/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220086312",
+  "brand": "Adidas",
+  "department": "Men",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/26oAAeSweh1rE4EP/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/hJoAAeSwasRrE4ER/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/520AAeSwZc5rE4EU/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/UVkAAeSw9~JrE4EX/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ZnYAAeSwgpdrE4Ea/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/tUEAAeSw-ONrE4Ec/s-l1600.jpg"
+  ],
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "The Adidas Samba XLG in core black with better scarlet accents and a gum sole, size Men US 7.5 / Women US 8.5. Style code IE9178. Leather upper with a rubber outsole. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 7.5",
+  "added": "2026-12-04",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/3cI9AT2lAa2951PbKxdZ906"
+ },
+ {
+  "id": "920220063874",
+  "title": "Crocs Classic Cozzzy Slipper Kids Pink Milk / Size: Kids US J5",
+  "price": "$27.00",
+  "price_direct": 22.95,
+  "image": "https://i.ebayimg.com/images/g/6UkAAeSwwTlrE38A/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220063874",
+  "brand": "Crocs",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/6UkAAeSwwTlrE38A/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/sOAAAeSw-B9rE37~/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ZZkAAeSw0m5rE38D/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/bFoAAeSwI7RrE38E/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/lWwAAeSw9nFrE38H/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/xVcAAeSwC7FrE38J/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Crocs Classic Cozzzy Slipper for kids in pink milk, size Kids US J5. Soft, cozy slipper with a plush lining for indoor comfort. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US J5",
+  "added": "2026-12-04",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/6oUfZh1hw4HPeCpbKxdZ907"
+ },
+ {
+  "id": "920219825552",
+  "title": "Pink Crocs Classic Clog for Toddlers - US 6C, New with Box",
+  "price": "$25.00",
+  "price_direct": 21.25,
+  "image": "https://i.ebayimg.com/images/g/KAMAAeSwYD5qrett/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920219825552",
+  "brand": "Crocs",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/KAMAAeSwYD5qrett/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/fmYAAeSwZlFqretx/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/YcEAAeSw4FBqret1/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/4GMAAeSwfmBqret5/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/Kc0AAeSwfohqret~/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Crocs Classic Clog for toddlers in pink, size US 6C. Lightweight Croslite foam clog, easy slip-on style. MPN 204536-001. Brand new with box, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 6C",
+  "added": "2026-12-04",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/eVqcN5f8m6PXcuh29XdZ908"
+ },
+ {
+  "id": "920219824568",
+  "title": "Adidas Superstar Low Triple White / Size: US 7C",
+  "price": "$33.00",
+  "price_direct": 28.05,
+  "image": "https://i.ebayimg.com/images/g/XEEAAeSwHJdqtztJ/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920219824568",
+  "brand": "Adidas",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/XEEAAeSwHJdqtztJ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/rvkAAeSwSL1qtztL/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/42wAAeSw9uZqtzvt/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/LEgAAeSwbZtqtzvv/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ZhUAAeSwVJRqtzvy/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Adidas Superstar Low for kids in triple white, size US 7C. Classic shell toe sneaker with a leather upper. MPN EF5399. Brand new with box, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 7C",
+  "added": "2026-12-04",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/4gM8wP1hwdeleCpg0NdZ909"
+ },
+ {
+  "id": "920219824188",
+  "title": "Crocs Classic Clog Toddler Pink - Size: US 5C New in Box",
+  "price": "$25.00",
+  "price_direct": 21.25,
+  "image": "https://i.ebayimg.com/images/g/KAMAAeSwYD5qrett/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920219824188",
+  "brand": "Crocs",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/KAMAAeSwYD5qrett/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/fmYAAeSwZlFqretx/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/YcEAAeSw4FBqret1/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/4GMAAeSwfmBqret5/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/Kc0AAeSwfohqret~/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Crocs Classic Clog for toddlers in pink, size US 5C. Lightweight Croslite foam clog, easy slip-on style. MPN 204536-001. Brand new with box, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 5C",
+  "added": "2026-12-04",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/eVqcN5f8m1vD1PD6qddZ90a"
+ },
+ {
+  "id": "920219823655",
+  "title": "Adidas Superstar Low Triple White / Size: US 9C",
+  "price": "$33.00",
+  "price_direct": 28.05,
+  "image": "https://i.ebayimg.com/images/g/XEEAAeSwHJdqtztJ/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920219823655",
+  "brand": "Adidas",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/XEEAAeSwHJdqtztJ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/rvkAAeSwSL1qtztL/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/42wAAeSw9uZqtzvt/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/LEgAAeSwbZtqtzvv/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ZhUAAeSwVJRqtzvy/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Adidas Superstar Low for kids in triple white, size US 9C. Classic shell toe sneaker with a leather upper. MPN EF5399. Brand new with box, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 9C",
+  "added": "2026-12-04",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/eVq14ngcqgqx3XLbKxdZ90b"
  }
 ]
