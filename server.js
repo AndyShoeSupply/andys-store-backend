@@ -3766,7 +3766,7 @@ app.get('/api/admin/sales', requireAdmin, async (req, res) => {
   const r2avg = x => Math.round((x + Number.EPSILON) * 100) / 100;
   // Fechas calendario en hora de Chicago (las ventas guardan su fecha local YYYY-MM-DD)
   const cp = (() => { try { const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' }).formatToParts(new Date()); const o = {}; for (const x of p) o[x.type] = x.value; return o; } catch (e) { return null; } })();
-  let periods = null, by_platform_period = null, by_day = null, by_month = null, month = null, promedios = null;
+  let periods = null, by_platform_period = null, by_day = null, by_month = null, month = null, promedios = null, top = null;
   if (cp && cp.year) {
     const todayStr = cp.year + '-' + cp.month + '-' + cp.day;
     const base = new Date(Date.UTC(+cp.year, +cp.month - 1, +cp.day));
@@ -3835,11 +3835,44 @@ app.get('/api/admin/sales', requireAdmin, async (req, res) => {
         }
       }
     }
+    // Top — records del negocio: mejor dia (ventas y $), mejor semana (lun-dom), mejor mes (total y ritmo)
+    const dayAgg = db.prepare("SELECT fecha AS f, COUNT(*) AS n, COALESCE(SUM(neto_antes_costo),0) AS neto FROM sales_ledger WHERE fecha IS NOT NULL AND fecha <> '' GROUP BY fecha ORDER BY fecha").all();
+    if (dayAgg.length) {
+      const diaOut = (d) => ({ fecha: d.f, n: d.n, neto: r2avg(d.neto), ticket: d.n ? r2avg(d.neto / d.n) : 0 });
+      const byNV = [...dayAgg].sort((a, b) => b.n - a.n || b.neto - a.neto || (a.f < b.f ? 1 : -1))[0];
+      const byNM = [...dayAgg].sort((a, b) => b.neto - a.neto || b.n - a.n || (a.f < b.f ? 1 : -1))[0];
+      const wkMap = {};
+      for (const d of dayAgg) {
+        const p = String(d.f).split('-').map(Number);
+        const dt = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+        dt.setUTCDate(dt.getUTCDate() - ((dt.getUTCDay() + 6) % 7));
+        const k = fmtD(dt);
+        if (!wkMap[k]) wkMap[k] = { desde: k, n: 0, neto: 0 };
+        wkMap[k].n += d.n; wkMap[k].neto += d.neto;
+      }
+      const wkArr = Object.values(wkMap).map(w => {
+        const p = w.desde.split('-').map(Number);
+        const fin = new Date(Date.UTC(p[0], p[1] - 1, p[2])); fin.setUTCDate(fin.getUTCDate() + 6);
+        return { desde: w.desde, hasta: fmtD(fin), n: w.n, neto: r2avg(w.neto), ventas_dia: r2avg(w.n / 7), neto_dia: r2avg(w.neto / 7) };
+      });
+      const bestWk = wkArr.sort((a, b) => b.n - a.n || b.neto - a.neto || (a.desde < b.desde ? 1 : -1))[0] || null;
+      const bmArr = (by_month || []).filter(m => m.n > 0);
+      const mesOut = (m) => m ? { mes: m.mes, n: m.n, neto: r2avg(m.neto), dias: m.dias, ventas_dia: m.ventas_dia, neto_dia: m.neto_dia, ticket: m.ticket, en_curso: m.mes === monthStr } : null;
+      const bestMes = bmArr.length ? [...bmArr].sort((a, b) => b.n - a.n || b.neto - a.neto)[0] : null;
+      const bestRitmo = bmArr.length ? [...bmArr].sort((a, b) => b.ventas_dia - a.ventas_dia || b.n - a.n || b.neto - a.neto)[0] : null;
+      top = {
+        dia_ventas: diaOut(byNV),
+        dia_dinero: diaOut(byNM),
+        semana: bestWk,
+        mes: mesOut(bestMes),
+        ritmo: (bestRitmo && bestMes && bestRitmo.mes !== bestMes.mes) ? mesOut(bestRitmo) : null
+      };
+    }
   }
   if (!month) month = agg("WHERE substr(fecha,1,7) = strftime('%Y-%m','now','localtime')");
   const by_platform = db.prepare(`SELECT plataforma, ${AGGCOLS} FROM sales_ledger GROUP BY plataforma ORDER BY n DESC`).all()
     .map(r => ({ ...r, ticket: r.n ? r2avg(r.neto / r.n) : 0 }));
-  res.json({ rows, total: agg(''), month, by_platform, periods, by_platform_period, by_day, by_month, promedios });
+  res.json({ rows, total: agg(''), month, by_platform, periods, by_platform_period, by_day, by_month, promedios, top });
 });
 app.patch('/api/admin/sales/:id/cost', requireAdmin, (req, res) => {
   const c = req.body ? req.body.costo_par : undefined;
