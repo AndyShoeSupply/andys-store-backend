@@ -3123,7 +3123,7 @@ app.post('/api/checkout', async (req, res) => {
         shipping_rate_data: {
           type: 'fixed_amount',
           fixed_amount: { amount: q.amount_cents, currency: 'usd' },
-          display_name: q.service || 'USPS Ground Advantage',
+          display_name: 'USPS Ground Advantage',
         },
       }];
     }
