@@ -762,23 +762,13 @@
   "url": "https://www.ebay.com/itm/398366266809",
   "brand": "Crocs",
   "department": "Infant",
-  "qty": 4,
+  "qty": 2,
   "payment_url": "https://buy.stripe.com/8x23cv1hweipgKx7uhdZ71O",
   "variants": [
    {
     "size": "6",
     "qty": 2,
     "payment_url": "https://buy.stripe.com/dRm4gz3pE6PXgKx15TdZ72B"
-   },
-   {
-    "size": "7",
-    "qty": 1,
-    "payment_url": "https://buy.stripe.com/14A28r7FU8Y5eCp9CpdZ72C"
-   },
-   {
-    "size": "8",
-    "qty": 1,
-    "payment_url": "https://buy.stripe.com/aFacN50ds6PXam9dSFdZ72D"
    }
   ],
   "weight_lbs": 0.5,
@@ -789,7 +779,7 @@
    "w": 8,
    "h": 4
   },
-  "size": "US 6C, US 7C, US 8C",
+  "size": "US 6C",
   "photos": [
    "https://i.ebayimg.com/images/g/3NYAAeSw0fJqnZxR/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/pXIAAeSwvr5qnZxO/s-l1600.jpg",
@@ -15730,36 +15720,6 @@
   "payment_url": "https://buy.stripe.com/fZudR92lA3DL0Lzg0NdZ90h"
  },
  {
-  "id": "920220326170",
-  "title": "Jordan 1 Mid TD Football Cleats White Black / Size: Kids US 5.5Y / Women US 7",
-  "price": "$45.00",
-  "price_direct": 38.25,
-  "image": "https://i.ebayimg.com/images/g/PgkAAeSwJwZrE5m6/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920220326170",
-  "brand": "Jordan",
-  "department": "Kids",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/PgkAAeSwJwZrE5m6/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/ResAAeSwsO1rE5m8/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/pRwAAeSw4FprE5m9/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/gQUAAeSwHVdrE5m-/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/TQ4AAeSwlCxrE5nA/s-l1600.jpg"
-  ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
-  "description": "The Jordan 1 Mid TD football cleats in white and black, size Kids US 5.5Y / Women US 7. Cleated football shoe. Brand new with box, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 5.5Y",
-  "added": "2026-12-05",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/6oU6oH9O2a292THeWJdZ90i"
- },
- {
   "id": "920220211654",
   "title": "Crocs Toddler Barbie Classic Clog Mattel Pink / Size: Toddler US 7C",
   "price": "$23.00",
@@ -16163,5 +16123,34 @@
   "added": "2026-12-05",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/dRm8wPd0edel9i501PdZ90v"
+ },
+ {
+  "id": "398435566804",
+  "title": "Air Jordan 1 Low ALT TD Black Starfish White Toddler  SIZE:6C",
+  "price": "$39.00",
+  "price_direct": 33.15,
+  "image": "https://i.ebayimg.com/images/g/wFUAAeSw7AlquHQR/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/398435566804",
+  "brand": "Jordan",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/7sY8wPbWagqxgKx3e1dZ62d",
+  "weight_lbs": 1.0,
+  "weight_estimated": false,
+  "description": "You can't go wrong with the Air Jordan 1 Low ALT TD Black Starfish White Toddler, a kids' sneaker made to be worn on repeat. Listed here in size 6C. Ships brand new in its box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 6
+  },
+  "size": "US 6C",
+  "photos": [
+   "https://i.ebayimg.com/images/g/wFUAAeSw7AlquHQR/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/aJcAAeSw-htquHQZ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/5PEAAeSwJh9quHQU/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/sFAAAeSwU6ZquHQW/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/btMAAeSw1rlquHQi/s-l1600.jpg"
+  ],
+  "units_sold": 0
  }
 ]
