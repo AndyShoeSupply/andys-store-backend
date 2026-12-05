@@ -1066,35 +1066,6 @@
   "units_sold": 0
  },
  {
-  "id": "398432907407",
-  "title": "adidas Superstar Low Triple White 5C",
-  "price": "$33.00",
-  "price_direct": 28.05,
-  "image": "https://i.ebayimg.com/images/g/XEEAAeSwHJdqtztJ/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398432907407",
-  "brand": "Adidas",
-  "department": "Kids",
-  "qty": 2,
-  "payment_url": "https://buy.stripe.com/9B64gzf8m2zH8e1cOBdZ62n",
-  "weight_lbs": 1.0,
-  "weight_estimated": false,
-  "description": "Meet the adidas Superstar Low Triple White — a kids' sneaker with a clean, standout look. Available in 5K. New with box, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 5C",
-  "photos": [
-   "https://i.ebayimg.com/images/g/XEEAAeSwHJdqtztJ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/rvkAAeSwSL1qtztL/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/42wAAeSw9uZqtzvt/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/LEgAAeSwbZtqtzvv/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/ZhUAAeSwVJRqtzvy/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398432900898",
   "title": "adidas Superstar Low Triple White 4C",
   "price": "$33.00",
@@ -1749,35 +1720,6 @@
    "https://i.ebayimg.com/images/g/sWcAAeSwuiJqn3yY/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/9n8AAeSwSyZqn3yi/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/EMUAAeSw0S1qtJQF/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
-  "id": "398435566804",
-  "title": "Air Jordan 1 Low ALT TD Black Starfish White Toddler  SIZE:6C",
-  "price": "$39.00",
-  "price_direct": 33.15,
-  "image": "https://i.ebayimg.com/images/g/wFUAAeSw7AlquHQR/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398435566804",
-  "brand": "Jordan",
-  "department": "Kids",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/7sY8wPbWagqxgKx3e1dZ62d",
-  "weight_lbs": 1.0,
-  "weight_estimated": false,
-  "description": "You can't go wrong with the Air Jordan 1 Low ALT TD Black Starfish White Toddler, a kids' sneaker made to be worn on repeat. Listed here in size 6C. Ships brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 6C",
-  "photos": [
-   "https://i.ebayimg.com/images/g/wFUAAeSw7AlquHQR/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/aJcAAeSw-htquHQZ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/5PEAAeSwJh9quHQU/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/sFAAAeSwU6ZquHQW/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/btMAAeSw1rlquHQi/s-l1600.jpg"
   ],
   "units_sold": 0
  },
@@ -15605,5 +15547,621 @@
   "added": "2026-12-04",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/eVq14ngcqgqx3XLbKxdZ90b"
+ },
+ {
+  "id": "920220513809",
+  "title": "Adidas Superstar Low Triple White Toddler / Size: US 5C / EU 21.5",
+  "price": "$33.00",
+  "price_direct": 28.05,
+  "image": "https://i.ebayimg.com/images/g/XEEAAeSwHJdqtztJ/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220513809",
+  "brand": "Adidas",
+  "department": "Infant",
+  "qty": 2,
+  "photos": [
+   "https://i.ebayimg.com/images/g/XEEAAeSwHJdqtztJ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/rvkAAeSwSL1qtztL/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/42wAAeSw9uZqtzvt/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/LEgAAeSwbZtqtzvv/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ZhUAAeSwVJRqtzvy/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.0,
+  "weight_estimated": true,
+  "description": "The Adidas Superstar Low for toddlers in triple white, size US 5C. Classic shell toe sneaker with a leather upper. MPN EF5399. Brand new with box, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 5C",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/3cI4gz1hwfmtdyl3e1dZ90c"
+ },
+ {
+  "id": "920220121694",
+  "title": "Nike Full Force Low White Pewter Sail Black / Size: Men US 10 / Women US 11.5",
+  "price": "$62.22",
+  "price_direct": 52.89,
+  "image": "https://i.ebayimg.com/images/g/mBcAAeSww29rE4UW/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220121694",
+  "brand": "Nike",
+  "department": "Men",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/mBcAAeSww29rE4UW/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/3fUAAeSwG1BrE4Uc/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/mlMAAeSwGkprE4Ud/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/jmQAAeSwSkhrE4Uf/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/i0kAAeSw711rE4Ub/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/kwYAAeSw63VrE4Ug/s-l1600.jpg"
+  ],
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "The Nike Full Force Low in white, pewter, sail and black, size Men US 10 / Women US 11.5. Leather upper with a rubber outsole. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 10",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/9B65kDe4igqxcuhbKxdZ90d"
+ },
+ {
+  "id": "920220139547",
+  "title": "Crocs Classic Floral Cut-Out Clog Pink Milk / Size: Kids US J2 / EU 34",
+  "price": "$25.00",
+  "price_direct": 21.25,
+  "image": "https://i.ebayimg.com/images/g/pxEAAeSwh95rE4bg/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220139547",
+  "brand": "Crocs",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/pxEAAeSwh95rE4bg/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/4sAAAeSw3YVrE4bi/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/vP0AAeSwKv9rE4bk/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/qM0AAeSwVSFrE4bl/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ztsAAeSw8HprE4bn/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Crocs Classic Floral Cut-Out Clog for kids in pink milk, size Kids US J2. Lightweight Croslite foam clog with floral cut-out details, easy slip-on style. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US J2",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/8x2dR93pEcahgKx9CpdZ90e"
+ },
+ {
+  "id": "920220337179",
+  "title": "Adidas F50 League Indoor Black Iron Red / Size: Men US 7.5 / Women US 8.5",
+  "price": "$49.21",
+  "price_direct": 41.83,
+  "image": "https://i.ebayimg.com/images/g/kTMAAeSwsmVrE5pP/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220337179",
+  "brand": "Adidas",
+  "department": "Men",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/kTMAAeSwsmVrE5pP/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/dnkAAeSwpdtrE5pS/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/TUwAAeSwlH9rE5pT/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/R60AAeSwCclrE5pU/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/vqUAAeSwWXprE5pV/s-l1600.jpg"
+  ],
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "The Adidas F50 League Indoor soccer shoe in black and iron red, size Men US 7.5 / Women US 8.5. Indoor court shoe. Brand new with box, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 7.5",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/9B6cN55xMa29eCp5m9dZ90f"
+ },
+ {
+  "id": "920220205709",
+  "title": "Crocs Pokemon Jigglypuff Classic Clog Multi / Size: Men US 11 / Women US 13",
+  "price": "$34.00",
+  "price_direct": 28.9,
+  "image": "https://i.ebayimg.com/images/g/-IYAAeSwqttrE5ER/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220205709",
+  "brand": "Crocs",
+  "department": "Women",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/-IYAAeSwqttrE5ER/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/RjAAAeSw-RlrE5EA/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/8IcAAeSwyfFrE5EF/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/7lAAAeSwtoxrE5EH/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/GUkAAeSwl1FrE5EU/s-l1600.jpg"
+  ],
+  "weight_lbs": 2.5,
+  "weight_estimated": true,
+  "description": "The Crocs Classic Clog Pokemon Jigglypuff edition in multicolor, size Women US 13 / Men US 11. Lightweight Croslite foam clog, easy slip-on style. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 13",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/3cI00jgcq8Y51PDg0NdZ90g"
+ },
+ {
+  "id": "920220149114",
+  "title": "Crocs Classic Lined Overpuff Clog Dragon Fruit / Size: Women US 6 / Men US 4",
+  "price": "$33.00",
+  "price_direct": 28.05,
+  "image": "https://i.ebayimg.com/images/g/w74AAeSwxxhrE4hY/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220149114",
+  "brand": "Crocs",
+  "department": "Women",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/w74AAeSwxxhrE4hY/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/7u4AAeSw4flrE4he/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/DgoAAeSwh2prE4hZ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/MK0AAeSwLwdrE4hb/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/si8AAeSwxKprE4hc/s-l1600.jpg"
+  ],
+  "weight_lbs": 2.5,
+  "weight_estimated": true,
+  "description": "The Crocs Classic Lined Overpuff Clog in dragon fruit, size Women US 6 / Men US 4. Lined clog for extra warmth and comfort. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 6",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/fZudR92lA3DL0Lzg0NdZ90h"
+ },
+ {
+  "id": "920220326170",
+  "title": "Jordan 1 Mid TD Football Cleats White Black / Size: Kids US 5.5Y / Women US 7",
+  "price": "$45.00",
+  "price_direct": 38.25,
+  "image": "https://i.ebayimg.com/images/g/PgkAAeSwJwZrE5m6/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220326170",
+  "brand": "Jordan",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/PgkAAeSwJwZrE5m6/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ResAAeSwsO1rE5m8/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/pRwAAeSw4FprE5m9/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/gQUAAeSwHVdrE5m-/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/TQ4AAeSwlCxrE5nA/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Jordan 1 Mid TD football cleats in white and black, size Kids US 5.5Y / Women US 7. Cleated football shoe. Brand new with box, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 5.5Y",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/6oU6oH9O2a292THeWJdZ90i"
+ },
+ {
+  "id": "920220211654",
+  "title": "Crocs Toddler Barbie Classic Clog Mattel Pink / Size: Toddler US 7C",
+  "price": "$23.00",
+  "price_direct": 19.55,
+  "image": "https://i.ebayimg.com/images/g/VGAAAeSw7LZrE5Gz/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220211654",
+  "brand": "Crocs",
+  "department": "Infant",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/VGAAAeSw7LZrE5Gz/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/WlAAAeSwMzBrE5Gt/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ukAAAeSwtPFrE5Gv/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/~nYAAeSweXtrE5Gx/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/R84AAeSwnsFrE5G2/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.0,
+  "weight_estimated": true,
+  "description": "The Crocs Classic Clog Barbie edition for toddlers in Mattel pink, size Toddler US 7C. Lightweight Croslite foam clog, easy slip-on style. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 7C",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/00waEX3pEeipgKx4i5dZ90j"
+ },
+ {
+  "id": "920220123746",
+  "title": "Nike Dunk Low LX Phantom Dark Team Red Croc / Size: Women US 11.5 / Men US 10",
+  "price": "$65.00",
+  "price_direct": 55.25,
+  "image": "https://i.ebayimg.com/images/g/4OUAAeSwAxxrE4Vp/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220123746",
+  "brand": "Nike",
+  "department": "Men",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/4OUAAeSwAxxrE4Vp/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/AGIAAeSwxQlrE4Vr/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/rPsAAeSwEqxrE4Vs/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/77MAAeSwtthrE4Vu/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/FiYAAeSwzHZrE4Vv/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/zCUAAeSw-~FrE4Vx/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/2pEAAeSw14NrE4Vz/s-l1600.jpg"
+  ],
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "The Nike Dunk Low LX in phantom and dark team red with a croc texture, size Men US 10 / Women US 11.5. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 10",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/3cIdR97FU1vDgKx01PdZ90k"
+ },
+ {
+  "id": "920220097155",
+  "title": "Adidas Grand Court Cloud White Platinum Metallic / Size: Women US 8.5",
+  "price": "$36.86",
+  "price_direct": 31.33,
+  "image": "https://i.ebayimg.com/images/g/xYUAAeSwfLRrE4La/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220097155",
+  "brand": "Adidas",
+  "department": "Women",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/xYUAAeSwfLRrE4La/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/aKoAAeSwF0JrE4Lc/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/g~cAAeSweXtrE4Ld/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/xRoAAeSwXQJrE4Lf/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/1isAAeSwC3xrE4Lg/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/D6AAAeSw-MxrE4Lk/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/3eMAAeSwwFRrE4Lm/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/o3sAAeSwhSRrE4Ln/s-l1600.jpg"
+  ],
+  "weight_lbs": 2.5,
+  "weight_estimated": true,
+  "description": "The Adidas Grand Court in cloud white with platinum metallic accents, size Women US 8.5. Classic court sneaker. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 8.5",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/fZufZh1hw4HP51P3e1dZ90l"
+ },
+ {
+  "id": "920220180015",
+  "title": "Crocs Toddler Classic Floral Cut-Out Clog Pink Milk / Size: Toddler US 6C",
+  "price": "$22.00",
+  "price_direct": 18.7,
+  "image": "https://i.ebayimg.com/images/g/OQkAAeSwDi1rE4xK/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220180015",
+  "brand": "Crocs",
+  "department": "Infant",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/OQkAAeSwDi1rE4xK/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/VLcAAeSwFExrE4xL/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/I18AAeSw0TtrE4xM/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/yI4AAeSwD3drE4xN/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/4sYAAeSwEqxrE4xP/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/~SUAAeSwsLBrE4xQ/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.0,
+  "weight_estimated": true,
+  "description": "The Crocs Classic Floral Cut-Out Clog for toddlers in pink milk, size Toddler US 6C. Lightweight Croslite foam clog with floral cut-out details. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 6C",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/14A00jaS60rzcuh9CpdZ90m"
+ },
+ {
+  "id": "920220193070",
+  "title": "Crocs Kids Classic American Flag Clog / Size: Kids US 12C",
+  "price": "$26.49",
+  "price_direct": 22.52,
+  "image": "https://i.ebayimg.com/images/g/4GEAAeSwtF1rE478/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220193070",
+  "brand": "Crocs",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/4GEAAeSwtF1rE478/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/3SMAAeSwAR1rE47~/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/FEYAAeSwPz5rE48N/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/K1wAAeSwj~JrE48R/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/SSQAAeSwC7FrE48U/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Crocs Classic Clog for kids with an American flag design, size Kids US 12C. Lightweight Croslite foam clog, easy slip-on style. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 12C",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/7sY00jgcqa299i501PdZ90n"
+ },
+ {
+  "id": "920220240473",
+  "title": "Nautica Swimm Y Black Red / Size: Kids US 13C / EU 31",
+  "price": "$22.00",
+  "price_direct": 18.7,
+  "image": "https://i.ebayimg.com/images/g/Kp4AAeSwZEVrE5Mb/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220240473",
+  "brand": "Nautica",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/Kp4AAeSwZEVrE5Mb/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/FV0AAeSw9AFrE5Mc/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/-fwAAeSwVodrE5Me/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/6CMAAeSw9~JrE5Mf/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/YDkAAeSw-CprE5Mg/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Nautica Swimm Y water shoe for kids in black and red, size Kids US 13C. Quick-dry slip-on style for water activities. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 13C",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/4gM00j7FU7U1dylbKxdZ90o"
+ },
+ {
+  "id": "920220190625",
+  "title": "Crocs Toddler Classic Floral Cut-Out Clog Pink Milk / Size: Toddler US 4C",
+  "price": "$22.00",
+  "price_direct": 18.7,
+  "image": "https://i.ebayimg.com/images/g/OQkAAeSwDi1rE4xK/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220190625",
+  "brand": "Crocs",
+  "department": "Infant",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/OQkAAeSwDi1rE4xK/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/VLcAAeSwFExrE4xL/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/I18AAeSw0TtrE4xM/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/yI4AAeSwD3drE4xN/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/4sYAAeSwEqxrE4xP/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/~SUAAeSwsLBrE4xQ/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.0,
+  "weight_estimated": true,
+  "description": "The Crocs Classic Floral Cut-Out Clog for toddlers in pink milk, size Toddler US 4C. Lightweight Croslite foam clog with floral cut-out details. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 4C",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/dRm14naS60rz2TH3e1dZ90p"
+ },
+ {
+  "id": "920220317418",
+  "title": "Adidas Predator Club Sock FG/MG Black Red / Size: Men US 8 / Women US 9",
+  "price": "$45.00",
+  "price_direct": 38.25,
+  "image": "https://i.ebayimg.com/images/g/foQAAeSwQY5rE5g3/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220317418",
+  "brand": "Adidas",
+  "department": "Men",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/foQAAeSwQY5rE5g3/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/IkEAAeSwv81rE5g5/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/eYcAAeSwOrdrE5g7/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/HAQAAeSwUclrE5g9/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/IJMAAeSwnTVrE5g~/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/JGsAAeSwrIFrE5hB/s-l1600.jpg"
+  ],
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "The Adidas Predator Club Sock FG/MG soccer cleats in black and red, size Men US 8 / Women US 9. For firm ground and multi-ground surfaces. Brand new with box, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 8",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/fZu4gz1hwa298e13e1dZ90q"
+ },
+ {
+  "id": "920207551465",
+  "title": "Adidas Goletto IX Laceless FG/MG White Black Lucid Lemon / Size: Kids US 10C",
+  "price": "$33.00",
+  "price_direct": 28.05,
+  "image": "https://i.ebayimg.com/images/g/bT0AAeSw18xrD2jT/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920207551465",
+  "brand": "Adidas",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/bT0AAeSw18xrD2jT/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ScMAAeSwjA1rD2jn/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/clcAAeSwSitrD2jV/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/d5UAAeSw-IxrD2js/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/qswAAeSw1rBrD2j4/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/XFEAAeSwyshrD2j6/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/qhUAAeSwVJJrD2j9/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/qwYAAeSw1rBrD2kA/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Adidas Goletto IX Laceless FG/MG soccer cleats for kids in white, black and lucid lemon, size Kids US 10C. Laceless design for firm ground and multi-ground surfaces. Brand new with box, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 10C",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/fZu00j6BQ5LT51P4i5dZ90r"
+ },
+ {
+  "id": "920220318843",
+  "title": "Adidas F50 League Mid FG/MG Purple Rush Lemon / Size: Men US 8.5 / Women US 9.5",
+  "price": "$45.00",
+  "price_direct": 38.25,
+  "image": "https://i.ebayimg.com/images/g/gDEAAeSwRGtrE5jS/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220318843",
+  "brand": "Adidas",
+  "department": "Men",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/gDEAAeSwRGtrE5jS/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/LIIAAeSwauFrE5jX/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/OuUAAeSwEFZrE5jZ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/fk8AAeSwOrdrE5ja/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/OokAAeSw-z9rE5jc/s-l1600.jpg"
+  ],
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "The Adidas F50 League Mid FG/MG soccer cleats in purple rush and lemon, size Men US 8.5 / Women US 9.5. For firm ground and multi-ground surfaces. Brand new with box, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 8.5",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/14A5kD5xMgqxdylg0NdZ90s"
+ },
+ {
+  "id": "920220214948",
+  "title": "Crocs Kids Classic Clog Shocking Orange / Size: Kids US 11C",
+  "price": "$24.99",
+  "price_direct": 21.24,
+  "image": "https://i.ebayimg.com/images/g/BMEAAeSwXVNrE5JO/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220214948",
+  "brand": "Crocs",
+  "department": "Kids",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/BMEAAeSwXVNrE5JO/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/Px0AAeSwc-hrE5JW/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/Xk0AAeSwdHFrE5JX/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/isYAAeSwaVBrE5JZ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/OAoAAeSwgnRrE5Ja/s-l1600.jpg"
+  ],
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "The Crocs Classic Clog for kids in shocking orange, size Kids US 11C. Lightweight Croslite foam clog, easy slip-on style. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 11C",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/cNieVdaS62zHbqd6qddZ90t"
+ },
+ {
+  "id": "920220145355",
+  "title": "Crocs Caged Clog Black / Size: Women US 7",
+  "price": "$42.00",
+  "price_direct": 35.7,
+  "image": "https://i.ebayimg.com/images/g/tHkAAeSwiydrE4eV/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220145355",
+  "brand": "Crocs",
+  "department": "Women",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/tHkAAeSwiydrE4eV/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/DBQAAeSwMzBrE4eX/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/5aYAAeSwNr5rE4eY/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/nyMAAeSwDFNrE4eZ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/xhYAAeSwyDxrE4eb/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/n4EAAeSw0XhrE4ed/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/Dx0AAeSwC7FrE4ee/s-l1600.jpg"
+  ],
+  "weight_lbs": 2.5,
+  "weight_estimated": true,
+  "description": "The Crocs Caged Clog in black, size Women US 7. Lightweight Croslite foam clog with a caged upper design. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 7",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/eVq4gzaS6a2965T4i5dZ90u"
+ },
+ {
+  "id": "920220321255",
+  "title": "Adidas F50 Club TF Black Iron Red / Size: Men US 10 / Women US 11",
+  "price": "$47.49",
+  "price_direct": 40.37,
+  "image": "https://i.ebayimg.com/images/g/eLgAAeSwtIRrE5lH/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920220321255",
+  "brand": "Adidas",
+  "department": "Men",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/eLgAAeSwtIRrE5lH/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/RiwAAeSwE0BrE5lJ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/KswAAeSw711rE5lL/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/NfkAAeSwt8BrE5lN/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ixYAAeSwjqprE5lP/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/smoAAeSwlRRrE5lR/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/HjkAAeSwUUdrE5lS/s-l1600.jpg"
+  ],
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "The Adidas F50 Club TF turf soccer shoe in black and iron red, size Men US 10 / Women US 11. For artificial turf surfaces. Brand new without box: this pair ships in a bag without the original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 10",
+  "added": "2026-12-05",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/dRm8wPd0edel9i501PdZ90v"
  }
 ]
