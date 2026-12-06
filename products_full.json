@@ -346,7 +346,7 @@
   "title": "Nike Force 1 Crib Infant Shoes Triple Black Size 2C",
   "price": "$29.00",
   "price_direct": 24.65,
-  "image": "https://i.ebayimg.com/images/g/WQQAAeSwGcxqvvjD/s-l1600.jpg",
+  "image": "assets/catalog/398452256929-maria-1.jpg",
   "url": "https://www.ebay.com/itm/398452256929",
   "brand": "Nike",
   "department": "Infant",
@@ -362,11 +362,11 @@
   },
   "size": "US 2C",
   "photos": [
-   "https://i.ebayimg.com/images/g/WQQAAeSwGcxqvvjD/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/LkYAAeSw9D9qvvjG/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/V38AAeSwsutqvvjJ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/JcYAAeSw7tFqvvjP/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/POUAAeSwLuRqvvjX/s-l1600.jpg"
+   "assets/catalog/398452256929-maria-1.jpg",
+   "assets/catalog/398452256929-maria-2.jpg",
+   "assets/catalog/398452256929-maria-3.jpg",
+   "assets/catalog/398452256929-maria-4.jpg",
+   "assets/catalog/398452256929-maria-5.jpg"
   ],
   "units_sold": 0
  },
@@ -3245,36 +3245,6 @@
   "units_sold": 1
  },
  {
-  "id": "920007777362",
-  "title": "Adidas Campus 00s 5Y or 6 women",
-  "price": "$51.00",
-  "price_direct": 43.35,
-  "image": "https://i.ebayimg.com/images/g/g3gAAeSweUNqwo5F/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920007777362",
-  "brand": "Adidas",
-  "department": "Women",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/g3gAAeSweUNqwo5F/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/pjgAAeSwrRRqwo5J/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/gZAAAeSwIMdqwo5S/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/xqUAAeSwsutqwo5g/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/-asAAeSwDRFqwo7J/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/th8AAeSwGTNqwo7P/s-l1600.jpg"
-  ],
-  "payment_url": "https://buy.stripe.com/eVqdR9d0e3DLbqd3e1dZ60e",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The adidas Campus 00s brings classic Adidas style to your everyday lineup. Sized at men's 5 / women's 6. Ships brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 5Y",
-  "units_sold": 0
- },
- {
   "id": "398452374952",
   "title": "adidas Pickleball Halo Blue Silver Metallic W 8.5 Women or 7.5 Men",
   "price": "$51.00",
@@ -4348,7 +4318,7 @@
   "url": "https://www.ebay.com/itm/398412659120",
   "brand": "Ariat",
   "department": "Women",
-  "qty": 2,
+  "qty": 1,
   "payment_url": "https://buy.stripe.com/dRm4gz7FUb6d3XLg0NdZ63C",
   "weight_lbs": 2.0,
   "weight_estimated": false,
@@ -4367,7 +4337,7 @@
    },
    {
     "size": "8",
-    "qty": 1,
+    "qty": 0,
     "payment_url": "https://buy.stripe.com/14A28r7FUdel3XLeWJdZ732"
    }
   ],
@@ -5876,35 +5846,6 @@
    "https://i.ebayimg.com/images/g/3PgAAeSwRMlqwcLG/s-l1600.webp"
   ],
   "added": "2026-10-12",
-  "units_sold": 0
- },
- {
-  "id": "398444847637",
-  "title": "Nike Air Max Dawn Black Summit White 6 Women or 4.5 Men",
-  "price": "$69.00",
-  "price_direct": 58.65,
-  "image": "https://i.ebayimg.com/images/g/JfMAAeSw~XZqvDD1/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398444847637",
-  "brand": "Nike",
-  "department": "Women",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/eVq3cv8JYcahdyl6qddZ61h",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "You can't go wrong with the Nike Air Max Dawn Black Summit White W 6, a women's sneaker made to be worn on repeat. See the listing title for the exact size details. Ships brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 6",
-  "photos": [
-   "https://i.ebayimg.com/images/g/JfMAAeSw~XZqvDD1/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/FBwAAeSwFJ9qvDEp/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/HdsAAeSwhp5qvDEQ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/JlcAAeSw~XZqvDEA/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/JzIAAeSwOoxqvDEL/s-l1600.jpg"
-  ],
   "units_sold": 0
  },
  {
@@ -14238,39 +14179,6 @@
   "added": "2026-11-29",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/cNi8wP2lA6PXam99CpdZ83C"
- },
- {
-  "id": "920199395217",
-  "title": "Adidas VL Court Base White Silver Metallic / Size: Women US 8.5 / Men US 7.5",
-  "price": "$36.95",
-  "price_direct": 31.41,
-  "image": "https://i.ebayimg.com/images/g/9ScAAeSw61FrDK5~/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920199395217",
-  "brand": "Adidas",
-  "department": "Women",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/9ScAAeSw61FrDK5~/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/5q0AAeSwiV5rDK6B/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/7N4AAeSw3b9rDK6C/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/CmIAAeSwPDJrDK6E/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/hT0AAeSw5ahrDK6F/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/GlEAAeSwyshrDK6H/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/AF0AAeSw-mJrDK6J/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/GmQAAeSwojprDK6L/s-l1600.jpg"
-  ],
-  "weight_lbs": 2.5,
-  "weight_estimated": true,
-  "description": "The Adidas VL Court Base in white with silver metallic accents, size Women US 8.5 (Men US 7.5). Leather upper with a rubber outsole, low top lace-up casual sneaker. Brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 8.5",
-  "added": "2026-11-29",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/fZucN52lA2zHdyl15TdZ83D"
  },
  {
   "id": "920199378608",
