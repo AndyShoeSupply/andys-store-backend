@@ -3761,7 +3761,9 @@ app.get('/api/admin/sales', requireAdmin, async (req, res) => {
   const rows = db.prepare('SELECT * FROM sales_ledger ORDER BY fecha DESC, id DESC LIMIT 600').all().map(saleRowOut);
   const AGGCOLS = `COUNT(*) n, COALESCE(SUM(precio),0) bruto, COALESCE(SUM(neto_antes_costo),0) neto,
     COALESCE(SUM(CASE WHEN costo_par IS NOT NULL THEN neto_antes_costo - costo_par END),0) ganancia,
-    COALESCE(SUM(CASE WHEN costo_par IS NULL THEN 1 ELSE 0 END),0) sin_costo`;
+    COALESCE(SUM(CASE WHEN costo_par IS NULL THEN 1 ELSE 0 END),0) sin_costo,
+    COALESCE(SUM(CASE WHEN costo_par IS NOT NULL THEN 1 ELSE 0 END),0) con_costo,
+    COALESCE(SUM(CASE WHEN costo_par IS NULL THEN neto_antes_costo END),0) neto_sin_costo`;
   const agg = (where) => db.prepare(`SELECT ${AGGCOLS} FROM sales_ledger ${where}`).get();
   const r2avg = x => Math.round((x + Number.EPSILON) * 100) / 100;
   // Fechas calendario en hora de Chicago (las ventas guardan su fecha local YYYY-MM-DD)
