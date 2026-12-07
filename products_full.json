@@ -2333,64 +2333,6 @@
   "units_sold": 0
  },
  {
-  "id": "920006238773",
-  "title": "Adidas Campus 00s Comfort Closure 12C",
-  "price": "$42.74",
-  "price_direct": 36.33,
-  "image": "https://i.ebayimg.com/images/g/2~QAAeSwa-RqweuF/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920006238773",
-  "brand": "Adidas",
-  "department": "Kids",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/2~QAAeSwa-RqweuF/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/CSQAAeSwm7Rqweu4/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/eOIAAeSwgZ1qweyg/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/wcwAAeSwu1Jqweym/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/p4gAAeSwgeNqweyp/s-l1600.jpg"
-  ],
-  "payment_url": "https://buy.stripe.com/eVqaEX5xM6PX51P4i5dZ60k",
-  "weight_lbs": 1.0,
-  "weight_estimated": false,
-  "description": "The Adidas Campus 00s Comfort Closure brings classic Adidas style to your everyday lineup. Listed here in size 12C. Ships brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 12C",
-  "units_sold": 0
- },
- {
-  "id": "920006237360",
-  "title": "Adidas Campus 00s Comfort Closure 11C",
-  "price": "$42.74",
-  "price_direct": 36.33,
-  "image": "https://i.ebayimg.com/images/g/2~QAAeSwa-RqweuF/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920006237360",
-  "brand": "Adidas",
-  "department": "Kids",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/2~QAAeSwa-RqweuF/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/CSQAAeSwm7Rqweu4/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/eOIAAeSwgZ1qweyg/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/wcwAAeSwu1Jqweym/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/p4gAAeSwgeNqweyp/s-l1600.jpg"
-  ],
-  "payment_url": "https://buy.stripe.com/9B69ATbWa7U165T4i5dZ60l",
-  "weight_lbs": 1.0,
-  "weight_estimated": false,
-  "description": "Meet the Adidas Campus 00s Comfort Closure — a kids' sneaker with a clean, standout look. This pair is a 11C. New with box, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 11C",
-  "units_sold": 0
- },
- {
   "id": "398435606423",
   "title": "Nike Air Jordan Spizike Low PS Let's PlayAir Kids Preschool Size 5C",
   "price": "$43.00",
@@ -2447,35 +2389,6 @@
    "https://i.ebayimg.com/images/g/2wEAAeSw21hqs0UM/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/~LQAAeSwzVBqs0UO/s-l1600.jpg"
   ],
-  "units_sold": 0
- },
- {
-  "id": "920006256850",
-  "title": "Adidas Campus 00s Comfort Closure 3Y",
-  "price": "$45.00",
-  "price_direct": 38.25,
-  "image": "https://i.ebayimg.com/images/g/2~QAAeSwa-RqweuF/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920006256850",
-  "brand": "Adidas",
-  "department": "Kids",
-  "qty": 2,
-  "photos": [
-   "https://i.ebayimg.com/images/g/2~QAAeSwa-RqweuF/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/CSQAAeSwm7Rqweu4/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/eOIAAeSwgZ1qweyg/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/wcwAAeSwu1Jqweym/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/p4gAAeSwgeNqweyp/s-l1600.jpg"
-  ],
-  "payment_url": "https://buy.stripe.com/28E14nd0ea2979X3e1dZ60j",
-  "weight_lbs": 1.0,
-  "weight_estimated": false,
-  "description": "The Adidas Campus 00s Comfort Closure brings classic Adidas style to your everyday lineup. This pair is a 3Y. Ships brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 3Y",
   "units_sold": 0
  },
  {
@@ -14086,68 +13999,6 @@
   "added": "2026-11-29",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/8x26oH2lAgqxcuh7uhdZ83z"
- },
- {
-  "id": "920198335625",
-  "title": "Adidas Grand Court 00s Toddler Clear Pink / Size: Toddler US 12C",
-  "price": "$27.61",
-  "price_direct": 23.47,
-  "image": "https://i.ebayimg.com/images/g/CJgAAeSwys9rDEhH/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920198335625",
-  "brand": "Adidas",
-  "department": "Infant",
-  "qty": 3,
-  "photos": [
-   "https://i.ebayimg.com/images/g/CJgAAeSwys9rDEhH/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/MgUAAeSwETNrDEhS/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/E6AAAeSwA~trDEhF/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/LfQAAeSwKgprDEhY/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/P3sAAeSwJlFrDEhK/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/aTkAAeSwEhBrDEhQ/s-l1600.jpg"
-  ],
-  "weight_lbs": 1.0,
-  "weight_estimated": true,
-  "description": "The Adidas Grand Court 00s for toddlers in Clear Pink, size Toddler US 12C. Classic court style in a mini size. Brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 12C",
-  "added": "2026-11-29",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/aFa5kD0ds3DL8e1g0NdZ83A"
- },
- {
-  "id": "920198334683",
-  "title": "Adidas Grand Court 00s Toddler Clear Pink / Size: Toddler US 11C",
-  "price": "$27.61",
-  "price_direct": 23.47,
-  "image": "https://i.ebayimg.com/images/g/CJgAAeSwys9rDEhH/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920198334683",
-  "brand": "Adidas",
-  "department": "Infant",
-  "qty": 2,
-  "photos": [
-   "https://i.ebayimg.com/images/g/CJgAAeSwys9rDEhH/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/MgUAAeSwETNrDEhS/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/E6AAAeSwA~trDEhF/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/LfQAAeSwKgprDEhY/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/P3sAAeSwJlFrDEhK/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/aTkAAeSwEhBrDEhQ/s-l1600.jpg"
-  ],
-  "weight_lbs": 1.0,
-  "weight_estimated": true,
-  "description": "The Adidas Grand Court 00s for toddlers in Clear Pink, size Toddler US 11C. Classic court style in a mini size. Brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 11C",
-  "added": "2026-11-29",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/6oUbJ19O2delgKxaGtdZ83B"
  },
  {
   "id": "920198329632",
