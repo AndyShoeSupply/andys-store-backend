@@ -287,6 +287,9 @@ db.exec(`CREATE TABLE IF NOT EXISTS sales_ledger (
   neto_antes_costo REAL, costo_par REAL,
   nota TEXT, updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );`);
+// Maria 2026-12-06: bruto recogido por venta (lo que pago el comprador:
+// precio - descuento + envio cobrado + impuesto) para el total de /cuentas.
+try { db.exec("ALTER TABLE sales_ledger ADD COLUMN bruto REAL"); } catch (e) {}
 db.exec('CREATE TABLE IF NOT EXISTS visits (day TEXT NOT NULL, visitor TEXT NOT NULL, PRIMARY KEY (day, visitor))');
 db.exec(`CREATE TABLE IF NOT EXISTS visit_events (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -3713,12 +3716,12 @@ function saleNum(v){ const n = Number(v); return isFinite(n) ? n : 0; }
 function saleRowOut(r){ if(!r) return r; const o = Object.assign({}, r); o.ganancia = (r.costo_par == null || r.neto_antes_costo == null) ? null : Math.round((r.neto_antes_costo - r.costo_par) * 100) / 100; return o; }
 function upsertSale(s){
   if(!s || !s.pedido) return false;
-  db.prepare(`INSERT INTO sales_ledger (pedido,fecha,plataforma,articulo,talla,precio,envio_cobrado,descuento,impuesto,comision,ad_fee,etiqueta,ajuste,neto_antes_costo,nota)
-    VALUES (@pedido,@fecha,@plataforma,@articulo,@talla,@precio,@envio,@descuento,@impuesto,@comision,@ad_fee,@etiqueta,@ajuste,@neto,@nota)
+  db.prepare(`INSERT INTO sales_ledger (pedido,fecha,plataforma,articulo,talla,precio,envio_cobrado,descuento,impuesto,comision,ad_fee,etiqueta,ajuste,neto_antes_costo,nota,bruto)
+    VALUES (@pedido,@fecha,@plataforma,@articulo,@talla,@precio,@envio,@descuento,@impuesto,@comision,@ad_fee,@etiqueta,@ajuste,@neto,@nota,@bruto)
     ON CONFLICT(pedido) DO UPDATE SET fecha=excluded.fecha, plataforma=excluded.plataforma, articulo=excluded.articulo, talla=excluded.talla,
       precio=excluded.precio, envio_cobrado=excluded.envio_cobrado, descuento=excluded.descuento, impuesto=excluded.impuesto,
       comision=excluded.comision, ad_fee=excluded.ad_fee, etiqueta=excluded.etiqueta, ajuste=excluded.ajuste,
-      neto_antes_costo=excluded.neto_antes_costo, nota=excluded.nota, updated_at=datetime('now')`)
+      neto_antes_costo=excluded.neto_antes_costo, nota=excluded.nota, bruto=excluded.bruto, updated_at=datetime('now')`)
     .run({ pedido: String(s.pedido), fecha: s.fecha || null, plataforma: s.plataforma || 'eBay',
       articulo: s.articulo || '', talla: s.talla || '', precio: saleNum(s.precio),
       envio: saleNum(s.envio_cobrado_comprador != null ? s.envio_cobrado_comprador : s.envio_cobrado),
@@ -3726,7 +3729,11 @@ function upsertSale(s){
       impuesto: saleNum(s.impuesto), comision: saleNum(s.comision_transaccion != null ? s.comision_transaccion : s.comision),
       ad_fee: saleNum(s.ad_fee), etiqueta: saleNum(s.etiqueta),
       ajuste: saleNum(s.ajuste_pago_insuficiente != null ? s.ajuste_pago_insuficiente : s.ajuste),
-      neto: (s.neto_antes_costo == null ? null : saleNum(s.neto_antes_costo)), nota: s.nota || '' });
+      neto: (s.neto_antes_costo == null ? null : saleNum(s.neto_antes_costo)), nota: s.nota || '',
+      bruto: (s.bruto != null ? saleNum(s.bruto) : Math.round((saleNum(s.precio)
+        - saleNum(s.descuento_cupon != null ? s.descuento_cupon : s.descuento)
+        + saleNum(s.envio_cobrado_comprador != null ? s.envio_cobrado_comprador : s.envio_cobrado)
+        + saleNum(s.impuesto)) * 100) / 100) });
   return true;
 }
 async function syncStoreOrders(){
@@ -3874,7 +3881,18 @@ app.get('/api/admin/sales', requireAdmin, async (req, res) => {
   if (!month) month = agg("WHERE substr(fecha,1,7) = strftime('%Y-%m','now','localtime')");
   const by_platform = db.prepare(`SELECT plataforma, ${AGGCOLS} FROM sales_ledger GROUP BY plataforma ORDER BY n DESC`).all()
     .map(r => ({ ...r, ticket: r.n ? r2avg(r.neto / r.n) : 0 }));
-  res.json({ rows, total: agg(''), month, by_platform, periods, by_platform_period, by_day, by_month, promedios, top });
+  // Bruto recogido (Maria 2026-12-06): lo que pagaron los compradores en
+  // total. Usa la columna bruto del ingest; si una fila no la trae, se
+  // calcula de sus componentes (precio - descuento + envio + impuesto).
+  // OJO: el "bruto" de AGGCOLS es otra cosa (SUM(precio) para periodos) y
+  // NO se toca, para no mover ningun numero existente.
+  const BRUTOEXPR = `COALESCE(bruto, COALESCE(precio,0) - COALESCE(descuento,0) + COALESCE(envio_cobrado,0) + COALESCE(impuesto,0))`;
+  const totalAgg = agg('');
+  totalAgg.recogido = r2avg(db.prepare(`SELECT COALESCE(SUM(${BRUTOEXPR}),0) r FROM sales_ledger`).get().r);
+  const recByPlat = {};
+  for (const r of db.prepare(`SELECT plataforma, COALESCE(SUM(${BRUTOEXPR}),0) r FROM sales_ledger GROUP BY plataforma`).all()) recByPlat[r.plataforma] = r2avg(r.r);
+  for (const p of by_platform) p.recogido = recByPlat[p.plataforma] || 0;
+  res.json({ rows, total: totalAgg, month, by_platform, periods, by_platform_period, by_day, by_month, promedios, top });
 });
 app.patch('/api/admin/sales/:id/cost', requireAdmin, (req, res) => {
   const c = req.body ? req.body.costo_par : undefined;
@@ -3933,7 +3951,7 @@ app.get('/api/cron/sales-summary', async (req, res) => {
   const a = Buffer.from(req.get('x-cron-secret') || ''), b = Buffer.from(secret);
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(401).json({ ok: false, error: 'unauthorized' });
   await syncStoreOrders();
-  const by = db.prepare("SELECT plataforma, COUNT(*) n, COALESCE(SUM(neto_antes_costo),0) neto, COALESCE(SUM(CASE WHEN costo_par IS NULL THEN 1 ELSE 0 END),0) sin_costo FROM sales_ledger GROUP BY plataforma ORDER BY n DESC").all();
+  const by = db.prepare("SELECT plataforma, COUNT(*) n, COALESCE(SUM(neto_antes_costo),0) neto, COALESCE(SUM(CASE WHEN costo_par IS NULL THEN 1 ELSE 0 END),0) sin_costo, COALESCE(SUM(COALESCE(bruto, COALESCE(precio,0) - COALESCE(descuento,0) + COALESCE(envio_cobrado,0) + COALESCE(impuesto,0))),0) recogido FROM sales_ledger GROUP BY plataforma ORDER BY n DESC").all();
   res.json({ ok: true, by });
 });
 
