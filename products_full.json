@@ -1015,35 +1015,6 @@
   "units_sold": 0
  },
  {
-  "id": "398432900898",
-  "title": "adidas Superstar Low Triple White 4C",
-  "price": "$33.00",
-  "price_direct": 28.05,
-  "image": "https://i.ebayimg.com/images/g/XEEAAeSwHJdqtztJ/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398432900898",
-  "brand": "Adidas",
-  "department": "Kids",
-  "qty": 3,
-  "payment_url": "https://buy.stripe.com/aFabJ16BQ5LTeCp9CpdZ62o",
-  "weight_lbs": 1.0,
-  "weight_estimated": false,
-  "description": "The adidas Superstar Low Triple White is a go-to kids' sneaker that goes with just about anything. Available in 4K. New with box, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 4C",
-  "photos": [
-   "https://i.ebayimg.com/images/g/XEEAAeSwHJdqtztJ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/rvkAAeSwSL1qtztL/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/42wAAeSw9uZqtzvt/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/LEgAAeSwbZtqtzvv/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/ZhUAAeSwVJRqtzvy/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398409172330",
   "title": "Crocs Classic Lined Clog",
   "price": "$33.00",
@@ -12980,37 +12951,6 @@
   "added": "2026-11-28",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/14A9AT2lAgqx3XLg0NdZ832"
- },
- {
-  "id": "920196225455",
-  "title": "Converse Chuck Taylor EVA Lift Platform Metallic Purple / Size: Kids US 3Y",
-  "price": "$33.21",
-  "price_direct": 28.23,
-  "image": "https://i.ebayimg.com/images/g/uIwAAeSw-3FrC20x/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920196225455",
-  "brand": "Converse",
-  "department": "Kids",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/uIwAAeSw-3FrC20x/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/pzUAAeSwIIJrC205/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/b04AAeSwUJJrC201/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/bYAAAeSwa6xrC203/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/p00AAeSwjwxrC20-/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/rVgAAeSwvkprC21C/s-l1600.jpg"
-  ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
-  "description": "The Converse Chuck Taylor EVA Lift Platform in Metallic Purple, size Kids US 3Y. Lightweight platform sneaker with lace-up closure. Brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 3Y",
-  "added": "2026-11-28",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/8x200j1hw3DL8e101PdZ833"
  },
  {
   "id": "920196155307",
