@@ -1023,7 +1023,7 @@
   "url": "https://www.ebay.com/itm/398432900898",
   "brand": "Adidas",
   "department": "Kids",
-  "qty": 4,
+  "qty": 3,
   "payment_url": "https://buy.stripe.com/aFabJ16BQ5LTeCp9CpdZ62o",
   "weight_lbs": 1.0,
   "weight_estimated": false,
@@ -14675,36 +14675,6 @@
   "payment_url": "https://buy.stripe.com/9B68wPf8meip1PDaGtdZ844"
  },
  {
-  "id": "920216032071",
-  "title": "Nike V2K Run Summit White Metallic Silver / Size: Women US 8 / Men US 6.5",
-  "price": "$55.00",
-  "price_direct": 46.75,
-  "image": "https://i.ebayimg.com/images/g/qV0AAeSw~cxrEiMi/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920216032071",
-  "brand": "Nike",
-  "department": "Women",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/qV0AAeSw~cxrEiMi/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/Jl8AAeSwTl5rEiMj/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/raYAAeSwYqZrEiMp/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/KxYAAeSwelVrEiMr/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/suoAAeSwXQJrEiMs/s-l1600.jpg"
-  ],
-  "weight_lbs": 2.5,
-  "weight_estimated": true,
-  "description": "The Nike V2K Run in summit white and metallic silver, size Women US 8 / Men US 6.5. Retro-inspired mesh runner with a chunky midsole. Brand new without box: this pair ships in a bag without the original box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 8",
-  "added": "2026-12-03",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/fZufZhd0egqx2THaGtdZ845"
- },
- {
   "id": "920216024008",
   "title": "Nike Shox TL Fade Team Gold Metallic Silver / Size: Women US 9.5 / Men US 8",
   "price": "$72.00",
@@ -15988,36 +15958,6 @@
   "added": "2026-12-05",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/6oU28r7FUdel3XL5m9dZ90G"
- },
- {
-  "id": "920223295216",
-  "title": "Yeezy YZY YS-01 Slide Black / Size: Men US 15 / Women US 16",
-  "price": "$45.00",
-  "price_direct": 38.25,
-  "image": "https://i.ebayimg.com/images/g/AKoAAeSwxQlrFL0v/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920223295216",
-  "brand": "Yeezy",
-  "department": "Unisex",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/AKoAAeSwxQlrFL0v/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/5JQAAeSw-z9rFL0x/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/3UYAAeSw5SdrFL0y/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/1aYAAeSwvPVrFL0z/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/xgYAAeSwDH5rFL01/s-l1600.jpg"
-  ],
-  "weight_lbs": 2.8,
-  "weight_estimated": true,
-  "description": "The Yeezy YZY YS-01 Slide in black, size Men US 15 (Women US 16). Lightweight one-piece slide with a cushioned footbed. Brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 15",
-  "added": "2026-12-05",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/5kQ28raS6eip3XL6qddZ90H"
  },
  {
   "id": "920223230215",
