@@ -13790,7 +13790,7 @@
   "id": "920198451412",
   "title": "Adidas F50 League Messi FG/MG Silver Metallic / Size: US 4.5Y / Women US 5.5",
   "price": "$52.90",
-  "price_direct": 44.96,
+  "price_direct": 44.97,
   "image": "https://i.ebayimg.com/images/g/hLQAAeSwFVVrDFTx/s-l1600.jpg",
   "url": "https://www.ebay.com/itm/920198451412",
   "brand": "Adidas",
@@ -14644,7 +14644,7 @@
   "id": "920211783858",
   "title": "Nike Dunk High Next Nature Coconut Milk Light Crimson / Size: Women US 7.5",
   "price": "$52.50",
-  "price_direct": 44.62,
+  "price_direct": 44.63,
   "image": "https://i.ebayimg.com/images/g/IJQAAeSwyHZrEMH-/s-l1600.jpg",
   "url": "https://www.ebay.com/itm/920211783858",
   "brand": "Nike",
@@ -15104,36 +15104,6 @@
   "added": "2026-12-04",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/eVq14ngcqgqx3XLbKxdZ90b"
- },
- {
-  "id": "920220513809",
-  "title": "Adidas Superstar Low Triple White Toddler / Size: US 5C / EU 21.5",
-  "price": "$33.00",
-  "price_direct": 28.05,
-  "image": "https://i.ebayimg.com/images/g/XEEAAeSwHJdqtztJ/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920220513809",
-  "brand": "Adidas",
-  "department": "Infant",
-  "qty": 2,
-  "photos": [
-   "https://i.ebayimg.com/images/g/XEEAAeSwHJdqtztJ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/rvkAAeSwSL1qtztL/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/42wAAeSw9uZqtzvt/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/LEgAAeSwbZtqtzvv/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/ZhUAAeSwVJRqtzvy/s-l1600.jpg"
-  ],
-  "weight_lbs": 1.0,
-  "weight_estimated": true,
-  "description": "The Adidas Superstar Low for toddlers in triple white, size US 5C. Classic shell toe sneaker with a leather upper. MPN EF5399. Brand new with box, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 5C",
-  "added": "2026-12-05",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/3cI4gz1hwfmtdyl3e1dZ90c"
  },
  {
   "id": "920220121694",
