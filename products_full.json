@@ -981,35 +981,6 @@
   "units_sold": 0
  },
  {
-  "id": "398409172330",
-  "title": "Crocs Classic Lined Clog",
-  "price": "$33.00",
-  "price_direct": 28.05,
-  "image": "https://i.ebayimg.com/images/g/kHQAAeSw7fFqrfED/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398409172330",
-  "brand": "Crocs",
-  "department": "Unisex",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/dRmcN5bWacah65TdSFdZ641",
-  "weight_lbs": 2.0,
-  "weight_estimated": false,
-  "description": "Add some fresh style to your rotation with the Crocs Classic Lined Clog, a men's clog in a head-turning colorway. See the listing title for the exact size details. Brand new and comes with its box.",
-  "parcel_in": {
-   "l": 14,
-   "w": 12,
-   "h": 9
-  },
-  "size": "US 5",
-  "photos": [
-   "https://i.ebayimg.com/images/g/kHQAAeSw7fFqrfED/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/42MAAeSwW2dqrfD~/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/AAEAAeSwwlhqrfEG/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/wAgAAeSw6EJqrfEJ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/4C0AAeSwHahqrfEN/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398409040451",
   "title": "Minecraft Creeper Canvas Slip-On – Kids",
   "price": "$33.00",
