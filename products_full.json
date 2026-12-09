@@ -6605,35 +6605,6 @@
   "units_sold": 0
  },
  {
-  "id": "398452423338",
-  "title": "5 Men or 6 Women - adidas Gazelle Navy - BB5478",
-  "price": "$74.00",
-  "price_direct": 62.9,
-  "image": "https://i.ebayimg.com/images/g/ZBEAAeSw2VhqvwxK/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398452423338",
-  "brand": "Adidas",
-  "department": "Men",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/fZu28rgcq7U1am9dSFdZ60Q",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "You can't go wrong with the adidas Gazelle Navy - BB5478, a unisex sneaker made to be worn on repeat. This pair is a 5. Brand new and comes with its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 5",
-  "photos": [
-   "https://i.ebayimg.com/images/g/ZBEAAeSw2VhqvwxK/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/Ab8AAeSwmwpqvwxP/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/lOMAAeSwrRRqvwxT/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/d1sAAeSwGgtqvwxY/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/MMoAAeSwoW5qvwxi/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398449217354",
   "title": "Nike GT Jump Academy White Black Metallic Silver 9.5 Men or 11 Women",
   "price": "$74.00",
@@ -7871,35 +7842,6 @@
    "https://i.ebayimg.com/images/g/80QAAeSwwsfJquKgA/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/BvAAAeSwabxquKgE/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/-DAAAeSwNV9quKgL/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
-  "id": "920005390926",
-  "title": "Jordan First Class Black 14 Men or 15.5 Women",
-  "price": "$92.42",
-  "price_direct": 78.56,
-  "image": "https://i.ebayimg.com/images/g/H6EAAeSwD3ZqwZjP/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920005390926",
-  "brand": "Jordan",
-  "department": "Men",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/6oUfZhbWa5LTeCp3e1dZ60C",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Jordan First Class Black brings classic Jordan style to your everyday lineup. This pair is a 14. Comes brand new with its box included.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 14",
-  "photos": [
-   "https://i.ebayimg.com/images/g/H6EAAeSwD3ZqwZjP/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/TyQAAeSwGTNqwZjR/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/Q7EAAeSw5oZqwZjU/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/JUAAAeSwyIdqwZjW/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/msgAAeSwNG5qwZjZ/s-l1600.jpg"
   ],
   "units_sold": 0
  },
@@ -10501,36 +10443,6 @@
   "added": "2026-10-26"
  },
  {
-  "id": "920077755147",
-  "title": "adidas Superstar II C 1Y",
-  "price": "$35.00",
-  "price_direct": 29.75,
-  "image": "https://i.ebayimg.com/images/g/9ykAAeSwsilqt0AY/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920077755147",
-  "brand": "Adidas",
-  "department": "Kids",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/fZu14nd0e0rz51PaGtdZ80O",
-  "weight_lbs": 2.0,
-  "weight_estimated": false,
-  "description": "The adidas Superstar II C is a go-to kids' sneaker that goes with just about anything. Sized at 1Y. Brand new and comes with its box.",
-  "parcel_in": {
-   "l": 12.0,
-   "w": 8.0,
-   "h": 6.0
-  },
-  "size": "US 1Y",
-  "photos": [
-   "https://i.ebayimg.com/images/g/9ykAAeSwsilqt0AY/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/1GwAAeSw-zpqt0Aa/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/6gsAAeSwvOBqt0Ad/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/hiYAAeSwMhhqt0Af/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/-joAAeSwcthqt0Ak/s-l1600.jpg"
-  ],
-  "units_sold": 0,
-  "added": "2026-10-26"
- },
- {
   "id": "920077765616",
   "title": "adidas VL Court 3.0 Shadow Red 12.5 Men or 13.5 Women",
   "price": "$42.00",
@@ -11941,38 +11853,6 @@
   "added": "2026-11-08",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/bJecN51hwgqx51PcOBdZ82k"
- },
- {
-  "id": "920119142440",
-  "title": "PUMA Rebound Layup SL V Kids Shoes Black White Gold / Size: Kids US 13C / EU 31",
-  "price": "$34.42",
-  "price_direct": 29.26,
-  "image": "https://i.ebayimg.com/images/g/DGEAAeSwbehq8NHn/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920119142440",
-  "brand": "Puma",
-  "department": "Kids",
-  "qty": 3,
-  "photos": [
-   "https://i.ebayimg.com/images/g/DGEAAeSwbehq8NHn/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/awoAAeSw-hpq8NHp/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/sJYAAeSwxeZq8NHr/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/kZ4AAeSwyOBq8NHt/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/faMAAeSwy6lq8NHx/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/UwwAAeSwo79q8NHz/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/EhUAAeSwv31q8NHv/s-l1600.jpg"
-  ],
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The PUMA Rebound Layup SL V kids shoes in black, white and gold, a retro court style with strap. Listed here in size Kids US 13C. Brand new and comes with its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 12,
-   "h": 9
-  },
-  "size": "US 13C",
-  "added": "2026-11-08",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/3cI4gz3pE6PXgKx3e1dZ82l"
  },
  {
   "id": "920119064508",
