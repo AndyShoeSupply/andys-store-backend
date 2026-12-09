@@ -1751,15 +1751,13 @@ app.post('/api/store-reviews', (req, res) => {
 });
 
 // ---------- Shipping price charged to the customer ----------
-// Maria's rule, updated 2026-12-01: CALCULATED shipping for store checkout —
-// the flat $9.00 (2026-11-03) is GONE from /api/checkout. computeShipping()
-// quotes the real carrier rate (Shippo when SHIPPO_TOKEN is set, EasyPost
-// when its key is set) from the catalog weights + the destination the
-// storefront collects before checkout, falls back to the weight/zone
-// estimate when the provider fails, and caps the charge at $12.95.
-// Local Hereford pickup stays free. SHIPPING_FLAT_CENTS now survives ONLY
-// in the offer-payment sessions and the Stripe Payment Links, where no
-// destination is known when the session is created.
+// Maria's rule, updated 2026-12-09: FLAT $9.00 shipping is BACK for store
+// checkout («Vuelve a poner flat shipping en la página de $9»). From
+// 2026-12-01 to 2026-12-09 the checkout charged CALCULATED shipping via
+// computeShipping() (real carrier rate, capped at $12.95, minus $2 per
+// unit priced over $30); computeShipping() now returns the flat $9.00
+// again and the calculated path (providerQuote / estimateShippingDollars)
+// stays in the file dormant. Local Hereford pickup stays free.
 const SHIPPING_FLAT_CENTS = 900;
 const SHIPPING_CAP_CENTS = 1295;
 const DEPT_WEIGHT_LB = { Men: 3.0, Unisex: 2.8, Women: 2.5, Kids: 1.8, Baby: 1.0, Toys: 1.5, Electronics: 2.0 };
@@ -2881,43 +2879,19 @@ async function providerQuote(lines, dest) {
   return null;
 }
 async function computeShipping(lines, dest) {
-  // Calculated shipping (Maria's call, 2026-12-01; replaces the flat $9.00):
-  // real provider rate when configured, else the weight/zone estimate,
-  // charged EXACTLY to the cent and capped at SHIPPING_CAP_CENTS ($12.95).
-  // Maria 2026-12-03: NO rounding padding, NO insurance/protection, NO
-  // extras — always the CHEAPEST rate across every carrier in the account.
-  const state = normalizeState(dest?.state);
-  const { totalLb } = cartWeightParcel(lines);
-  let dollars = null, source = 'estimate', service = null;
-  try {
-    const pq = await providerQuote(lines, { state, zip: dest?.zip });
-    if (pq && Number.isFinite(pq.dollars) && pq.dollars > 0) { dollars = pq.dollars; source = pq.source; service = pq.service || null; }
-  } catch (e) {
-    console.warn('shipping quote: provider failed, using estimate:', e.message);
-  }
-  if (dollars == null) dollars = estimateShippingDollars(totalLb, state);
-  const exactCents = Math.round(dollars * 100); // exact carrier rate, to the cent — no padding (Maria 2026-12-03)
-  const capped = exactCents > SHIPPING_CAP_CENTS;
-  const baseCents = Math.min(exactCents, SHIPPING_CAP_CENTS);
-  // $2 OFF shipping per unit priced over $30 (Maria 2026-12-03: «todos los
-  // zapatos por arriba de treinta dólares le vamos a hacer un descuento de
-  // dos dólares [en el envío]»). The unit price is the store price the
-  // customer sees — Maria's admin override when set, else price_direct —
-  // computed HERE from the catalog so the public quote (/api/shipping/
-  // quote, /envio/) and /api/checkout return the IDENTICAL amount for the
-  // identical cart. Applied AFTER the cap so the customer always gets the
-  // full $2; the shipping charge never drops below $0.
-  const overrides = getOverrides();
-  let discountCents = 0, discountItems = 0;
-  for (const l of lines) {
-    const ov = overrides[l.id];
-    const unit = ov && Number(ov.price_direct) > 0 ? Number(ov.price_direct) : storePriceOf(l.p);
-    if (unit > 30) { const q = Number(l.qty) || 1; discountCents += 200 * q; discountItems += q; }
-  }
+  // FLAT $9.00 (Maria 2026-12-09: «Vuelve a poner flat shipping en la
+  // página de $9»). Every shipping order pays SHIPPING_FLAT_CENTS,
+  // regardless of destination, weight or cart size; the $2-per-unit-over-
+  // $30 shipping discount of the calculated era (2026-12-03) does NOT
+  // apply on top of the flat. The calculated path (providerQuote /
+  // estimateShippingDollars / SHIPPING_CAP_CENTS) stays dormant in this
+  // file in case Maria asks for calculated shipping again. The return
+  // shape is unchanged so /api/shipping/quote and /api/checkout keep
+  // working untouched and always agree with each other.
   return {
-    amount_cents: Math.max(0, baseCents - discountCents),
-    source, capped, service,
-    base_cents: baseCents, discount_cents: discountCents, discount_items: discountItems,
+    amount_cents: SHIPPING_FLAT_CENTS,
+    source: 'flat', capped: false, service: 'USPS Ground Advantage',
+    base_cents: SHIPPING_FLAT_CENTS, discount_cents: 0, discount_items: 0,
   };
 }
 
@@ -3103,12 +3077,12 @@ app.post('/api/checkout', async (req, res) => {
     if (promoPc) params.discounts = [{ promotion_code: promoPc.id }];
     else params.allow_promotion_codes = true;
     if (fulfillment === 'shipping') {
-      // Calculated shipping (Maria 2026-12-01): the storefront collects the
-      // destination ZIP + state BEFORE checkout and sends them as shipTo.
-      // The amount is recomputed HERE from catalog weights + destination
-      // (Shippo real rate when configured, else the weight/zone estimate),
-      // never trusted from the client. No valid destination = no checkout,
-      // so an order can never slip through with $0 shipping by accident.
+      // Flat $9.00 shipping (Maria 2026-12-09; calculated shipping ran
+      // 2026-12-01 → 2026-12-09): the storefront collects the destination
+      // ZIP + state BEFORE checkout and sends them as shipTo. The amount
+      // comes from computeShipping() HERE (flat $9.00), never trusted
+      // from the client. No valid destination = no checkout, so an order
+      // can never slip through with $0 shipping by accident.
       const destState = normalizeState(shipTo.state);
       const destZip = String(shipTo.zip || '').trim();
       if (!destState || !/^\d{5}/.test(destZip))
@@ -3441,9 +3415,9 @@ async function buyLabelForOrder(orderId) {
 }
 
 // Public shipping quote: POST { items: [{id, size?}], state, zip } ->
-// { ok, amount_cents, amount, source, capped } where amount is the calculated
-// shipping CHARGED to the customer (real provider rate when configured, else
-// the weight/zone estimate), never above the $12.95 cap. The legacy body
+// { ok, amount_cents, amount, source, capped } where amount is the shipping
+// CHARGED to the customer — flat $9.00 since 2026-12-09 (Maria's order;
+// calculated rates ran 2026-12-01 → 2026-12-09). The legacy body
 // { to: {...}, items } is still answered by legacyShippingQuote below.
 app.post('/api/shipping/quote', async (req, res) => {
   if (req.body && req.body.to) return legacyShippingQuote(req, res);
