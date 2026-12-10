@@ -6126,38 +6126,6 @@
   "units_sold": 0
  },
  {
-  "id": "398371137816",
-  "title": "Nike Air Max Command Cool Grey Sequoia 8 Men or 9.5 Women",
-  "price": "$71.00",
-  "price_direct": 60.35,
-  "image": "https://i.ebayimg.com/images/g/~rUAAeSwnzJqn06P/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398371137816",
-  "brand": "Nike",
-  "department": "Men",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/eVq14n8JY0rz79X15TdZ71N",
-  "weight_lbs": 2.0,
-  "weight_estimated": false,
-  "description": "The Nike Air Max Command Cool Grey Sequoia is a go-to unisex sneaker that goes with just about anything. See the listing title for the exact size details. Brand new and comes with its box.",
-  "parcel_in": {
-   "l": 13,
-   "w": 8,
-   "h": 5
-  },
-  "size": "US 8",
-  "photos": [
-   "https://i.ebayimg.com/images/g/~rUAAeSwnzJqn06P/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/sIMAAeSwikBqn050/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/5d0AAeSwTy1qn058/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/NvMAAeSwK41qn06A/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/sM8AAeSwkdpqn06E/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/LxkAAeSw6wZqn06S/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/AwIAAeSw9J9qn06V/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/0rwAAeSwvtNqn06Y/s-l1600.jpg"
-  ],
-  "units_sold": 1
- },
- {
   "id": "398449011367",
   "title": "Nike Air Max Solo – White/Hemp/Noble Red/White Size 7 men or 8.5 Women",
   "price": "$71.23",
@@ -7190,17 +7158,12 @@
    "w": 8,
    "h": 6
   },
-  "size": "US 6, US 8.5",
+  "size": "US 6",
   "variants": [
    {
     "size": "6",
     "qty": 1,
     "payment_url": "https://buy.stripe.com/9B64gz6BQdel3XLbKxdZ72X"
-   },
-   {
-    "size": "8.5",
-    "qty": 0,
-    "payment_url": "https://buy.stripe.com/9B64gzbWadel1PD15TdZ72Y"
    }
   ],
   "photos": [
@@ -7496,7 +7459,6 @@
    "https://i.ebayimg.com/images/g/QicAAeSwHQBqnQx-/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/H-cAAeSw~UZquGhE/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/SvsAAeSwXrdquGhG/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/PSQAAeSwwaTFquGhI/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/k5QAAeSwIRlquGhY/s-l1600.jpg"
   ],
   "units_sold": 0
@@ -7788,7 +7750,6 @@
    "https://i.ebayimg.com/images/g/XS8AAeSwHmxquKft/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/q50AAeSwNiZquKfw/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/nIAAAeSwrwFquKfy/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/80QAAeSwwsfJquKgA/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/BvAAAeSwabxquKgE/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/-DAAAeSwNV9quKgL/s-l1600.jpg"
   ],
