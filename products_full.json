@@ -12770,37 +12770,6 @@
   "payment_url": "https://buy.stripe.com/3cI00j6BQ3DLbqd01PdZ83b"
  },
  {
-  "id": "920198630520",
-  "title": "Adidas Run 70s 2.0 Black Leopard / Size: Women US 6.5 / Men US 5.5",
-  "price": "$39.28",
-  "price_direct": 33.39,
-  "image": "https://i.ebayimg.com/images/g/CtoAAeSwkCNrDGSZ/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920198630520",
-  "brand": "Adidas",
-  "department": "Women",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/CtoAAeSwkCNrDGSZ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/ANEAAeSwgF5rDGSd/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/H48AAeSwojprDGSb/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/6u8AAeSw3ItrDGSg/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/TE4AAeSw6hxrDGSk/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/UsAAAeSwbDlrDGSn/s-l1600.jpg"
-  ],
-  "weight_lbs": 2.5,
-  "weight_estimated": true,
-  "description": "The Adidas Run 70s 2.0 in black with leopard accents, size Women US 6.5 (Men US 5.5). Retro-style runner with a cushioned midsole. Brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 6.5",
-  "added": "2026-11-29",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/00w3cv3pEfmt51P8yldZ83c"
- },
- {
   "id": "920198627883",
   "title": "Adidas Run 70s 2.0 Black Leopard / Size: Women US 6 / Men US 5",
   "price": "$39.28",
@@ -12901,7 +12870,7 @@
   "url": "https://www.ebay.com/itm/920198553671",
   "brand": "Adidas",
   "department": "Kids",
-  "qty": 4,
+  "qty": 3,
   "photos": [
    "https://i.ebayimg.com/images/g/DGIAAeSw~PlrDF4e/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/NZ4AAeSw80xrDF5U/s-l1600.jpg",
@@ -15610,12 +15579,12 @@
    "https://i.ebayimg.com/images/g/5TgAAeSwWM9rFO4S/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/97AAAeSwjDxrFO4X/s-l1600.jpg"
   ],
-  "weight_lbs": 2.5,
-  "weight_estimated": true,
+  "weight_lbs": 1.0,
+  "weight_estimated": false,
   "description": "The BEARPAW Slipper Boots in black suede with leopard faux fur trim, size Women US 7. Warm mid-calf slipper boots with a plush lining. Brand new without box.",
   "parcel_in": {
    "l": 12,
-   "w": 10,
+   "w": 8,
    "h": 8
   },
   "size": "US 7",
@@ -15640,12 +15609,12 @@
    "https://i.ebayimg.com/images/g/ANsAAeSwZEVrFOoC/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/9KcAAeSwpaNrFOoB/s-l1600.jpg"
   ],
-  "weight_lbs": 2.5,
-  "weight_estimated": true,
+  "weight_lbs": 1.0,
+  "weight_estimated": false,
   "description": "The BEARPAW Moccasin Slippers in light blue herringbone suede, size Women US 7. Classic moccasin comfort for everyday wear at home. Brand new without box.",
   "parcel_in": {
    "l": 12,
-   "w": 10,
+   "w": 8,
    "h": 8
   },
   "size": "US 7",
@@ -15670,12 +15639,12 @@
    "https://i.ebayimg.com/images/g/4xAAAeSwMNRrFOYQ/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/A64AAeSwYDVrFOYU/s-l1600.jpg"
   ],
-  "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_lbs": 1.0,
+  "weight_estimated": false,
   "description": "The U.S. Polo Assn. Microsuede Slippers in tan, size Men US 9-10. Lined slip-on slippers with a fleece feel. Brand new without box.",
   "parcel_in": {
    "l": 12,
-   "w": 10,
+   "w": 8,
    "h": 8
   },
   "size": "US 9-10",
@@ -15700,12 +15669,12 @@
    "https://i.ebayimg.com/images/g/sAgAAeSwJZRrFOHq/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/6J0AAeSw0kFrFOH5/s-l1600.jpg"
   ],
-  "weight_lbs": 2.5,
-  "weight_estimated": true,
+  "weight_lbs": 1.0,
+  "weight_estimated": false,
   "description": "Women's platform slippers in chestnut with faux fur trim, Tasman style, size Women US 8. Cozy slip-ons with a braided detail. Brand new without box.",
   "parcel_in": {
    "l": 12,
-   "w": 10,
+   "w": 8,
    "h": 8
   },
   "size": "US 8",
@@ -15730,13 +15699,13 @@
    "https://i.ebayimg.com/images/g/r-MAAeSwiGZrFN2o/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/oiwAAeSwBj9rFN2r/s-l1600.jpg"
   ],
-  "weight_lbs": 2.5,
-  "weight_estimated": true,
+  "weight_lbs": 1.0,
+  "weight_estimated": false,
   "description": "Women's platform slippers in black faux fur, Tasman style, size Women US 8. Cozy slip-ons with a braided detail. Brand new without box.",
   "parcel_in": {
    "l": 12,
-   "w": 10,
-   "h": 8
+   "w": 8,
+   "h": 6
   },
   "size": "US 8",
   "added": "2026-12-06",
@@ -15760,13 +15729,13 @@
    "https://i.ebayimg.com/images/g/MYwAAeSwauVrFNwH/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/mQgAAeSwQY5rFNwK/s-l1600.jpg"
   ],
-  "weight_lbs": 2.5,
-  "weight_estimated": true,
+  "weight_lbs": 1.0,
+  "weight_estimated": false,
   "description": "Women's platform slippers in black faux fur, Tasman style, size Women US 6. Cozy slip-ons with a braided detail. Brand new without box.",
   "parcel_in": {
    "l": 12,
-   "w": 10,
-   "h": 8
+   "w": 8,
+   "h": 6
   },
   "size": "US 6",
   "added": "2026-12-06",
@@ -15790,13 +15759,13 @@
    "https://i.ebayimg.com/images/g/wcwAAeSwu1Jqweym/s-l1600.webp",
    "https://i.ebayimg.com/images/g/p4gAAeSwgeNqweyp/s-l1600.webp"
   ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The Adidas Campus 00s in Multicolor, a kids' lace-up sneaker with a suede upper. This pair is a US 12C. New with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
-   "w": 10,
-   "h": 8
+   "w": 8,
+   "h": 6
   },
   "size": "US 12C",
   "added": "2026-12-09",
@@ -15820,13 +15789,13 @@
    "https://i.ebayimg.com/images/g/wcwAAeSwu1Jqweym/s-l1600.webp",
    "https://i.ebayimg.com/images/g/p4gAAeSwgeNqweyp/s-l1600.webp"
   ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The Adidas Campus 00s in Multicolor, a kids' lace-up sneaker with a suede upper. This pair is a US 3Y. New with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
-   "w": 10,
-   "h": 8
+   "w": 8,
+   "h": 6
   },
   "size": "US 3Y",
   "added": "2026-12-09",
@@ -15850,13 +15819,13 @@
    "https://i.ebayimg.com/images/g/wcwAAeSwu1Jqweym/s-l1600.webp",
    "https://i.ebayimg.com/images/g/p4gAAeSwgeNqweyp/s-l1600.webp"
   ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The Adidas Campus 00s in Multicolor, a kids' lace-up sneaker with a suede upper. This pair is a US 11C. New with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
-   "w": 10,
-   "h": 8
+   "w": 8,
+   "h": 6
   },
   "size": "US 11C",
   "added": "2026-12-09",
@@ -15882,8 +15851,8 @@
    "https://i.ebayimg.com/images/g/VkMAAeSwniFrGP2c/s-l1600.webp",
    "https://i.ebayimg.com/images/g/~6MAAeSwmKprGP2e/s-l1600.webp"
   ],
-  "weight_lbs": 2.5,
-  "weight_estimated": true,
+  "weight_lbs": 3.0,
+  "weight_estimated": false,
   "description": "The adidas UltraBoost 1.0 in Off White / Cyber Metallic (Ivory), a women's running shoe. This pair is a Women US 6 (Men US 5). New without box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
@@ -15916,7 +15885,7 @@
    "https://i.ebayimg.com/images/g/EeYAAeSw-t9rGQDJ/s-l1600.webp"
   ],
   "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The Air Jordan Legacy 312 Low in White / Wolf Grey, a men's sneaker. This pair is a Men US 11.5 (Women US 13). New without box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
@@ -15947,8 +15916,8 @@
    "https://i.ebayimg.com/images/g/WR0AAeSw2SBrGQIx/s-l1600.webp",
    "https://i.ebayimg.com/images/g/F64AAeSw9EJrGQIy/s-l1600.webp"
   ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
+  "weight_lbs": 1.0,
+  "weight_estimated": false,
   "description": "The Nike Air Max 1 EasyOn PS in Pure Platinum / Black, a kids' sneaker with easy-on entry. This pair is a Kids US 13.5C. New without box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
@@ -15978,8 +15947,8 @@
    "https://i.ebayimg.com/images/g/Hg4AAeSwm~prGQKj/s-l1600.webp",
    "https://i.ebayimg.com/images/g/I3oAAeSwsN5rGQKl/s-l1600.webp"
   ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
+  "weight_lbs": 1.0,
+  "weight_estimated": false,
   "description": "Hot Wheels light-up sneakers for toddler boys in Black / Green. This pair is a Toddler US 8C. New without box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
@@ -16009,7 +15978,7 @@
    "https://i.ebayimg.com/images/g/IAkAAeSw4BRrGQL-/s-l1600.webp"
   ],
   "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The Converse Run Star Trainer in Blue / White / Gum, a men's sneaker. This pair is a Men US 6 (Women US 7.5). New without box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
@@ -16039,8 +16008,8 @@
    "https://i.ebayimg.com/images/g/WNMAAeSwR25qrgMc/s-l1600.webp",
    "https://i.ebayimg.com/images/g/jAcAAeSwamhqrgNs/s-l1600.webp"
   ],
-  "weight_lbs": 2.5,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The Air Jordan 1 Retro OG Low in Black (style CZ0790-106), a women's sneaker. This pair is a Women US 6 (Men US 4.5). New with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
@@ -16070,12 +16039,12 @@
    "https://i.ebayimg.com/images/g/jhIAAeSwpDJrGNpA/s-l1600.webp",
    "https://i.ebayimg.com/images/g/MscAAeSwU5drGNpC/s-l1600.webp"
   ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The Nike Force 1 EasyOn Toddler in Pure Platinum / Glacier Blue, a toddler sneaker with easy-on entry. This pair is a Toddler US 9C (EU 26). New without box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
-   "w": 10,
+   "w": 8,
    "h": 8
   },
   "size": "US 9C",
@@ -16102,7 +16071,7 @@
    "https://i.ebayimg.com/images/g/fvYAAeSwExFqwZf1/s-l1600.jpg"
   ],
   "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The Air Jordan Relentless in the Bred colorway (Black/Dandelion-Varsity Red, style AJ7990-003), a men's athletic sneaker. This pair is a Men US 9 (Women US 10.5). Comes brand new with its box included.",
   "parcel_in": {
    "l": 12,
