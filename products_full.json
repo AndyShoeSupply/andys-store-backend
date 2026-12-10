@@ -8249,7 +8249,6 @@
    "https://i.ebayimg.com/images/g/aTsAAeSwMtRqwF0W/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/MJwAAeSw7sxqwF0Y/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/PxsAAeSwfndqwF0i/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/DjQAAeSwzN1qwF0b/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/OgMAAeSwjnBqwF0d/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/Zr8AAeSw4lBqwF0f/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/XdEAAeSwWsdqwF0p/s-l1600.jpg"
@@ -8315,36 +8314,6 @@
    "https://i.ebayimg.com/images/g/62cAAeSw7mFqo2t-/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/4wAAAeSwCtNqo2vj/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/Z3kAAeSw~yNquwpC/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
-  "id": "920005380643",
-  "title": "Air Jordan Relentless Bred 9 Men or 10.5 Women",
-  "price": "$119.11",
-  "price_direct": 101.24,
-  "image": "https://i.ebayimg.com/images/g/xm0AAeSwbd5qwZfo/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920005380643",
-  "brand": "Jordan",
-  "department": "Men",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/5kQaEX0ds3DL3XL01PdZ60D",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Air Jordan Relentless Bred brings classic Jordan style to your everyday lineup. This pair is a 9 Men. Comes brand new with its box included.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 9",
-  "photos": [
-   "https://i.ebayimg.com/images/g/xm0AAeSwbd5qwZfo/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/GV4AAeSwzWBqwZfr/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/MoIAAeSw1uFqwZag/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/buEAAeSwD1JqwZft/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/hewAAeSwfndqwZfy/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/fvYAAeSwExFqwZf1/s-l1600.jpg"
   ],
   "units_sold": 0
  },
