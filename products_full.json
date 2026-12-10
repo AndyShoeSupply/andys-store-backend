@@ -3751,35 +3751,6 @@
   "units_sold": 0
  },
  {
-  "id": "398412632475",
-  "title": "Adidas Sambae Women’s 8 Women or 7 Men",
-  "price": "$56.21",
-  "price_direct": 47.78,
-  "image": "https://i.ebayimg.com/images/g/2ZAAAeSw4FBqr1ly/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398412632475",
-  "brand": "Adidas",
-  "department": "Women",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/fZu5kD8JYeip79XdSFdZ63F",
-  "weight_lbs": 2.0,
-  "weight_estimated": false,
-  "description": "You can't go wrong with the Adidas Sambae Women’s, a women's sneaker made to be worn on repeat. See the listing title for the exact size details. Brand new and comes with its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8.0,
-   "h": 6.0
-  },
-  "size": "US 8",
-  "photos": [
-   "https://i.ebayimg.com/images/g/2ZAAAeSw4FBqr1ly/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/W1YAAeSwR2Jqr1l3/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/WdIAAeSwLgNqr1l7/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/uHMAAeSwfGNqr1l-/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/44UAAeSwqrhqr1mD/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398449192498",
   "title": "ASICS Gel Run 33 Black Hazard Green",
   "price": "$56.95",
