@@ -505,13 +505,13 @@
   "payment_url": "https://buy.stripe.com/9B65kDgcq4HP1PDeWJdZ644",
   "weight_lbs": 0.5,
   "weight_estimated": false,
-  "description": "The Crocs Unisex Kids Casual Clog brings classic Crocs style to your everyday lineup. This pair is a 10. Comes brand new with its box included.",
+  "description": "The Crocs Unisex Kids Casual Clog brings classic Crocs style to your everyday lineup. This pair is a Toddler US 10C. Comes brand new with its box included.",
   "parcel_in": {
    "l": 12,
    "w": 6,
    "h": 4
   },
-  "size": "US 13C",
+  "size": "US 10C",
   "photos": [
    "https://i.ebayimg.com/images/g/V8oAAeSwLGlqre45/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/sI4AAeSw69Rqre48/s-l1600.jpg",
@@ -2109,7 +2109,9 @@
    "https://i.ebayimg.com/images/g/FzYAAeSwdIRqsEyC/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/3uMAAeSwKcBqsEyE/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/jdoAAeSw2X5qsEyH/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/2T4AAeSwf9tqsEyM/s-l1600.jpg"
+   "https://i.ebayimg.com/images/g/2T4AAeSwf9tqsEyM/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/9dwAAeSwsntqsEyR/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/8mQAAeSwtMVqsEyW/s-l1600.jpg"
   ],
   "payment_url": "https://buy.stripe.com/3cI3cvbWaa2979X4i5dZ63p",
   "weight_lbs": 3.0,
@@ -2234,9 +2236,10 @@
   "size": "US 11.5",
   "photos": [
    "https://i.ebayimg.com/images/g/ThcAAeSwZmFqpiCO/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/3hgAAeSwXFhqpiCT/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/H8gAAeSwMaJqpiCY/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/hMcAAeSwNsRqpiCb/s-l1600.jpg"
+   "https://i.ebayimg.com/images/g/3hgAAeSwXFhqpiCT/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/hMcAAeSwNsRqpiCb/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/Z68AAeSw2MBqpiCf/s-l1600.jpg"
   ],
   "units_sold": 0
  },
