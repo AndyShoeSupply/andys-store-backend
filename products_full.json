@@ -5588,37 +5588,6 @@
   "units_sold": 0
  },
  {
-  "id": "920033212916",
-  "title": "Adidas Campus 00s Core Black Gum US 7Y Women: US 8",
-  "price": "$69.00",
-  "price_direct": 58.65,
-  "image": "https://i.ebayimg.com/images/g/CHUAAeSwkNpqwcI8/s-l1600.webp",
-  "url": "https://www.ebay.com/itm/920033212916",
-  "brand": "Adidas",
-  "department": "Women",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/14A00j4tIgqxgKx29XdZ73x",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "Meet the Adidas Campus 00s Core Black Gum — a women's sneaker with a clean, standout look. Available in US 7- women's US 8. Comes brand new with its box included.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 7Y",
-  "photos": [
-   "https://i.ebayimg.com/images/g/CHUAAeSwkNpqwcI8/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/NocAAeSw271qwcI3/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/xz8AAeSw3i9qwcIx/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/FNkAAeSwgeNqwcLB/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/lYgAAeSw7bpqwcK9/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/3PgAAeSwRMlqwcLG/s-l1600.webp"
-  ],
-  "added": "2026-10-12",
-  "units_sold": 0
- },
- {
   "id": "398442318009",
   "title": "Corkys / Hey Girl Spoiler Alert 10 Women or 8.5 Men",
   "price": "$69.00",
@@ -14455,7 +14424,7 @@
    "https://i.ebayimg.com/images/g/iBMAAeSw5RdrEhfH/s-l1600.jpg"
   ],
   "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The Nike Air Monarch IV in black, 4E extra wide fit, size Men US 8 / Women US 9.5. Comfortable leather training shoe with Air cushioning. Brand new without box: this pair ships in a bag without the original box.",
   "parcel_in": {
    "l": 12,
@@ -14485,7 +14454,7 @@
    "https://i.ebayimg.com/images/g/pNkAAeSwxxhrEhJg/s-l1600.jpg"
   ],
   "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The Nike Big Nike Low in black and white with hyper royal accents, size Men US 10.5 / Women US 12. Retro high-style hoops look in a low top. Brand new without box: this pair ships in a bag without the original box.",
   "parcel_in": {
    "l": 12,
@@ -14516,7 +14485,7 @@
    "https://i.ebayimg.com/images/g/tUEAAeSw-ONrE4Ec/s-l1600.jpg"
   ],
   "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The Adidas Samba XLG in core black with better scarlet accents and a gum sole, size Men US 7.5 / Women US 8.5. Style code IE9178. Leather upper with a rubber outsole. Brand new without box: this pair ships in a bag without the original box.",
   "parcel_in": {
    "l": 12,
@@ -14546,8 +14515,8 @@
    "https://i.ebayimg.com/images/g/lWwAAeSw9nFrE38H/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/xVcAAeSwC7FrE38J/s-l1600.jpg"
   ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The Crocs Classic Cozzzy Slipper for kids in pink milk, size Kids US J5. Soft, cozy slipper with a plush lining for indoor comfort. Brand new without box: this pair ships in a bag without the original box.",
   "parcel_in": {
    "l": 12,
@@ -14576,8 +14545,8 @@
    "https://i.ebayimg.com/images/g/4GMAAeSwfmBqret5/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/Kc0AAeSwfohqret~/s-l1600.jpg"
   ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
+  "weight_lbs": 3.0,
+  "weight_estimated": false,
   "description": "The Crocs Classic Clog for toddlers in pink, size US 6C. Lightweight Croslite foam clog, easy slip-on style. MPN 204536-001. Brand new with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
@@ -14606,8 +14575,8 @@
    "https://i.ebayimg.com/images/g/LEgAAeSwbZtqtzvv/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/ZhUAAeSwVJRqtzvy/s-l1600.jpg"
   ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
+  "weight_lbs": 3.0,
+  "weight_estimated": false,
   "description": "The Adidas Superstar Low for kids in triple white, size US 7C. Classic shell toe sneaker with a leather upper. MPN EF5399. Brand new with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
@@ -14636,8 +14605,8 @@
    "https://i.ebayimg.com/images/g/4GMAAeSwfmBqret5/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/Kc0AAeSwfohqret~/s-l1600.jpg"
   ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
+  "weight_lbs": 3.0,
+  "weight_estimated": false,
   "description": "The Crocs Classic Clog for toddlers in pink, size US 5C. Lightweight Croslite foam clog, easy slip-on style. MPN 204536-001. Brand new with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
@@ -14666,8 +14635,8 @@
    "https://i.ebayimg.com/images/g/LEgAAeSwbZtqtzvv/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/ZhUAAeSwVJRqtzvy/s-l1600.jpg"
   ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
+  "weight_lbs": 3.0,
+  "weight_estimated": false,
   "description": "The Adidas Superstar Low for kids in triple white, size US 9C. Classic shell toe sneaker with a leather upper. MPN EF5399. Brand new with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
@@ -14698,7 +14667,7 @@
    "https://i.ebayimg.com/images/g/kwYAAeSw63VrE4Ug/s-l1600.jpg"
   ],
   "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The Nike Full Force Low in white, pewter, sail and black, size Men US 10 / Women US 11.5. Leather upper with a rubber outsole. Brand new without box: this pair ships in a bag without the original box.",
   "parcel_in": {
    "l": 12,
@@ -14727,8 +14696,8 @@
    "https://i.ebayimg.com/images/g/qM0AAeSwVSFrE4bl/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/ztsAAeSw8HprE4bn/s-l1600.jpg"
   ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
+  "weight_lbs": 1.0,
+  "weight_estimated": false,
   "description": "The Crocs Classic Floral Cut-Out Clog for kids in pink milk, size Kids US J2. Lightweight Croslite foam clog with floral cut-out details, easy slip-on style. Brand new without box: this pair ships in a bag without the original box.",
   "parcel_in": {
    "l": 12,
@@ -14758,7 +14727,7 @@
    "https://i.ebayimg.com/images/g/vqUAAeSwWXprE5pV/s-l1600.jpg"
   ],
   "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The Adidas F50 League Indoor soccer shoe in black and iron red, size Men US 7.5 / Women US 8.5. Indoor court shoe. Brand new with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
@@ -14787,8 +14756,8 @@
    "https://i.ebayimg.com/images/g/7lAAAeSwtoxrE5EH/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/GUkAAeSwl1FrE5EU/s-l1600.jpg"
   ],
-  "weight_lbs": 2.5,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The Crocs Classic Clog Pokemon Jigglypuff edition in multicolor, size Women US 13 / Men US 11. Lightweight Croslite foam clog, easy slip-on style. Brand new without box: this pair ships in a bag without the original box.",
   "parcel_in": {
    "l": 12,
@@ -14817,8 +14786,8 @@
    "https://i.ebayimg.com/images/g/MK0AAeSwLwdrE4hb/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/si8AAeSwxKprE4hc/s-l1600.jpg"
   ],
-  "weight_lbs": 2.5,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The Crocs Classic Lined Overpuff Clog in dragon fruit, size Women US 6 / Men US 4. Lined clog for extra warmth and comfort. Brand new without box: this pair ships in a bag without the original box.",
   "parcel_in": {
    "l": 12,
@@ -14850,7 +14819,7 @@
    "https://i.ebayimg.com/images/g/2pEAAeSw14NrE4Vz/s-l1600.jpg"
   ],
   "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The Nike Dunk Low LX in phantom and dark team red with a croc texture, size Men US 10 / Women US 11.5. Brand new without box: this pair ships in a bag without the original box.",
   "parcel_in": {
    "l": 12,
@@ -14882,8 +14851,8 @@
    "https://i.ebayimg.com/images/g/3eMAAeSwwFRrE4Lm/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/o3sAAeSwhSRrE4Ln/s-l1600.jpg"
   ],
-  "weight_lbs": 2.5,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The Adidas Grand Court in cloud white with platinum metallic accents, size Women US 8.5. Classic court sneaker. Brand new without box: this pair ships in a bag without the original box.",
   "parcel_in": {
    "l": 12,
@@ -14914,7 +14883,7 @@
    "https://i.ebayimg.com/images/g/~SUAAeSwsLBrE4xQ/s-l1600.jpg"
   ],
   "weight_lbs": 1.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The Crocs Classic Floral Cut-Out Clog for toddlers in pink milk, size Toddler US 6C. Lightweight Croslite foam clog with floral cut-out details. Brand new without box: this pair ships in a bag without the original box.",
   "parcel_in": {
    "l": 12,
@@ -14943,8 +14912,8 @@
    "https://i.ebayimg.com/images/g/K1wAAeSwj~JrE48R/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/SSQAAeSwC7FrE48U/s-l1600.jpg"
   ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
+  "weight_lbs": 1.0,
+  "weight_estimated": false,
   "description": "The Crocs Classic Clog for kids with an American flag design, size Kids US 12C. Lightweight Croslite foam clog, easy slip-on style. Brand new without box: this pair ships in a bag without the original box.",
   "parcel_in": {
    "l": 12,
@@ -14973,8 +14942,8 @@
    "https://i.ebayimg.com/images/g/6CMAAeSw9~JrE5Mf/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/YDkAAeSw-CprE5Mg/s-l1600.jpg"
   ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
+  "weight_lbs": 1.0,
+  "weight_estimated": false,
   "description": "The Nautica Swimm Y water shoe for kids in black and red, size Kids US 13C. Quick-dry slip-on style for water activities. Brand new without box: this pair ships in a bag without the original box.",
   "parcel_in": {
    "l": 12,
@@ -15005,7 +14974,7 @@
    "https://i.ebayimg.com/images/g/~SUAAeSwsLBrE4xQ/s-l1600.jpg"
   ],
   "weight_lbs": 1.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The Crocs Classic Floral Cut-Out Clog for toddlers in pink milk, size Toddler US 4C. Lightweight Croslite foam clog with floral cut-out details. Brand new without box: this pair ships in a bag without the original box.",
   "parcel_in": {
    "l": 12,
@@ -15036,12 +15005,12 @@
    "https://i.ebayimg.com/images/g/JGsAAeSwrIFrE5hB/s-l1600.jpg"
   ],
   "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The Adidas Predator Club Sock FG/MG soccer cleats in black and red, size Men US 8 / Women US 9. For firm ground and multi-ground surfaces. Brand new with box, ready to wear straight out of the package.",
   "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
+   "l": 14,
+   "w": 12,
+   "h": 9
   },
   "size": "US 8",
   "added": "2026-12-05",
@@ -15068,8 +15037,8 @@
    "https://i.ebayimg.com/images/g/qhUAAeSwVJJrD2j9/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/qwYAAeSw1rBrD2kA/s-l1600.jpg"
   ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The Adidas Goletto IX Laceless FG/MG soccer cleats for kids in white, black and lucid lemon, size Kids US 10C. Laceless design for firm ground and multi-ground surfaces. Brand new with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 12,
@@ -15099,12 +15068,12 @@
    "https://i.ebayimg.com/images/g/OokAAeSw-z9rE5jc/s-l1600.jpg"
   ],
   "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The Adidas F50 League Mid FG/MG soccer cleats in purple rush and lemon, size Men US 8.5 / Women US 9.5. For firm ground and multi-ground surfaces. Brand new with box, ready to wear straight out of the package.",
   "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
+   "l": 14,
+   "w": 12,
+   "h": 9
   },
   "size": "US 8.5",
   "added": "2026-12-05",
@@ -15128,13 +15097,13 @@
    "https://i.ebayimg.com/images/g/isYAAeSwaVBrE5JZ/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/OAoAAeSwgnRrE5Ja/s-l1600.jpg"
   ],
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The Crocs Classic Clog for kids in shocking orange, size Kids US 11C. Lightweight Croslite foam clog, easy slip-on style. Brand new without box: this pair ships in a bag without the original box.",
   "parcel_in": {
    "l": 12,
    "w": 10,
-   "h": 8
+   "h": 7
   },
   "size": "US 11C",
   "added": "2026-12-05",
@@ -15161,7 +15130,7 @@
    "https://i.ebayimg.com/images/g/HjkAAeSwUUdrE5lS/s-l1600.jpg"
   ],
   "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The Adidas F50 Club TF turf soccer shoe in black and iron red, size Men US 10 / Women US 11. For artificial turf surfaces. Brand new without box: this pair ships in a bag without the original box.",
   "parcel_in": {
    "l": 12,
@@ -15219,8 +15188,8 @@
    "https://i.ebayimg.com/images/g/1aYAAeSwvPVrFL0z/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/xgYAAeSwDH5rFL01/s-l1600.jpg"
   ],
-  "weight_lbs": 2.8,
-  "weight_estimated": true,
+  "weight_lbs": 3.0,
+  "weight_estimated": false,
   "description": "The Yeezy YZY YS-01 Slide in black, size Men US 12 (Women US 13). Lightweight one-piece slide with a cushioned footbed. Brand new in its box.",
   "parcel_in": {
    "l": 12,
@@ -15249,8 +15218,8 @@
    "https://i.ebayimg.com/images/g/JIkAAeSwyHZrFL~4/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/FRUAAeSwpaNrFL~6/s-l1600.jpg"
   ],
-  "weight_lbs": 2.8,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The Yeezy YZY YS-01 Slide in Fudge brown, size Men US 13 (Women US 14). Lightweight one-piece slide with a cushioned footbed. Brand new in its box.",
   "parcel_in": {
    "l": 12,
@@ -15279,8 +15248,8 @@
    "https://i.ebayimg.com/images/g/JIkAAeSwyHZrFL~4/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/FRUAAeSwpaNrFL~6/s-l1600.jpg"
   ],
-  "weight_lbs": 2.8,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The Yeezy YZY YS-01 Slide in Fudge brown, size Men US 5 (Women US 6). Lightweight one-piece slide with a cushioned footbed. Brand new in its box.",
   "parcel_in": {
    "l": 12,
@@ -15309,8 +15278,8 @@
    "https://i.ebayimg.com/images/g/1aYAAeSwvPVrFL0z/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/xgYAAeSwDH5rFL01/s-l1600.jpg"
   ],
-  "weight_lbs": 2.8,
-  "weight_estimated": true,
+  "weight_lbs": 3.0,
+  "weight_estimated": false,
   "description": "The Yeezy YZY YS-01 Slide in black, size Men US 10 (Women US 11). Lightweight one-piece slide with a cushioned footbed. Brand new in its box.",
   "parcel_in": {
    "l": 12,
@@ -15339,8 +15308,8 @@
    "https://i.ebayimg.com/images/g/1aYAAeSwvPVrFL0z/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/xgYAAeSwDH5rFL01/s-l1600.jpg"
   ],
-  "weight_lbs": 2.8,
-  "weight_estimated": true,
+  "weight_lbs": 3.0,
+  "weight_estimated": false,
   "description": "The Yeezy YZY YS-01 Slide in black, size Men US 8 (Women US 9). Lightweight one-piece slide with a cushioned footbed. Brand new in its box.",
   "parcel_in": {
    "l": 12,
@@ -15369,8 +15338,8 @@
    "https://i.ebayimg.com/images/g/1aYAAeSwvPVrFL0z/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/xgYAAeSwDH5rFL01/s-l1600.jpg"
   ],
-  "weight_lbs": 2.8,
-  "weight_estimated": true,
+  "weight_lbs": 3.0,
+  "weight_estimated": false,
   "description": "The Yeezy YZY YS-01 Slide in black, size Men US 5 (Women US 6). Lightweight one-piece slide with a cushioned footbed. Brand new in its box.",
   "parcel_in": {
    "l": 12,
@@ -15399,8 +15368,8 @@
    "https://i.ebayimg.com/images/g/1aYAAeSwvPVrFL0z/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/xgYAAeSwDH5rFL01/s-l1600.jpg"
   ],
-  "weight_lbs": 2.8,
-  "weight_estimated": true,
+  "weight_lbs": 3.0,
+  "weight_estimated": false,
   "description": "The Yeezy YZY YS-01 Slide in black, size Men US 6 (Women US 7). Lightweight one-piece slide with a cushioned footbed. Brand new in its box.",
   "parcel_in": {
    "l": 12,
@@ -15429,8 +15398,8 @@
    "https://i.ebayimg.com/images/g/JIkAAeSwyHZrFL~4/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/FRUAAeSwpaNrFL~6/s-l1600.jpg"
   ],
-  "weight_lbs": 2.8,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The Yeezy YZY YS-01 Slide in Fudge brown, size Men US 4 (Women US 5). Lightweight one-piece slide with a cushioned footbed. Brand new in its box.",
   "parcel_in": {
    "l": 12,
@@ -15459,8 +15428,8 @@
    "https://i.ebayimg.com/images/g/JIkAAeSwyHZrFL~4/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/FRUAAeSwpaNrFL~6/s-l1600.jpg"
   ],
-  "weight_lbs": 2.8,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The Yeezy YZY YS-01 Slide in Fudge brown, size Men US 10 (Women US 11). Lightweight one-piece slide with a cushioned footbed. Brand new in its box.",
   "parcel_in": {
    "l": 12,
@@ -15489,8 +15458,8 @@
    "https://i.ebayimg.com/images/g/JIkAAeSwyHZrFL~4/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/FRUAAeSwpaNrFL~6/s-l1600.jpg"
   ],
-  "weight_lbs": 2.8,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The Yeezy YZY YS-01 Slide in Fudge brown, size Men US 14 (Women US 15). Lightweight one-piece slide with a cushioned footbed. Brand new in its box.",
   "parcel_in": {
    "l": 12,
@@ -15519,8 +15488,8 @@
    "https://i.ebayimg.com/images/g/2dEAAeSwAIFrFLg6/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/3SoAAeSwsmVrFLg7/s-l1600.jpg"
   ],
-  "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
   "description": "The New Balance 200 Adjustable slide in Dockside/Airstone, size Men US 11 (Women US 12.5). Adjustable strap slide with a cushioned footbed. Brand new in its box.",
   "parcel_in": {
    "l": 12,
@@ -15550,12 +15519,12 @@
    "https://i.ebayimg.com/images/g/mHsAAeSww29rFK9-/s-l1600.jpg"
   ],
   "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The New Balance Fuel Cell SL Slide in Black/White, size Men US 8. Fuel Cell cushioned recovery slide. Brand new in its box.",
   "parcel_in": {
    "l": 12,
-   "w": 10,
-   "h": 8
+   "w": 12,
+   "h": 9
   },
   "size": "US 8",
   "added": "2026-12-05",
@@ -15580,12 +15549,12 @@
    "https://i.ebayimg.com/images/g/mHsAAeSww29rFK9-/s-l1600.jpg"
   ],
   "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The New Balance Fuel Cell SL Slide in Black/White, size Men US 12. Fuel Cell cushioned recovery slide. Brand new in its box.",
   "parcel_in": {
    "l": 12,
-   "w": 10,
-   "h": 8
+   "w": 12,
+   "h": 9
   },
   "size": "US 12",
   "added": "2026-12-05",
@@ -15610,12 +15579,12 @@
    "https://i.ebayimg.com/images/g/mHsAAeSww29rFK9-/s-l1600.jpg"
   ],
   "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The New Balance Fuel Cell SL Slide in Black/White, size Men US 11 (Women US 12.5). Fuel Cell cushioned recovery slide. Brand new in its box.",
   "parcel_in": {
    "l": 12,
-   "w": 10,
-   "h": 8
+   "w": 12,
+   "h": 9
   },
   "size": "US 11",
   "added": "2026-12-05",
@@ -15641,7 +15610,7 @@
    "https://i.ebayimg.com/images/g/VxkAAeSwi51rFM5a/s-l1600.jpg"
   ],
   "weight_lbs": 3.0,
-  "weight_estimated": true,
+  "weight_estimated": false,
   "description": "The Yeezy YZY YS-01 Slide in Cream, size Men US 7 (Women US 8). Lightweight one-piece slide with a cushioned footbed. Brand new in its box.",
   "parcel_in": {
    "l": 12,
@@ -15671,8 +15640,8 @@
    "https://i.ebayimg.com/images/g/5nAAAeSwj~JrFPC3/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/6OAAAeSw7ntrFPC-/s-l1600.jpg"
   ],
-  "weight_lbs": 2.5,
-  "weight_estimated": true,
+  "weight_lbs": 1.0,
+  "weight_estimated": false,
   "description": "The BEARPAW Fuzzy Slide Slippers in pink faux fur with an open toe, size Women US 7. Soft, plush slides for lounging. Brand new without box.",
   "parcel_in": {
    "l": 12,
@@ -16173,5 +16142,36 @@
   "added": "2026-12-09",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/6oU4gzgcqa29bqdaGtdZ917"
+ },
+ {
+  "id": "920240842279",
+  "title": "Air Jordan Relentless Bred / Men US 9 / Women US 10.5",
+  "price": "$119.11",
+  "price_direct": 101.24,
+  "image": "https://i.ebayimg.com/images/g/xm0AAeSwbd5qwZfo/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920240842279",
+  "brand": "Jordan",
+  "department": "Men",
+  "qty": 1,
+  "photos": [
+   "https://i.ebayimg.com/images/g/xm0AAeSwbd5qwZfo/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/GV4AAeSwzWBqwZfr/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/MoIAAeSw1uFqwZag/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/buEAAeSwD1JqwZft/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/hewAAeSwfndqwZfy/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/fvYAAeSwExFqwZf1/s-l1600.jpg"
+  ],
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "The Air Jordan Relentless in the Bred colorway (Black/Dandelion-Varsity Red, style AJ7990-003), a men's athletic sneaker. This pair is a Men US 9 (Women US 10.5). Comes brand new with its box included.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 9",
+  "added": "2026-12-10",
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/aFadR93pEb6d65TeWJdZ918"
  }
 ]
