@@ -3077,24 +3077,22 @@ app.post('/api/checkout', async (req, res) => {
     if (promoPc) params.discounts = [{ promotion_code: promoPc.id }];
     else params.allow_promotion_codes = true;
     if (fulfillment === 'shipping') {
-      // Flat $9.00 shipping (Maria 2026-12-09; calculated shipping ran
-      // 2026-12-01 → 2026-12-09): the storefront collects the destination
-      // ZIP + state BEFORE checkout and sends them as shipTo. The amount
-      // comes from computeShipping() HERE (flat $9.00), never trusted
-      // from the client. No valid destination = no checkout, so an order
-      // can never slip through with $0 shipping by accident.
+      // Flat $9.00 shipping (Maria 2026-12-09). ZIP/state gate REMOVED
+      // 2026-12-10 (Maria approved): the amount never depended on the
+      // destination, and Stripe collects the full delivery address on
+      // its own page, so the storefront no longer asks for ZIP/state
+      // before checkout. shipTo stays accepted when an older client
+      // still sends it, but it is never required.
       const destState = normalizeState(shipTo.state);
       const destZip = String(shipTo.zip || '').trim();
-      if (!destState || !/^\d{5}/.test(destZip))
-        return res.status(400).json({ ok: false, error: 'zip_required' });
       const q = await computeShipping(lines, { state: destState, zip: destZip });
       params.metadata.shipping_cents = String(q.amount_cents);
       params.metadata.shipping_source = q.source;
       params.metadata.shipping_base_cents = String(q.base_cents);
       params.metadata.shipping_discount_cents = String(q.discount_cents);
       if (q.service) params.metadata.shipping_service = q.service.slice(0, 120);
-      params.metadata.ship_zip = destZip;
-      params.metadata.ship_state = destState;
+      if (/^\d{5}/.test(destZip)) params.metadata.ship_zip = destZip;
+      if (destState) params.metadata.ship_state = destState;
       params.shipping_address_collection = { allowed_countries: ['US'] };
       params.shipping_options = [{
         shipping_rate_data: {
@@ -3426,7 +3424,7 @@ app.post('/api/shipping/quote', async (req, res) => {
     const state = normalizeState(req.body.state);
     const zip = String(req.body.zip || '').trim();
     if (!rawItems.length) return res.status(400).json({ ok: false, error: 'Empty items' });
-    if (!state || !/^\d{5}/.test(zip)) return res.status(400).json({ ok: false, error: 'Destination state and ZIP are required' });
+    // Flat $9.00 (2026-12-10): destination is optional for a quote.
     let lines;
     try { lines = resolveCartLines(rawItems); }
     catch (e) { return res.status(e.status || 400).json({ ok: false, error: e.message }); }
