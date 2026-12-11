@@ -15749,5 +15749,70 @@
   "added": "2026-12-10",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/aFadR93pEb6d65TeWJdZ918"
+ },
+ {
+  "id": "920077757519",
+  "title": "Adidas Samba OG C",
+  "price": "$39.00",
+  "price_direct": 33.15,
+  "image": "https://i.ebayimg.com/images/g/5cAAAeSwsGZqtyRw/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920077757519",
+  "brand": "Adidas",
+  "department": "Infant",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/8x28wPgcqgqx79X4i5dZ80P",
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
+  "description": "The Adidas Samba OG C brings classic Adidas style to your everyday lineup. See the listing title for the exact size details. Ships brand new in its box.",
+  "parcel_in": {
+   "l": 12.0,
+   "w": 10.0,
+   "h": 6.0
+  },
+  "size": "US 2C",
+  "photos": [
+   "https://i.ebayimg.com/images/g/5cAAAeSwsGZqtyRw/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/gOgAAeSw1xZqtyR1/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/8kIAAeSwTTtqtyR8/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/bCoAAeSw~VFqtySM/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/wI0AAeSwEb1qtyR~/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/zYMAAeSwEhhqtySD/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/9g0AAeSwj-tqtySI/s-l1600.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2026-12-11"
+ },
+ {
+  "id": "398371137816",
+  "title": "Nike Air Max Command Cool Grey Sequoia 8 Men or 9.5 Women",
+  "price": "$71.00",
+  "price_direct": 60.35,
+  "image": "https://i.ebayimg.com/images/g/~rUAAeSwnzJqn06P/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/398371137816",
+  "brand": "Nike",
+  "department": "Men",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/eVq14n8JY0rz79X15TdZ71N",
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
+  "description": "The Nike Air Max Command Cool Grey Sequoia is a go-to unisex sneaker that goes with just about anything. See the listing title for the exact size details. Brand new and comes with its box.",
+  "parcel_in": {
+   "l": 13,
+   "w": 8,
+   "h": 5
+  },
+  "size": "US 8",
+  "photos": [
+   "https://i.ebayimg.com/images/g/~rUAAeSwnzJqn06P/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/sIMAAeSwikBqn050/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/5d0AAeSwTy1qn058/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/NvMAAeSwK41qn06A/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/sM8AAeSwkdpqn06E/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/LxkAAeSw6wZqn06S/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/AwIAAeSw9J9qn06V/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/0rwAAeSwvtNqn06Y/s-l1600.jpg"
+  ],
+  "units_sold": 1,
+  "added": "2026-12-11"
  }
 ]
