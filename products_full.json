@@ -7394,11 +7394,12 @@
    "w": 12,
    "h": 9
   },
-  "size": "US 6",
+  "size": "US 6Y",
   "photos": [
    "https://i.ebayimg.com/images/g/QicAAeSwHQBqnQx-/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/H-cAAeSw~UZquGhE/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/SvsAAeSwXrdquGhG/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/PSQAAeSwaTFquGhI/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/k5QAAeSwIRlquGhY/s-l1600.jpg"
   ],
   "units_sold": 0
@@ -7685,13 +7686,14 @@
   },
   "size": "US 6",
   "photos": [
-   "https://i.ebayimg.com/images/g/pPcAAeSwSb1quKfp/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/jN8AAeSwCJlquKfr/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/XS8AAeSwHmxquKft/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/q50AAeSwNiZquKfw/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/nIAAAeSwrwFquKfy/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/BvAAAeSwabxquKgE/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/-DAAAeSwNV9quKgL/s-l1600.jpg"
+   "https://i.ebayimg.com/images/g/pPcAAeSwSb1quKfp/s-l1600.webp",
+   "https://i.ebayimg.com/images/g/jN8AAeSwCJlquKfr/s-l1600.webp",
+   "https://i.ebayimg.com/images/g/XS8AAeSwHmxquKft/s-l1600.webp",
+   "https://i.ebayimg.com/images/g/q50AAeSwNiZquKfw/s-l1600.webp",
+   "https://i.ebayimg.com/images/g/nIAAAeSwrwFquKfy/s-l1600.webp",
+   "https://i.ebayimg.com/images/g/80QAAeSwsfJquKgA/s-l1600.webp",
+   "https://i.ebayimg.com/images/g/BvAAAeSwabxquKgE/s-l1600.webp",
+   "https://i.ebayimg.com/images/g/-DAAAeSwNV9quKgL/s-l1600.webp"
   ],
   "units_sold": 0
  },
@@ -11977,38 +11979,6 @@
   "added": "2026-11-22",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/dRm4gzf8meipam97uhdZ82D"
- },
- {
-  "id": "920172392926",
-  "title": "Columbia Crestwood Shark Grey Hiking Shoe / Size: Men US 7",
-  "price": "$33.12",
-  "price_direct": 28.15,
-  "image": "https://i.ebayimg.com/images/g/WgcAAeSwGMZrAy6d/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920172392926",
-  "brand": "Columbia",
-  "department": "Men",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/WgcAAeSwGMZrAy6d/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/fngAAeSwjklrAy6f/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/d-IAAeSwCW1rAy6i/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/VOUAAeSwFaNrAy6m/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/WwUAAeSwZDVrAy6o/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/YYEAAeSw5VNrAy6u/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/-t4AAeSwhW5rAy6z/s-l1600.jpg"
-  ],
-  "weight_lbs": 3.0,
-  "weight_estimated": true,
-  "description": "The Columbia Crestwood hiking shoe in Shark/Columbia Grey, size Men US 7. Suede and mesh upper with Techlite cushioning and Omni-Grip traction. Brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 7",
-  "added": "2026-11-22",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/cNifZhaS63DL3XL3e1dZ82E"
  },
  {
   "id": "920172379493",
