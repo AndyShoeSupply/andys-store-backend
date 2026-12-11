@@ -6818,34 +6818,6 @@
   "units_sold": 0
  },
  {
-  "id": "398405656995",
-  "title": "Size 11 - Asics Gel Renma",
-  "price": "$74.00",
-  "price_direct": 62.9,
-  "image": "https://i.ebayimg.com/images/g/BugAAeSwamhqrJK3/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398405656995",
-  "brand": "Asics",
-  "department": "Unisex",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/cNi00j2lAfmtgKxbKxdZ70h",
-  "weight_lbs": 2.0,
-  "weight_estimated": false,
-  "description": "The Asics Gel Renma is a go-to men's sneaker that goes with just about anything. This pair is a 11. New with box, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 6
-  },
-  "size": "US 11",
-  "photos": [
-   "https://i.ebayimg.com/images/g/BugAAeSwamhqrJK3/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/JEYAAeSwABRqrJKQ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/owMAAeSwDTZqrJK6/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/pDQAAeSwSZJqrJK9/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398405618126",
   "title": "8 Men or 9 Women - adidas Harden Vol. 9",
   "price": "$74.00",
