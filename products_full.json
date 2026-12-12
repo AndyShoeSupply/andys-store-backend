@@ -2090,35 +2090,6 @@
   "units_sold": 0
  },
  {
-  "id": "398452587762",
-  "title": "Nike Team Hustle D 12 Big Kids Black University Red White Size 4.5Y",
-  "price": "$41.00",
-  "price_direct": 34.85,
-  "image": "https://i.ebayimg.com/images/g/~ScAAeSwLuRqvx9t/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398452587762",
-  "brand": "Nike",
-  "department": "Kids",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/aFaaEX1hw3DL1PDcOBdZ60N",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Nike Team Hustle D 12 Big Kids Black University Red White is a go-to kids' sneaker that goes with just about anything. Listed here in size 4.5Y. Ships brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 4.5Y",
-  "photos": [
-   "https://i.ebayimg.com/images/g/~ScAAeSwLuRqvx9t/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/08IAAeSw0Sxqvx78/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/4nAAAeSwa5lqvx90/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/N~sAAeSw4dRqvx96/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/40gAAeSwa5lqvx-F/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398438956188",
   "title": "New Balance 990v6  Size 4C",
   "price": "$42.00",
@@ -8743,7 +8714,7 @@
   "id": "920033522044",
   "title": "Nike Kyrie 8 GO White Red/ Size: 7Y (Women 8.5)",
   "price": "$52.50",
-  "price_direct": 44.62,
+  "price_direct": 44.63,
   "image": "https://i.ebayimg.com/images/g/IpsAAeSwRy1qzTYX/s-l1600.webp",
   "url": "https://www.ebay.com/itm/920033522044",
   "brand": "Nike",
