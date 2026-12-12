@@ -1231,7 +1231,7 @@
   "department": "Kids",
   "qty": 1,
   "payment_url": "https://buy.stripe.com/9B6dR9gcq3DLcuhaGtdZ62w",
-  "weight_lbs": 1.0,
+  "weight_lbs": 2.0,
   "weight_estimated": false,
   "description": "Brand new adidas Superstar II C in Triple White (Cloud White/Cloud White/Cloud White), style code JH9982, Kids US 12C. Classic shell toe, lace closure, plain white heel with no floral pattern. New with box.",
   "parcel_in": {
@@ -1246,7 +1246,8 @@
    "https://i.ebayimg.com/images/g/42wAAeSw9uZqtzvt/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/LEgAAeSwbZtqtzvv/s-l1600.jpg"
   ],
-  "units_sold": 0
+  "units_sold": 0,
+  "added": "2026-12-11"
  },
  {
   "id": "398432816441",
