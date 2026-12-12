@@ -9985,39 +9985,6 @@
   "added": "2026-10-26"
  },
  {
-  "id": "920077743604",
-  "title": "New Balance 9060 Lace 2Y",
-  "price": "$74.00",
-  "price_direct": 62.9,
-  "image": "https://i.ebayimg.com/images/g/S7EAAeSwCJlquKJy/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920077743604",
-  "brand": "New Balance",
-  "department": "Kids",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/cNidR91hwgqx8e13e1dZ80L",
-  "weight_lbs": 1.0,
-  "weight_estimated": false,
-  "description": "Meet the New Balance 9060 Lace — a kids' sneaker with a clean, standout look. Listed here in size 2Y. Comes brand new with its box included.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8.0,
-   "h": 6.0
-  },
-  "size": "US 2Y",
-  "photos": [
-   "https://i.ebayimg.com/images/g/S7EAAeSwCJlquKJy/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/0VIAAeSwg0dquKJ0/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/CU8AAeSwtR1quKJ3/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/QbwAAeSwmEBquKJ9/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/qm4AAeSwZD1quKJ~/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/28wAAeSwaNtquKKI/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/DN8AAeSw1rlquKKL/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/th4AAeSwsfJquKKP/s-l1600.jpg"
-  ],
-  "units_sold": 0,
-  "added": "2026-10-26"
- },
- {
   "id": "920077746070",
   "title": "New Balance 740 Bungee Lace Infant/Toddler 4C",
   "price": "$33.00",
