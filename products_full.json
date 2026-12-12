@@ -337,35 +337,6 @@
   "units_sold": 0
  },
  {
-  "id": "398452256929",
-  "title": "Nike Force 1 Crib Infant Shoes Triple Black Size 2C",
-  "price": "$29.00",
-  "price_direct": 24.65,
-  "image": "assets/catalog/398452256929-maria-1.jpg",
-  "url": "https://www.ebay.com/itm/398452256929",
-  "brand": "Nike",
-  "department": "Infant",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/8x2aEXe4idel1PD01PdZ60Y",
-  "weight_lbs": 1.0,
-  "weight_estimated": false,
-  "description": "The Nike Force 1 Crib Infant Shoes Triple Black brings classic Nike style to your everyday lineup. Available in 2C. New with box, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 2C",
-  "photos": [
-   "assets/catalog/398452256929-maria-1.jpg",
-   "assets/catalog/398452256929-maria-2.jpg",
-   "assets/catalog/398452256929-maria-3.jpg",
-   "assets/catalog/398452256929-maria-4.jpg",
-   "assets/catalog/398452256929-maria-5.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398429715616",
   "title": "New Balance Arishi Hook & Loop Kids Grey Cosmic Jade Wide Sneakers",
   "price": "$29.00",
