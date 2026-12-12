@@ -8483,38 +8483,6 @@
   "clearance_payment_url": "https://buy.stripe.com/eVqbJ1e4i2zH1PD9CpdZ810"
  },
  {
-  "id": "920033360877",
-  "title": "Adidas Samba OG J White Real Magenta/ Size: US 4Y / Women US 5",
-  "price": "$64.00",
-  "price_direct": 54.4,
-  "image": "https://i.ebayimg.com/images/g/NoMAAeSw0UxqzSc9/s-l1600.webp",
-  "url": "https://www.ebay.com/itm/920033360877",
-  "brand": "Adidas",
-  "department": "Women",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/NoMAAeSw0UxqzSc9/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/KggAAeSwPpRqzSc~/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/AKoAAeSwH15qzSdC/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/cO8AAeSwPCFqzSdE/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/eZ4AAeSwl4VqzSdG/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/CCMAAeSwVT5qzSdI/s-l1600.webp"
-  ],
-  "payment_url": "https://buy.stripe.com/00w8wP2lA6PX1PD9CpdZ73E",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The adidas Samba OG J in Footwear White and Real Magenta with a gum sole is a timeless classic. Size US 4Y / Women US 5. New with box, ready to wear.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 5",
-  "added": "2026-10-12",
-  "units_sold": 0,
-  "clearance_payment_url": "https://buy.stripe.com/fZubJ18JYcah65TdSFdZ811"
- },
- {
   "id": "920033319090",
   "title": "New Balance FuelCell 796 V5 Sea Salt Silver/ Size: Men US 7.5/ Women US 9",
   "price": "$89.00",
