@@ -10204,36 +10204,6 @@
   "units_sold": 0
  },
  {
-  "id": "920102878883",
-  "title": "Skechers Ultra Flex 3.0 Brisk-Spec Charcoal Red/ Size: 4 Big Kid / EU 36",
-  "price": "$25.21",
-  "price_direct": 21.43,
-  "image": "https://i.ebayimg.com/images/g/P5MAAeSwCvVq6rm0/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920102878883",
-  "brand": "Skechers",
-  "department": "Kids",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/P5MAAeSwCvVq6rm0/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/SFYAAeSwXAdq6rm5/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/VHEAAeSw1hlq6rm7/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/CE8AAeSwkvZq6rm9/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/U38AAeSwUrhq6rm~/s-l1600.jpg"
-  ],
-  "payment_url": "https://buy.stripe.com/3cI3cv2lAdeleCp29XdZ81v",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Skechers Ultra Flex 3.0 Brisk-Spec Slip-ins in Charcoal and Red, hands-free comfort for kids. Size 4 Big Kid / EU 36. Brand new and comes with its box.",
-  "parcel_in": {
-   "l": 12.0,
-   "w": 10.0,
-   "h": 8.0
-  },
-  "size": "US 4Y",
-  "added": "2026-11-04",
-  "units_sold": 0
- },
- {
   "id": "920102860982",
   "title": "Adidas Ultraboost Light Triple White/ Size: Women US 7.5 / Men US 6.5",
   "price": "$74.14",
