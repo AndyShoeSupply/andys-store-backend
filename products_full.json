@@ -5255,36 +5255,6 @@
   "units_sold": 0
  },
  {
-  "id": "920006263780",
-  "title": "Adidas Campus 00s Core Black Gum Men: US 4- Women: US 5",
-  "price": "$69.00",
-  "price_direct": 58.65,
-  "image": "https://i.ebayimg.com/images/g/CHUAAeSwkNpqwcI8/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920006263780",
-  "brand": "Adidas",
-  "department": "Women",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/CHUAAeSwkNpqwcI8/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/NocAAeSw271qwcI3/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/xz8AAeSw3i9qwcIx/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/FNkAAeSwgeNqwcLB/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/lYgAAeSw7bpqwcK9/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/3PgAAeSwRMlqwcLG/s-l1600.jpg"
-  ],
-  "payment_url": "https://buy.stripe.com/cNi8wPe4ib6d9i58yldZ60i",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Adidas Campus 00s Core Black Gum brings classic Adidas style to your everyday lineup. Listed here in size US 4- women's US 5. Ships brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 4",
-  "units_sold": 0
- },
- {
   "id": "398419242487",
   "title": "Anthony Edwards x adidas Rivalry Low With Love 11 Men or 12 Women",
   "price": "$68.31",
