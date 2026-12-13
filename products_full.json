@@ -5376,35 +5376,6 @@
   "units_sold": 0
  },
  {
-  "id": "920005922383",
-  "title": "Adidas Campus 00s US 7Y / EU 40 - Women: US 8",
-  "price": "$69.00",
-  "price_direct": 58.65,
-  "image": "https://i.ebayimg.com/images/g/fM4AAeSwqcpqwcn2/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920005922383",
-  "brand": "Adidas",
-  "department": "Women",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/00w14n1hw3DL0Lz7uhdZ60y",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Adidas Campus 00s brings classic Adidas style to your everyday lineup. Sized at US 7 / EU 40 - women's US 8. Ships brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 7Y",
-  "photos": [
-   "https://i.ebayimg.com/images/g/fM4AAeSwqcpqwcn2/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/nWcAAeSwRbVqwcnm/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/tNkAAeSw-ftqwcno/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/IKgAAeSw1tRqwcnr/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/LrwAAeSw5oZqwcnt/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "920007658440",
   "title": "Adidas Campus 00s US 7 / EU 40 - Women: US 8",
   "price": "$69.00",
