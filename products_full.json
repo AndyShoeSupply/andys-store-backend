@@ -11253,38 +11253,6 @@
   "payment_url": "https://buy.stripe.com/aFa7sL3pEfmt8e14i5dZ82s"
  },
  {
-  "id": "920146804499",
-  "title": "Asics GT-1000 14 GS Twilight Blue Digital Sakura/ Size:6.5Y / Women US 8",
-  "price": "$64.32",
-  "price_direct": 54.67,
-  "image": "https://i.ebayimg.com/images/g/zwIAAeSwUF9q2WSX/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920146804499",
-  "brand": "Asics",
-  "department": "Kids",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/zwIAAeSwUF9q2WSX/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/zCsAAeSwYrdq2WSj/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/4OUAAeSw-ldq2WSo/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/zh8AAeSwAQVq2WSq/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/1TEAAeSwBMBq2WSw/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/7ikAAeSwLMNq2WSt/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/6FEAAeSwrs9q2WS0/s-l1600.jpg"
-  ],
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Asics GT-1000 14 GS in Twilight Blue and Digital Sakura, a supportive kids' runner for everyday miles. Size 6.5Y / Women US 8. Brand new and comes with its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 6.5Y",
-  "added": "2026-11-15",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/3cI7sL9O2cah1PD3e1dZ82t"
- },
- {
   "id": "920164274723",
   "title": "New Balance 9060 Great Plains True Red",
   "price": "$84.00",
