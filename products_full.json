@@ -1279,35 +1279,6 @@
   "units_sold": 0
  },
  {
-  "id": "398402386705",
-  "title": "Converse Chuck Taylor All Star High Papyrus",
-  "price": "$36.00",
-  "price_direct": 30.6,
-  "image": "https://i.ebayimg.com/images/g/aDsAAeSwnyhqq0Aa/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398402386705",
-  "brand": "Converse",
-  "department": "Unisex",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/8x25kDd0e5LTcuhbKxdZ70C",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "Add some fresh style to your rotation with the Converse Chuck Taylor All Star High Papyrus, a women's sneaker in a head-turning colorway. See the listing title for the exact size details. Comes brand new with its box included.",
-  "parcel_in": {
-   "l": 14,
-   "w": 12,
-   "h": 9
-  },
-  "size": "US 8.5",
-  "photos": [
-   "https://i.ebayimg.com/images/g/aDsAAeSwnyhqq0Aa/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/YPQAAeSwWP1qq0AM/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/mr0AAeSwM3Jqq0AQ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/FfsAAeSwf8pqq0AT/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/LssAAeSwBDhqq0AW/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "920008932262",
   "title": "Reebok Smash Edge Kids Sneakers in beautiful light pink and whit",
   "price": "$36.50",
