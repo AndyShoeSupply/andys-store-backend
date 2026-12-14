@@ -436,7 +436,7 @@
    "w": 8,
    "h": 4
   },
-  "size": "US 6",
+  "size": "US 1C, US 8C",
   "variants": [
    {
     "size": "1",
@@ -594,7 +594,7 @@
    "w": 8,
    "h": 4
   },
-  "size": "US 7",
+  "size": "US 10C",
   "photos": [
    "assets/catalog/398409062915-1.jpg",
    "assets/catalog/398409062915-2.jpg",
@@ -614,12 +614,12 @@
   "url": "https://www.ebay.com/itm/398408881315",
   "brand": "Converse",
   "department": "Infant",
-  "qty": 8,
+  "qty": 3,
   "payment_url": "https://buy.stripe.com/7sY4gzd0e5LTfGt8yldZ70b",
   "variants": [
    {
     "size": "6",
-    "qty": 3,
+    "qty": 1,
     "payment_url": "https://buy.stripe.com/aFafZh0ds0rzam915TdZ72t"
    },
    {
@@ -628,13 +628,8 @@
     "payment_url": "https://buy.stripe.com/dRm9ATbWagqxeCpeWJdZ72u"
    },
    {
-    "size": "9",
-    "qty": 0,
-    "payment_url": "https://buy.stripe.com/9B64gzf8m7U1fGt6qddZ72v"
-   },
-   {
     "size": "10",
-    "qty": 4,
+    "qty": 1,
     "payment_url": "https://buy.stripe.com/14A14n6BQcah0Lz01PdZ72w"
    }
   ],
@@ -646,7 +641,7 @@
    "w": 8,
    "h": 6
   },
-  "size": "US 6C",
+  "size": "US 6C, US 8C, US 10C",
   "photos": [
    "https://i.ebayimg.com/images/g/C9wAAeSwsntqrdG7/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/auMAAeSwpalqrdG-/s-l1600.jpg",
