@@ -5187,35 +5187,6 @@
   "units_sold": 0
  },
  {
-  "id": "920006221041",
-  "title": "Adidas Campus 00s Wonder White 7 Men or 8 Women",
-  "price": "$69.00",
-  "price_direct": 58.65,
-  "image": "https://i.ebayimg.com/images/g/WRQAAeSwa5lqwend/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920006221041",
-  "brand": "Adidas",
-  "department": "Women",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/WRQAAeSwa5lqwend/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/vT8AAeSwQ6VqwemE/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/j7kAAeSwZPtqwemH/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/KREAAeSwrRRqwenC/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/cMgAAeSwn2Nqwenz/s-l1600.jpg"
-  ],
-  "payment_url": "https://buy.stripe.com/9B614nd0edel2TH7uhdZ60m",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "You can't go wrong with the Adidas Campus 00s Wonder White, a women's sneaker made to be worn on repeat. This pair is a men's 7 / women's 8. Brand new and comes with its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 7",
-  "units_sold": 0
- },
- {
   "id": "920006110335",
   "title": "Adidas Campus 00s Core White Gum Men: US 5.5- Women: US6.5",
   "price": "$69.00",
