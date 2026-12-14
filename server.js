@@ -50,7 +50,15 @@ const DISCOUNT = 0.15; // 15% off eBay price on direct store
 // p.price_direct is the numeric 15%-off direct-store price this shop charges
 // (the Payment Link builder uses it too). The legacy priceOf() turns "$21.19"
 // into NaN, so anything money-facing must go through storePriceOf().
+// Maria's fixed store prices (exception to 85% of eBay, e.g. Yeezy YS-01 $40
+// on 2026-12-14): price_overrides.json wins over catalog price_direct, so a
+// catalog sync reverting to 85% cannot change what checkout charges.
+let PRICE_OVERRIDES = {};
+try { PRICE_OVERRIDES = JSON.parse(fs.readFileSync(path.join(__dirname, 'price_overrides.json'), 'utf8')); } catch {}
 const storePriceOf = (p) => {
+  const ov = PRICE_OVERRIDES[String(p?.id || p?.itemId)];
+  const od = Number(ov?.price_direct);
+  if (Number.isFinite(od) && od > 0) return od;
   const d = Number(p?.price_direct);
   if (Number.isFinite(d) && d > 0) return d;
   const e = Number(String(p?.price ?? '').replace(/[^0-9.]/g, ''));
