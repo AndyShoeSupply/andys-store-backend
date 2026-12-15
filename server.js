@@ -3696,12 +3696,12 @@ function saleNum(v){ const n = Number(v); return isFinite(n) ? n : 0; }
 function saleRowOut(r){ if(!r) return r; const o = Object.assign({}, r); o.ganancia = (r.costo_par == null || r.neto_antes_costo == null) ? null : Math.round((r.neto_antes_costo - r.costo_par) * 100) / 100; return o; }
 function upsertSale(s){
   if(!s || !s.pedido) return false;
-  db.prepare(`INSERT INTO sales_ledger (pedido,fecha,plataforma,articulo,talla,precio,envio_cobrado,descuento,impuesto,comision,ad_fee,etiqueta,ajuste,neto_antes_costo,nota,bruto)
-    VALUES (@pedido,@fecha,@plataforma,@articulo,@talla,@precio,@envio,@descuento,@impuesto,@comision,@ad_fee,@etiqueta,@ajuste,@neto,@nota,@bruto)
+  db.prepare(`INSERT INTO sales_ledger (pedido,fecha,plataforma,articulo,talla,precio,envio_cobrado,descuento,impuesto,comision,ad_fee,etiqueta,ajuste,neto_antes_costo,costo_par,nota,bruto)
+    VALUES (@pedido,@fecha,@plataforma,@articulo,@talla,@precio,@envio,@descuento,@impuesto,@comision,@ad_fee,@etiqueta,@ajuste,@neto,@costo,@nota,@bruto)
     ON CONFLICT(pedido) DO UPDATE SET fecha=excluded.fecha, plataforma=excluded.plataforma, articulo=excluded.articulo, talla=excluded.talla,
       precio=excluded.precio, envio_cobrado=excluded.envio_cobrado, descuento=excluded.descuento, impuesto=excluded.impuesto,
       comision=excluded.comision, ad_fee=excluded.ad_fee, etiqueta=excluded.etiqueta, ajuste=excluded.ajuste,
-      neto_antes_costo=excluded.neto_antes_costo, nota=excluded.nota, bruto=excluded.bruto, updated_at=datetime('now')`)
+      neto_antes_costo=excluded.neto_antes_costo, costo_par=COALESCE(excluded.costo_par, sales_ledger.costo_par), nota=excluded.nota, bruto=excluded.bruto, updated_at=datetime('now')`)
     .run({ pedido: String(s.pedido), fecha: s.fecha || null, plataforma: s.plataforma || 'eBay',
       articulo: s.articulo || '', talla: s.talla || '', precio: saleNum(s.precio),
       envio: saleNum(s.envio_cobrado_comprador != null ? s.envio_cobrado_comprador : s.envio_cobrado),
@@ -3709,7 +3709,8 @@ function upsertSale(s){
       impuesto: saleNum(s.impuesto), comision: saleNum(s.comision_transaccion != null ? s.comision_transaccion : s.comision),
       ad_fee: saleNum(s.ad_fee), etiqueta: saleNum(s.etiqueta),
       ajuste: saleNum(s.ajuste_pago_insuficiente != null ? s.ajuste_pago_insuficiente : s.ajuste),
-      neto: (s.neto_antes_costo == null ? null : saleNum(s.neto_antes_costo)), nota: s.nota || '',
+      neto: (s.neto_antes_costo == null ? null : saleNum(s.neto_antes_costo)),
+      costo: (s.costo_par == null ? null : saleNum(s.costo_par)), nota: s.nota || '',
       bruto: (s.bruto != null ? saleNum(s.bruto) : Math.round((saleNum(s.precio)
         - saleNum(s.descuento_cupon != null ? s.descuento_cupon : s.descuento)
         + saleNum(s.envio_cobrado_comprador != null ? s.envio_cobrado_comprador : s.envio_cobrado)
