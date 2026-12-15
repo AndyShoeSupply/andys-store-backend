@@ -844,7 +844,7 @@
    "w": 6,
    "h": 4
   },
-  "size": "US 9",
+  "size": "US 9C, US 4C",
   "photos": [
    "https://i.ebayimg.com/images/g/SyYAAeSwcthqud5J/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/BHQAAeSw9tNqud5S/s-l1600.jpg",
@@ -975,7 +975,7 @@
    "w": 12,
    "h": 9
   },
-  "size": "US 12",
+  "size": "US 12, US 13, US 1",
   "photos": [
    "https://i.ebayimg.com/images/g/VP4AAeSwSyBqreOZ/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/Eq8AAeSw5nNqreOd/s-l1600.jpg"
@@ -13198,37 +13198,6 @@
   "added": "2026-12-03",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/5kQ7sL3pE6PX9i5dSFdZ847"
- },
- {
-  "id": "920216016627",
-  "title": "Nike Air Max Nuaxis White Pure Platinum / Size: Women US 8 / Men US 6.5",
-  "price": "$53.00",
-  "price_direct": 45.05,
-  "image": "https://i.ebayimg.com/images/g/m90AAeSwvLlrEiBV/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920216016627",
-  "brand": "Nike",
-  "department": "Women",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/m90AAeSwvLlrEiBV/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/qUAAAeSwueJrEiBX/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/RsAAAeSwVodrEiBW/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/lPMAAeSwYqZrEiBa/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/DNoAAeSwnKNrEiBc/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/F3UAAeSwas1rEiBd/s-l1600.jpg"
-  ],
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Nike Air Max Nuaxis in white and pure platinum, size Women US 8 / Men US 6.5. Lightweight everyday trainer with visible Air cushioning. Brand new without box: this pair ships in a bag without the original box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 8",
-  "added": "2026-12-03",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/cNiaEXf8m2zHcuheWJdZ900"
  },
  {
   "id": "920215951134",
