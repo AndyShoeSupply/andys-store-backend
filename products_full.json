@@ -7889,37 +7889,6 @@
   "units_sold": 0
  },
  {
-  "id": "920031046823",
-  "title": "Nike Air Max Dawn Black Summit White W 9.5 Women or 8 Men",
-  "price": "$69.00",
-  "price_direct": 58.65,
-  "image": "https://i.ebayimg.com/images/g/JfMAAeSw~XZqvDD1/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920031046823",
-  "brand": "Nike",
-  "department": "Women",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/JfMAAeSw~XZqvDD1/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/FBwAAeSwFJ9qvDEp/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/HdsAAeSwhp5qvDEQ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/JlcAAeSw~XZqvDEA/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/JzIAAeSwOoxqvDEL/s-l1600.jpg"
-  ],
-  "payment_url": "https://buy.stripe.com/cNicN5bWagqxgKxaGtdZ73u",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Nike Air Max Dawn Black Summit White W (DC4068-001) is a women's lifestyle sneaker in Black/Metallic Silver/Total Orange/Summit White. New with box, never worn.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 9.5",
-  "added": "2026-10-11",
-  "units_sold": 0,
-  "clearance_payment_url": "https://buy.stripe.com/4gM7sL7FUeip2THcOBdZ80T"
- },
- {
   "id": "920031046370",
   "title": "Asics Gel Excite 10 Black Feather Grey 12 Women or 10.5 Men",
   "price": "$65.00",
