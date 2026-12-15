@@ -3738,8 +3738,8 @@ async function syncStoreOrders(){
       let items = []; try{ items = JSON.parse(o.items || '[]'); }catch(e){}
       const titles = items.map(it => orderItemTitle(it) + (Number(it.qty) > 1 ? ' x' + it.qty : '')).join(' + ');
       const total = (o.amount_total || 0) / 100;
-      db.prepare("INSERT OR IGNORE INTO sales_ledger (pedido,fecha,plataforma,articulo,talla,precio,comision,neto_antes_costo,nota) VALUES (?,?,?,?,?,?,?,?,?)")
-        .run(pid, String(o.created_at || '').slice(0, 10), 'Tienda', titles || 'Venta de la tienda', '', total, fee, Math.round((total - fee) * 100) / 100,
+      db.prepare("INSERT OR IGNORE INTO sales_ledger (pedido,fecha,plataforma,articulo,talla,precio,comision,neto_antes_costo,costo_par,nota) VALUES (?,?,?,?,?,?,?,?,?,?)")
+        .run(pid, String(o.created_at || '').slice(0, 10), 'Tienda', titles || 'Venta de la tienda', '', total, fee, Math.round((total - fee) * 100) / 100, 25,
           feeOk ? 'Venta de la tienda directa. Neto = total cobrado - comision de Stripe. La etiqueta de envio no esta incluida en este neto.' : 'Venta de la tienda directa. Comision de Stripe no verificada; neto = total cobrado.');
     }
   }catch(e){}
@@ -3934,6 +3934,24 @@ app.get('/api/cron/sales-summary', async (req, res) => {
   await syncStoreOrders();
   const by = db.prepare("SELECT plataforma, COUNT(*) n, COALESCE(SUM(neto_antes_costo),0) neto, COALESCE(SUM(CASE WHEN costo_par IS NULL THEN 1 ELSE 0 END),0) sin_costo, COALESCE(SUM(COALESCE(bruto, COALESCE(precio,0) - COALESCE(descuento,0) + COALESCE(envio_cobrado,0) + COALESCE(impuesto,0))),0) recogido FROM sales_ledger GROUP BY plataforma ORDER BY n DESC").all();
   res.json({ ok: true, by });
+});
+// Maria 2026-12-14: costo promedio $25 a TODO. Lista las ventas sin costo y,
+// con {fix:true}, les pone costo_par=25 (y neto estimado = precio si falta).
+app.post('/api/cron/sales-sin-costo', (req, res) => {
+  const secret = process.env.CRON_SECRET;
+  if (!secret) return res.status(503).json({ ok: false, error: 'CRON_SECRET not configured' });
+  const a = Buffer.from(req.get('x-cron-secret') || ''), b = Buffer.from(secret);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(401).json({ ok: false, error: 'unauthorized' });
+  const rows = db.prepare('SELECT id,pedido,fecha,plataforma,articulo,talla,precio,neto_antes_costo,costo_par,nota FROM sales_ledger WHERE costo_par IS NULL ORDER BY fecha, id').all();
+  let fixed = 0;
+  if (req.body && req.body.fix) {
+    const upd = db.prepare("UPDATE sales_ledger SET costo_par = 25, neto_antes_costo = COALESCE(neto_antes_costo, precio), updated_at = datetime('now') WHERE costo_par IS NULL");
+    fixed = upd.run().changes;
+  }
+  const sin = db.prepare('SELECT COUNT(*) n FROM sales_ledger WHERE costo_par IS NULL').get().n;
+  const tot = db.prepare("SELECT COUNT(*) n, COALESCE(SUM(neto_antes_costo),0) neto, COALESCE(SUM(neto_antes_costo - costo_par),0) ganancia FROM sales_ledger").get();
+  const mes = db.prepare("SELECT COUNT(*) n, COALESCE(SUM(neto_antes_costo),0) neto, COALESCE(SUM(neto_antes_costo - costo_par),0) ganancia FROM sales_ledger WHERE substr(fecha,1,7) = strftime('%Y-%m','now','localtime')").get();
+  res.json({ ok: true, rows, fixed, sin_costo: sin, total: tot, mes });
 });
 
 app.get('/api/admin/product-likes', requireAdmin, (req, res) => {
