@@ -20,6 +20,11 @@ const SHIP_FROM_ZIP = process.env.SHIP_FROM_ZIP || '79045'; // Hereford, TX
 app.use(cors({ origin: STORE_ORIGIN === '*' ? true : STORE_ORIGIN }));
 // Stripe webhook needs the raw body: mount it BEFORE express.json()
 app.post('/api/webhooks/stripe', express.raw({ type: 'application/json' }), onStripeWebhook);
+// The cron sales-ledger ingest posts the FULL ledger (~490 rows) in one
+// body; at ~320KB it outgrew the global 256kb parser and every push failed
+// with HTTP 413 (panel froze on stale totals, found 2026-12-17). Give that
+// one endpoint a bigger parser; everything else keeps the tight limit.
+app.use('/api/cron/sales-ingest', express.json({ limit: '4mb' }));
 app.use(express.json({ limit: '256kb' }));
 
 // ---------- Admin protection (private orders panel) ----------
