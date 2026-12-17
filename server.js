@@ -44,6 +44,18 @@ try {
   console.warn('Catalog not found, starting empty:', e.message);
 }
 const byId = new Map(CATALOG.map(p => [String(p.id || p.itemId), p]));
+// Title history (backfill, 2026-12-17): id -> title for products that have
+// LEFT the live catalog (sold/removed). Carts store only the product id, so
+// without this the admin panel showed the raw eBay id for any cart whose
+// shoe was later sold (Maria's report: carts reading "920006136903 x 1").
+// Generated once from the products_full backups (title_history.json);
+// the per-item snapshot and the live catalog both win over this map.
+const titleHistory = new Map();
+try {
+  const th = JSON.parse(fs.readFileSync(path.join(__dirname, 'title_history.json'), 'utf8'));
+  for (const [id, t] of Object.entries(th)) if (t) titleHistory.set(String(id), String(t));
+  console.log(`Title history loaded: ${titleHistory.size} entries`);
+} catch { /* optional file — titles fall back to the raw id */ }
 const priceOf = (p) => Number(p.price ?? p.currentPrice ?? 0);
 const DISCOUNT = 0.15; // 15% off eBay price on direct store
 // Catalog price truth: p.price is the eBay price as a TEXT string ("$21.19");
@@ -692,8 +704,13 @@ Andy's Shoe Supply · Hereford, TX`;
 function orderItemTitle(it) {
   const raw = String(it.id || '');
   const m = raw.match(/^(.+?)__size_(.+)$/);
-  const p = byId.get(m ? m[1] : raw);
-  const title = (p && (p.title || p.name)) || raw;
+  const baseId = m ? m[1] : raw;
+  const p = byId.get(baseId);
+  // Resolution order: the title snapshot stored on the item itself (carts
+  // save one at sync time), then the live catalog, then the title history
+  // of products that left the catalog, and only then the raw id.
+  const snap = it.title != null && String(it.title).trim() !== '' ? String(it.title) : null;
+  const title = snap || (p && (p.title || p.name)) || titleHistory.get(baseId) || raw;
   // Size comes either embedded in the id ("...__size_6", Payment Link flow) or
   // as its own field on the order item (dynamic checkout flow).
   const size = m ? m[2] : (it.size != null && String(it.size) !== '' ? String(it.size) : null);
@@ -1846,7 +1863,9 @@ app.post('/api/cart/sync', (req, res) => {
       return res.json({ ok: true, cleared: true });
     }
     const lines = resolveCartLines(rawItems.slice(0, 50));
-    const items = lines.map(l => ({ id: l.id, size: l.size, qty: l.qty }));
+    // Persist a title snapshot per line: if the shoe later leaves the
+    // catalog (sold), the admin panel still shows its name, not the raw id.
+    const items = lines.map(l => ({ id: l.id, size: l.size, qty: l.qty, title: (l.p && (l.p.title || l.p.name)) || null }));
     const itemCount = lines.reduce((a, l) => a + l.qty, 0);
     const subtotal = lines.reduce((a, l) => a + Math.round(storePriceOf(l.p) * 100) * l.qty, 0);
     const acct = accountUser(req);
