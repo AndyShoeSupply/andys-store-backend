@@ -3935,6 +3935,17 @@ app.get('/api/cron/sales-summary', async (req, res) => {
   const by = db.prepare("SELECT plataforma, COUNT(*) n, COALESCE(SUM(neto_antes_costo),0) neto, COALESCE(SUM(CASE WHEN costo_par IS NULL THEN 1 ELSE 0 END),0) sin_costo, COALESCE(SUM(COALESCE(bruto, COALESCE(precio,0) - COALESCE(descuento,0) + COALESCE(envio_cobrado,0) + COALESCE(impuesto,0))),0) recogido FROM sales_ledger GROUP BY plataforma ORDER BY n DESC").all();
   res.json({ ok: true, by });
 });
+app.get('/api/cron/sales-rows', (req, res) => {
+  const secret = process.env.CRON_SECRET;
+  if (!secret) return res.status(503).json({ ok: false, error: 'CRON_SECRET not configured' });
+  const a = Buffer.from(req.get('x-cron-secret') || ''), b = Buffer.from(secret);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(401).json({ ok: false, error: 'unauthorized' });
+  const plataforma = String(req.query.plataforma || '').slice(0, 80);
+  const rows = plataforma
+    ? db.prepare('SELECT id,pedido,fecha,plataforma,articulo,talla,precio,bruto,neto_antes_costo,costo_par,nota,updated_at FROM sales_ledger WHERE plataforma = ? ORDER BY fecha, id').all(plataforma)
+    : db.prepare('SELECT id,pedido,fecha,plataforma,articulo,talla,precio,bruto,neto_antes_costo,costo_par,nota,updated_at FROM sales_ledger ORDER BY fecha, id LIMIT 600').all();
+  res.json({ ok: true, rows });
+});
 // Maria 2026-12-14: costo promedio $25 a TODO. Lista las ventas sin costo y,
 // con {fix:true}, les pone costo_par=25 (y neto estimado = precio si falta).
 app.post('/api/cron/sales-sin-costo', (req, res) => {
