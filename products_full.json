@@ -6885,19 +6885,19 @@
   "units_sold": 0
  },
  {
-  "id": "398364764774",
-  "title": "New Balance 9060 Great Plains / Beige / True Red / Pink - Size 6M/7.5W",
+  "id": "920264189239",
+  "title": "New Balance 9060 Great Plains / Beige / True Red / Pink - Size 6Y/7.5 Women",
   "price": "$85.00",
   "price_direct": 72.25,
   "image": "https://i.ebayimg.com/images/g/QicAAeSwHQBqnQx-/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398364764774",
+  "url": "https://www.ebay.com/itm/920264189239",
   "brand": "New Balance",
   "department": "Unisex",
   "qty": 1,
-  "payment_url": "https://buy.stripe.com/00wcN57FUb6deCp9CpdZ71T",
+  "payment_url": "https://buy.stripe.com/5kQ6oH1hw3DL51Pg0NdZ91e",
   "weight_lbs": 3.0,
   "weight_estimated": false,
-  "description": "The New Balance 9060 Great Plains / Beige / True Red / Pink - M/7.5W is a go-to unisex sneaker that goes with just about anything. Listed here in size 6. New with box, ready to wear straight out of the package.",
+  "description": "The New Balance 9060 Great Plains / Beige / True Red / Pink is a go-to sneaker that goes with just about anything. This pair is a US 6Y (Women US 7.5). New with box, ready to wear straight out of the package.",
   "parcel_in": {
    "l": 14,
    "w": 12,
@@ -6911,7 +6911,8 @@
    "https://i.ebayimg.com/images/g/PSQAAeSwaTFquGhI/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/k5QAAeSwIRlquGhY/s-l1600.jpg"
   ],
-  "units_sold": 0
+  "units_sold": 0,
+  "added": "2026-12-16"
  },
  {
   "id": "398389875573",
