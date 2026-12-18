@@ -3181,10 +3181,21 @@ async function onStripeWebhook(req, res) {
         try { db.prepare("UPDATE offers SET status = 'paid' WHERE id = ?").run(Number(s.metadata.offer_id) || 0); } catch {}
       }
       // Shipping address: Payment Links collect it via shipping_address_collection.
-      const sh = s.shipping_details || {};
+      // Current Stripe API versions moved it to collected_information.shipping_details
+      // (shipping_details arrives null — that is why Order #1 on 2026-12-17 was saved
+      // with an empty address and its auto-label failed). Fall back to the
+      // PaymentIntent's shipping, which always carries the address.
+      let sh = s.shipping_details || s.collected_information?.shipping_details || {};
+      if ((!sh.address?.line1 || !sh.address?.postal_code) && s.payment_intent) {
+        try {
+          const pi = await require('stripe')(process.env.STRIPE_SECRET_KEY)
+            .paymentIntents.retrieve(String(s.payment_intent));
+          if (pi?.shipping?.address?.line1) sh = pi.shipping;
+        } catch (e) { console.warn('webhook: PI shipping fallback failed:', e.message); }
+      }
       const shipTo = {
         name: sh.name || s.metadata.ship_name || '',
-        phone: s.customer_details?.phone || '',
+        phone: sh.phone || s.customer_details?.phone || '',
         line1: sh.address?.line1 || '',
         line2: sh.address?.line2 || '',
         city: sh.address?.city || '',
