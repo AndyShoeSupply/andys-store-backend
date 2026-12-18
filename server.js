@@ -759,7 +759,7 @@ async function sendPurchaseConfirmation(session, items, reviewToken, orderId) {
   });
   const totalCents = Number(session.amount_total) || 0;
   const totalLine = totalCents > 0 ? `Total charged: $${(totalCents / 100).toFixed(2)}` : '';
-  const orderLine = orderId ? `Order #${orderId}` : '';
+  const orderLine = ''; // Maria 2026-12-18: never show order numbers to customers
   // Review links carry this order's token — only buyers can review (Maria's
   // rule), and the token proves this purchase at the API.
   const storeUrl = reviewToken
@@ -868,8 +868,6 @@ async function sendShippedEmail(order, carrier) {
   const trackUrl = trackingUrlFor(carrier, tn);
   const text = `Good news — your order is on its way!
 
-Order #${order.id}
-
 ${lines.map(l => `• ${l.label}${l.qty > 1 ? ` × ${l.qty}` : ''}`).join('\n')}
 
 Tracking number: ${tn}
@@ -878,13 +876,12 @@ Thanks for shopping with us!
 — Andy's Shoe Supply`;
   const html = emailShell(emailBody(
     '<p style="margin-top:0"><strong>Good news — your order is on its way!</strong></p>'
-    + `<p>Order #${order.id}</p>`
     + '<ul>' + lines.map(l => `<li>${escHtml(l.label)}${l.qty > 1 ? ` × ${l.qty}` : ''}</li>`).join('') + '</ul>'
     + `<p>Tracking number: <strong>${escHtml(tn)}</strong></p>`
     + (trackUrl ? `<p><a href="${trackUrl}">Track your package</a></p>` : '')
     + '<p>Thanks for shopping with us!</p>'
   ));
-  return sendEmail({ to, subject: `Your Andy's Shoe Supply order #${order.id} is on its way`, html, text });
+  return sendEmail({ to, subject: `Your Andy's Shoe Supply order is on its way`, html, text });
 }
 
 // Fire-and-forget from the label buyers. Guarded by orders.shipped_notified
@@ -921,8 +918,6 @@ async function sendDeliveredEmail(order) {
   }
   const text = `Your order was delivered!
 
-Order #${order.id}
-
 ${lines.map(l => `• ${l.label}${l.qty > 1 ? ` × ${l.qty}` : ''}`).join('\n')}
 
 Thank you for shopping with Andy's Shoe Supply — we hope you love your pair!
@@ -933,7 +928,6 @@ ${itemLinks.length ? `\nReview your items too:\n${itemLinks.map(l => `• ${l.la
 — Andy's Shoe Supply`;
   const html = emailShell(emailBody(
     '<p style="margin-top:0"><strong>Your order was delivered!</strong></p>'
-    + `<p>Order #${order.id}</p>`
     + '<ul>' + lines.map(l => `<li>${escHtml(l.label)}${l.qty > 1 ? ` × ${l.qty}` : ''}</li>`).join('') + '</ul>'
     + '<p>Thank you for shopping with Andy\'s Shoe Supply — we hope you love your pair!</p>'
     + `<p><strong>Enjoying them?</strong> A quick review helps our small family store a lot: <a href="${storeUrl}">Review our store</a></p>`
@@ -942,7 +936,7 @@ ${itemLinks.length ? `\nReview your items too:\n${itemLinks.map(l => `• ${l.la
         + itemLinks.map(l => `<li><a href="${l.url}">${escHtml(l.label)}</a></li>`).join('') + '</ul>'
       : '')
   ));
-  return sendEmail({ to, subject: `Delivered: your Andy's Shoe Supply order #${order.id}`, html, text });
+  return sendEmail({ to, subject: `Delivered: your Andy's Shoe Supply order`, html, text });
 }
 
 // Carrier tracking status lookups (best-effort; null = unknown / no tracker).
