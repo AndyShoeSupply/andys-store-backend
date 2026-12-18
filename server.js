@@ -917,6 +917,9 @@ Thanks for shopping with us!
     + '<ul>' + lines.map(l => `<li>${escHtml(l.label)}${l.qty > 1 ? ` × ${l.qty}` : ''}</li>`).join('') + '</ul>'
     + `<p>Tracking number: <strong>${escHtml(tn)}</strong></p>`
     + (trackUrl ? `<p><a href="${trackUrl}">Track your package</a></p>` : '')
+    + (order.label_url ? (String(order.label_url).toLowerCase().includes('.pdf')
+        ? '<p style="margin-top:24px"><strong>Your shipping label:</strong> <a href="' + escHtml(order.label_url) + '">view / print</a></p>'
+        : '<p style="margin-top:24px"><strong>Your shipping label:</strong></p><img src="' + escHtml(order.label_url) + '" alt="Shipping label" style="width:100%;max-width:520px;border:1px solid #dddddd">') : '')
     + '<p>Your shoes were packed and <strong>handled with care</strong> — we treat every pair like it\'s going to our own home.</p>'
     + '<p>Thanks for shopping with us!</p>'
   ));
@@ -3433,7 +3436,7 @@ async function buyLabelShippo(orderId) {
   if (!pick) throw new Error('Shippo returned no rates');
   const txRes = await fetch(`${SHIPPO_API}/transactions/`, {
     method: 'POST', headers: shippoHeaders(),
-    body: JSON.stringify({ rate: pick.object_id, label_file_type: 'PDF', async: false }),
+    body: JSON.stringify({ rate: pick.object_id, label_file_type: 'PNG', async: false }),
   });
   const tx = await txRes.json();
   if (!txRes.ok || tx.status !== 'SUCCESS') throw new Error('Shippo label failed: ' + JSON.stringify(tx).slice(0, 300));
