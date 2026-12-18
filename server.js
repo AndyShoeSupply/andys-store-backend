@@ -4024,6 +4024,32 @@ app.post('/api/cron/sales-ingest', (req, res) => {
   const total = db.prepare('SELECT COUNT(*) n FROM sales_ledger').get().n;
   res.json({ ok: true, upserted: n, total });
 });
+// Backfill for an order whose row was lost (Order #1, 2026-12-17: inserted and
+// notified, then lost around the 00:13 redeploy). Cron-secret guarded like
+// sales-ingest; INSERT OR IGNORE by stripe_session, never overwrites a row.
+app.post('/api/cron/orders-import', (req, res) => {
+  const secret = process.env.CRON_SECRET;
+  if (!secret) return res.status(503).json({ ok: false, error: 'CRON_SECRET not configured' });
+  const a = Buffer.from(req.get('x-cron-secret') || ''), b = Buffer.from(secret);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(401).json({ ok: false, error: 'unauthorized' });
+  const list = (req.body && req.body.orders) || [];
+  let n = 0;
+  const ins = db.prepare(`INSERT OR IGNORE INTO orders
+    (stripe_session, email, items, amount_total, ship_to, status, fulfillment, ship_charged_cents,
+     gift_wrap, gift_message, tracking_number, label_url, notified, shipped_notified, created_at)
+    VALUES (?, ?, ?, ?, ?, 'paid', ?, ?, ?, ?, ?, ?, ?, ?, COALESCE(?, datetime('now')))`);
+  for (const o of list) {
+    if (!o || !o.stripe_session || !Array.isArray(o.items)) continue;
+    const r = ins.run(String(o.stripe_session), String(o.email || ''),
+      JSON.stringify(o.items), Number(o.amount_total) || 0,
+      JSON.stringify(o.ship_to || {}), String(o.fulfillment || 'shipping'),
+      Number(o.ship_charged_cents) || 0, o.gift_wrap ? 1 : 0, String(o.gift_message || ''),
+      String(o.tracking_number || ''), String(o.label_url || ''),
+      o.notified ? 1 : 0, o.shipped_notified ? 1 : 0, o.created_at || null);
+    n += r.changes;
+  }
+  res.json({ ok: true, inserted: n });
+});
 app.post('/api/cron/sales-delete', (req, res) => {
   const secret = process.env.CRON_SECRET;
   if (!secret) return res.status(503).json({ ok: false, error: 'CRON_SECRET not configured' });
