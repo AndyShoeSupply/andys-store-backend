@@ -220,6 +220,10 @@ try {
     db.exec('ALTER TABLE orders ADD COLUMN delivered_notified INTEGER NOT NULL DEFAULT 0');
     console.log('migration: orders.delivered_notified column added');
   }
+  if (!oCols2.includes('transit_notified')) {
+    db.exec('ALTER TABLE orders ADD COLUMN transit_notified INTEGER NOT NULL DEFAULT 0');
+    console.log('migration: orders.transit_notified column added');
+  }
 } catch (e) { console.warn('migration orders notify columns skipped:', e.message); }
 // Migration: orders.gift_wrap + orders.gift_message (2026-11-08) — the gift
 // wrap option Maria added to the storefront checkout ($4.99 per pair).
@@ -860,6 +864,35 @@ function orderLinesOf(order) {
   }));
 }
 
+// Customer progress bar (Maria 2026-12-18, from her screenshot):
+// Paid -> Tracking available -> Delivered. Email-safe table layout.
+// step: 2 = tracking available / in transit, 3 = delivered.
+function fmtStepDate(d) {
+  if (!d) return '';
+  const s = String(d);
+  const dt = new Date(s.includes('T') ? s : s.replace(' ', 'T') + 'Z');
+  if (isNaN(dt)) return '';
+  return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+function progressBarHtml(step, order) {
+  const done = (n) => n <= step;
+  const circle = (n) => done(n)
+    ? '<td align="center" width="36"><div style="width:30px;height:30px;border-radius:50%;background:#2f7cf6;color:#ffffff;font-size:15px;line-height:30px;text-align:center">&#10003;</div></td>'
+    : '<td align="center" width="36"><div style="width:28px;height:28px;border-radius:50%;border:2px solid #c9ced6;background:#ffffff"></div></td>';
+  const seg = (filled) => '<td style="height:4px;font-size:0;line-height:0;background:' + (filled ? '#2f7cf6' : '#dfe3e8') + '">&nbsp;</td>';
+  const lab = (n, txt, date) => '<td align="center" valign="top" style="font-size:13px;padding-top:6px;' + (done(n) ? 'color:#111111;font-weight:600' : 'color:#9aa0a8') + '">' + txt + (date ? '<br><span style="font-size:12px;color:#9aa0a8;font-weight:400">' + date + '</span>' : '') + '</td>';
+  const paidDate = fmtStepDate(order && order.created_at);
+  const today = fmtStepDate(new Date().toISOString());
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:18px 0 6px"><tr>'
+    + '<td width="18"></td>' + circle(1) + seg(true) + circle(2) + seg(step >= 3) + circle(3) + '<td width="18"></td></tr><tr>'
+    + '<td></td>' + lab(1, 'Paid', paidDate) + '<td></td>' + lab(2, 'Tracking available', step === 2 ? today : '') + '<td></td>' + lab(3, 'Delivered', step === 3 ? today : '') + '<td></td>'
+    + '</tr></table>';
+}
+function progressBarText(step) {
+  const m = (n) => (n <= step ? '\u2713' : '\u25cb');
+  return 'Progress: Paid ' + m(1) + '  -  Tracking available ' + m(2) + '  -  Delivered ' + m(3);
+}
+
 async function sendShippedEmail(order, carrier) {
   const to = String(order.email || '').trim();
   if (!to) return { skipped: true };
@@ -868,20 +901,53 @@ async function sendShippedEmail(order, carrier) {
   const trackUrl = trackingUrlFor(carrier, tn);
   const text = `Good news — your order is on its way!
 
+${progressBarText(2)}
+
 ${lines.map(l => `• ${l.label}${l.qty > 1 ? ` × ${l.qty}` : ''}`).join('\n')}
 
 Tracking number: ${tn}
 ${trackUrl ? `Track your package: ${trackUrl}\n` : ''}
+Your shoes were packed and handled with care — we treat every pair like it's going to our own home.
+
 Thanks for shopping with us!
 — Andy's Shoe Supply`;
   const html = emailShell(emailBody(
     '<p style="margin-top:0"><strong>Good news — your order is on its way!</strong></p>'
+    + progressBarHtml(2, order)
     + '<ul>' + lines.map(l => `<li>${escHtml(l.label)}${l.qty > 1 ? ` × ${l.qty}` : ''}</li>`).join('') + '</ul>'
     + `<p>Tracking number: <strong>${escHtml(tn)}</strong></p>`
     + (trackUrl ? `<p><a href="${trackUrl}">Track your package</a></p>` : '')
+    + '<p>Your shoes were packed and <strong>handled with care</strong> — we treat every pair like it\'s going to our own home.</p>'
     + '<p>Thanks for shopping with us!</p>'
   ));
   return sendEmail({ to, subject: `Your Andy's Shoe Supply order is on its way`, html, text });
+}
+
+async function sendTransitEmail(order, carrier) {
+  const to = String(order.email || '').trim();
+  if (!to) return { skipped: true };
+  const lines = orderLinesOf(order);
+  const tn = String(order.tracking_number || '');
+  const trackUrl = trackingUrlFor(carrier, tn);
+  const text = `Your package is on the move!
+
+${progressBarText(2)}
+
+${lines.map(l => `• ${l.label}${l.qty > 1 ? ` × ${l.qty}` : ''}`).join('\n')}
+
+Tracking number: ${tn}
+${trackUrl ? `Track your package: ${trackUrl}\n` : ''}
+We'll email you again when it's delivered.
+— Andy's Shoe Supply`;
+  const html = emailShell(emailBody(
+    '<p style="margin-top:0"><strong>Your package is on the move!</strong></p>'
+    + progressBarHtml(2, order)
+    + '<ul>' + lines.map(l => `<li>${escHtml(l.label)}${l.qty > 1 ? ` × ${l.qty}` : ''}</li>`).join('') + '</ul>'
+    + `<p>Tracking number: <strong>${escHtml(tn)}</strong></p>`
+    + (trackUrl ? `<p><a href="${trackUrl}">Track your package</a></p>` : '')
+    + '<p>We\'ll email you again when it\'s delivered.</p>'
+  ));
+  return sendEmail({ to, subject: `Your Andy's Shoe Supply order is on the move`, html, text });
 }
 
 // Fire-and-forget from the label buyers. Guarded by orders.shipped_notified
@@ -918,6 +984,8 @@ async function sendDeliveredEmail(order) {
   }
   const text = `Your order was delivered!
 
+${progressBarText(3)}
+
 ${lines.map(l => `• ${l.label}${l.qty > 1 ? ` × ${l.qty}` : ''}`).join('\n')}
 
 Thank you for shopping with Andy's Shoe Supply — we hope you love your pair!
@@ -928,6 +996,7 @@ ${itemLinks.length ? `\nReview your items too:\n${itemLinks.map(l => `• ${l.la
 — Andy's Shoe Supply`;
   const html = emailShell(emailBody(
     '<p style="margin-top:0"><strong>Your order was delivered!</strong></p>'
+    + progressBarHtml(3, order)
     + '<ul>' + lines.map(l => `<li>${escHtml(l.label)}${l.qty > 1 ? ` × ${l.qty}` : ''}</li>`).join('') + '</ul>'
     + '<p>Thank you for shopping with Andy\'s Shoe Supply — we hope you love your pair!</p>'
     + `<p><strong>Enjoying them?</strong> A quick review helps our small family store a lot: <a href="${storeUrl}">Review our store</a></p>`
@@ -967,7 +1036,16 @@ async function refreshOrderDelivery(order) {
     let st = null;
     if (process.env.EASYPOST_API_KEY) st = await easypostTrackingStatus(order.tracking_number);
     else if (process.env.SHIPPO_TOKEN) st = await shippoTrackingStatus(order.tracking_number);
-    if (!st || st.toUpperCase() !== 'DELIVERED') return false;
+    if (!st) return false;
+    const up = st.toUpperCase();
+    if ((up === 'TRANSIT' || up === 'OUT_FOR_DELIVERY') && !order.transit_notified) {
+      db.prepare('UPDATE orders SET transit_notified = 1 WHERE id = ?').run(order.id);
+      order.transit_notified = 1;
+      sendTransitEmail(order, '').catch(e => console.error('transit email failed:', e.message));
+      console.log(`Order ${order.id} in transit, update email sent`);
+      return false;
+    }
+    if (up !== 'DELIVERED') return false;
     db.prepare("UPDATE orders SET status = 'delivered', delivered_notified = 1 WHERE id = ?").run(order.id);
     order.status = 'delivered'; order.delivered_notified = 1;
     sendDeliveredEmail(order).catch(e => console.error('delivered email failed:', e.message));
