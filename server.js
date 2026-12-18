@@ -7,6 +7,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const crypto = require('crypto');
+const zlib = require('zlib');
 const bcrypt = require('bcryptjs');
 const fs = require('fs');
 const path = require('path');
@@ -25,6 +26,9 @@ app.post('/api/webhooks/stripe', express.raw({ type: 'application/json' }), onSt
 // with HTTP 413 (panel froze on stale totals, found 2026-12-17). Give that
 // one endpoint a bigger parser; everything else keeps the tight limit.
 app.use('/api/cron/sales-ingest', express.json({ limit: '4mb' }));
+// Same reason: attaching a print-ready label file (base64 PDF/PNG) to an
+// order outgrows the global 256kb parser.
+app.use('/api/cron/orders/attach-label-file', express.json({ limit: '4mb' }));
 app.use(express.json({ limit: '256kb' }));
 
 // ---------- Admin protection (private orders panel) ----------
@@ -132,6 +136,22 @@ try {
     console.log('migration: users.unsubscribed column added');
   }
 } catch (e) { console.warn('migration users.unsubscribed skipped:', e.message); }
+// Migration: orders.label_data / orders.label_mime (2026-12-18) — the
+// print-ready 4x6 PDF of an order's shipping label, stored in the DB so the
+// admin panel can print the REAL label even when it was bought outside the
+// backend (e.g. in the Shippo dashboard, like Order #1) and the provider
+// URL was never recorded. Safe to run on every boot.
+try {
+  const orderCols = db.prepare('PRAGMA table_info(orders)').all().map(c => c.name);
+  if (!orderCols.includes('label_data')) {
+    db.exec('ALTER TABLE orders ADD COLUMN label_data TEXT');
+    console.log('migration: orders.label_data column added');
+  }
+  if (!orderCols.includes('label_mime')) {
+    db.exec('ALTER TABLE orders ADD COLUMN label_mime TEXT');
+    console.log('migration: orders.label_mime column added');
+  }
+} catch (e) { console.warn('migration orders.label_data skipped:', e.message); }
 // Migration: users.favorite_brand + users.favorite_size (2026-10-10) —
 // optional preferences from the Create Account form, used to personalize
 // the "new arrivals" digest emails. Safe to run on every boot.
@@ -3442,6 +3462,7 @@ async function buyLabelShippo(orderId) {
   if (!txRes.ok || tx.status !== 'SUCCESS') throw new Error('Shippo label failed: ' + JSON.stringify(tx).slice(0, 300));
   db.prepare('UPDATE orders SET tracking_number = ?, label_url = ? WHERE id = ?')
     .run(tx.tracking_number || '', tx.label_url || '', orderId);
+  await storeNormalizedPrintLabel(orderId, tx.label_url); // print-ready 4x6 PDF for the admin panel (never fatal)
   console.log(`Label bought for order ${orderId}: ${tx.tracking_number} $${tx.rate}`);
   notifyOrderShipped(orderId, pick.provider); // customer "on its way" email, once
   return { label_url: tx.label_url, tracking_number: tx.tracking_number };
@@ -3517,6 +3538,7 @@ async function buyLabelEasyPost(orderId) {
   }
   db.prepare('UPDATE orders SET tracking_number = ?, label_url = ? WHERE id = ?')
     .run(bought.tracking_code || '', bought.postage_label.label_url, orderId);
+  await storeNormalizedPrintLabel(orderId, bought.postage_label.label_url); // print-ready 4x6 PDF for the admin panel (never fatal)
   const sr = bought.selected_rate || pick;
   console.log(`Label bought (EasyPost) for order ${orderId}: ${bought.tracking_code} ${sr.carrier} ${sr.service} $${sr.rate}`);
   notifyOrderShipped(orderId, sr.carrier); // customer "on its way" email, once
@@ -3633,6 +3655,273 @@ app.get('/api/orders/by-session/:sessionId', async (req, res) => {
   });
 });
 
+// ---------- Print-ready labels: «Imprimir etiqueta» (Roinel 2026-12-18) ----------
+// The admin panel must print the label ALREADY bought — cropped to its black
+// border, upright, on an exact 4x6in PDF page (288x432pt), ready to print at
+// 100%. Provider label images (Shippo/EasyPost) arrive as a full page with
+// the label rotated and/or floating in white margins, so on every backend
+// purchase the image is normalized (crop -> upright -> 4x6 PDF) and stored in
+// orders.label_data; the panel then serves those bytes through a signed,
+// expiring URL (the file contains the customer's address, so it is never a
+// public or guessable link, and never the bare admin token).
+function cronAuthorized(req) {
+  const secret = process.env.CRON_SECRET;
+  if (!secret) return false;
+  const a = Buffer.from(req.get('x-cron-secret') || ''), b = Buffer.from(secret);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+function labelSignature(orderId, exp) {
+  return crypto.createHmac('sha256', process.env.CRON_SECRET || '').update(`label:${orderId}:${exp}`).digest('hex');
+}
+// Relative path (the admin page prefixes its API base) to the stored print
+// file when one exists; otherwise the provider label URL; otherwise null.
+function labelPrintPath(order) {
+  if (order.label_data) {
+    if (!process.env.CRON_SECRET) return order.label_url || null;
+    const exp = Math.floor(Date.now() / 1000) + 48 * 3600;
+    return `/api/orders/${order.id}/label?exp=${exp}&sig=${labelSignature(order.id, exp)}`;
+  }
+  return order.label_url || null;
+}
+
+// Serve the stored print-ready label file. Guarded by the HMAC signature the
+// backend itself minted into /api/orders/recent (48h expiry).
+app.get('/api/orders/:id/label', (req, res) => {
+  const id = Number(req.params.id);
+  const exp = Number(req.query.exp || 0);
+  const sig = String(req.query.sig || '');
+  if (!process.env.CRON_SECRET) return res.status(503).json({ error: 'label signing not configured' });
+  if (!Number.isFinite(exp) || exp < Math.floor(Date.now() / 1000)) return res.status(403).json({ error: 'link expired' });
+  const expected = labelSignature(id, exp);
+  const a = Buffer.from(sig), b = Buffer.from(expected);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(403).json({ error: 'bad signature' });
+  const row = db.prepare('SELECT label_data, label_mime FROM orders WHERE id = ?').get(id);
+  if (!row || !row.label_data) return res.status(404).json({ error: 'label not found' });
+  const buf = Buffer.from(row.label_data, 'base64');
+  const ext = (row.label_mime || 'application/pdf') === 'application/pdf' ? 'pdf' : 'png';
+  res.setHeader('Content-Type', row.label_mime || 'application/pdf');
+  res.setHeader('Content-Disposition', `inline; filename="etiqueta-pedido-${id}.${ext}"`);
+  res.setHeader('Cache-Control', 'private, no-store');
+  res.send(buf);
+});
+
+// Attach an externally-bought label to an order: find the Shippo transaction
+// by the order's tracking number and record its label_url (Order #1 was
+// bought in the Shippo dashboard, so the backend never saw the URL).
+app.post('/api/cron/orders/attach-shippo-label', async (req, res) => {
+  if (!cronAuthorized(req)) return res.status(401).json({ ok: false, error: 'unauthorized' });
+  try {
+    const id = Number((req.body || {}).orderId);
+    const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(id);
+    if (!order) return res.status(404).json({ ok: false, error: 'order not found' });
+    if (order.label_url) return res.json({ ok: true, already: true, label_url: order.label_url });
+    if (!order.tracking_number) return res.status(400).json({ ok: false, error: 'order has no tracking_number' });
+    if (!process.env.SHIPPO_TOKEN) return res.status(503).json({ ok: false, error: 'SHIPPO_TOKEN not configured' });
+    let found = null;
+    for (let page = 1; page <= 10 && !found; page++) {
+      let r, j;
+      try {
+        r = await fetch(`${SHIPPO_API}/transactions/?page=${page}`, { headers: shippoHeaders(), signal: AbortSignal.timeout(15000) });
+        j = await r.json().catch(() => ({}));
+      } catch (e) {
+        return res.status(502).json({ ok: false, error: 'shippo list failed', detail: e.message });
+      }
+      if (!r.ok) return res.status(502).json({ ok: false, error: 'shippo list failed', detail: JSON.stringify(j).slice(0, 200) });
+      const results = j.results || [];
+      found = results.find(t => t.tracking_number === order.tracking_number && t.label_url) || null;
+      if (!j.next || !results.length) break;
+    }
+    if (!found) return res.json({ ok: true, found: false });
+    db.prepare('UPDATE orders SET label_url = ? WHERE id = ?').run(found.label_url, id);
+    res.json({ ok: true, found: true, label_url: found.label_url });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+// Attach a ready-made label file (base64) to an order — used for labels
+// bought outside the backend when a print-ready 4x6 PDF was prepared from
+// the original (Order #1). The bytes live in orders.label_data and are
+// served only through the signed URL above.
+app.post('/api/cron/orders/attach-label-file', (req, res) => {
+  if (!cronAuthorized(req)) return res.status(401).json({ ok: false, error: 'unauthorized' });
+  const { orderId, mime, data_base64 } = req.body || {};
+  const id = Number(orderId);
+  const order = db.prepare('SELECT id FROM orders WHERE id = ?').get(id);
+  if (!order) return res.status(404).json({ ok: false, error: 'order not found' });
+  if (!['application/pdf', 'image/png', 'image/jpeg'].includes(mime)) return res.status(400).json({ ok: false, error: 'unsupported mime' });
+  const b64 = String(data_base64 || '');
+  if (!b64 || b64.length > 3500000) return res.status(400).json({ ok: false, error: 'bad data' });
+  const buf = Buffer.from(b64, 'base64');
+  if (buf.length < 100) return res.status(400).json({ ok: false, error: 'bad data' });
+  db.prepare('UPDATE orders SET label_data = ?, label_mime = ? WHERE id = ?').run(b64, mime, id);
+  res.json({ ok: true, orderId: id, bytes: buf.length, mime });
+});
+
+// === LABEL NORMALIZER BEGIN ===
+// Dependency-free PNG decode (8-bit, non-interlaced, color types 0/2/3/4/6)
+// on top of zlib — enough for Shippo/EasyPost label PNGs.
+function decodePng(buf) {
+  if (buf.length < 8 || buf.readUInt32BE(0) !== 0x89504e47) throw new Error('not a png');
+  let pos = 8, width = 0, height = 0, bitDepth = 0, colorType = 0, interlace = 0;
+  let palette = null;
+  const idat = [];
+  while (pos + 8 <= buf.length) {
+    const len = buf.readUInt32BE(pos);
+    const type = buf.toString('ascii', pos + 4, pos + 8);
+    const data = buf.subarray(pos + 8, pos + 8 + len);
+    if (type === 'IHDR') { width = data.readUInt32BE(0); height = data.readUInt32BE(4); bitDepth = data[8]; colorType = data[9]; interlace = data[12]; }
+    else if (type === 'PLTE') palette = data;
+    else if (type === 'IDAT') idat.push(data);
+    else if (type === 'IEND') break;
+    pos += 12 + len;
+  }
+  if (bitDepth !== 8 || interlace !== 0) throw new Error(`unsupported png (bitDepth ${bitDepth}, interlace ${interlace})`);
+  const bpp = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }[colorType];
+  if (!bpp) throw new Error('unsupported png color type ' + colorType);
+  if (colorType === 3 && !palette) throw new Error('palette png without PLTE');
+  const raw = zlib.inflateSync(Buffer.concat(idat));
+  const stride = width * bpp;
+  const px = Buffer.alloc(height * stride);
+  let p = 0;
+  for (let y = 0; y < height; y++) {
+    const filter = raw[p++];
+    const rowOff = y * stride, prevOff = (y - 1) * stride;
+    for (let i = 0; i < stride; i++) {
+      const x = raw[p++];
+      const a = i >= bpp ? px[rowOff + i - bpp] : 0;
+      const b = y > 0 ? px[prevOff + i] : 0;
+      const c = (i >= bpp && y > 0) ? px[prevOff + i - bpp] : 0;
+      let v;
+      switch (filter) {
+        case 0: v = x; break;
+        case 1: v = x + a; break;
+        case 2: v = x + b; break;
+        case 3: v = x + ((a + b) >> 1); break;
+        case 4: { const pa = Math.abs(b - c), pb = Math.abs(a - c), pc = Math.abs(a + b - 2 * c); v = x + (pa <= pb && pa <= pc ? a : (pb <= pc ? b : c)); break; }
+        default: throw new Error('bad png filter ' + filter);
+      }
+      px[rowOff + i] = v & 255;
+    }
+  }
+  const rgb = Buffer.alloc(width * height * 3);
+  for (let i = 0, n = width * height; i < n; i++) {
+    let r, g, bl;
+    if (colorType === 2) { r = px[i * 3]; g = px[i * 3 + 1]; bl = px[i * 3 + 2]; }
+    else if (colorType === 6) { const a = px[i * 4 + 3] / 255; r = px[i * 4] * a + 255 * (1 - a); g = px[i * 4 + 1] * a + 255 * (1 - a); bl = px[i * 4 + 2] * a + 255 * (1 - a); }
+    else if (colorType === 0) { r = g = bl = px[i]; }
+    else if (colorType === 4) { const a = px[i * 2 + 1] / 255; r = g = bl = px[i * 2] * a + 255 * (1 - a); }
+    else { const idx = px[i] * 3; r = palette[idx]; g = palette[idx + 1]; bl = palette[idx + 2]; }
+    rgb[i * 3] = r; rgb[i * 3 + 1] = g; rgb[i * 3 + 2] = bl;
+  }
+  return { width, height, rgb };
+}
+
+function cropLabelToContent(img, threshold = 235) {
+  const { width, height, rgb } = img;
+  let minX = width, minY = height, maxX = -1, maxY = -1;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 3;
+      if (rgb[i] < threshold || rgb[i + 1] < threshold || rgb[i + 2] < threshold) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < 0) throw new Error('blank label image');
+  const w = maxX - minX + 1, h = maxY - minY + 1;
+  const out = Buffer.alloc(w * h * 3);
+  for (let y = 0; y < h; y++) {
+    rgb.copy(out, y * w * 3, ((minY + y) * width + minX) * 3, ((minY + y) * width + minX + w) * 3);
+  }
+  return { width: w, height: h, rgb: out };
+}
+
+function rotateLabel90cw(img) {
+  const { width, height, rgb } = img;
+  const out = Buffer.alloc(width * height * 3);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const si = (y * width + x) * 3;
+      const dx = height - 1 - y, dy = x;
+      const di = (dy * height + dx) * 3;
+      out[di] = rgb[si]; out[di + 1] = rgb[si + 1]; out[di + 2] = rgb[si + 2];
+    }
+  }
+  return { width: height, height: width, rgb: out };
+}
+
+// Single-page PDF, MediaBox exactly 288x432pt (4x6in). The cropped label is
+// stretched to fill the page when its ratio is already ~2:3 (a real label);
+// otherwise it is fitted and centered so it is never distorted.
+function buildLabelPdf(img) {
+  const pageW = 288, pageH = 432;
+  const ratio = img.height / img.width, target = pageH / pageW;
+  let dw = pageW, dh = pageH, dx = 0, dy = 0;
+  if (Math.abs(ratio - target) / target > 0.02) {
+    const s = Math.min(pageW / img.width, pageH / img.height);
+    dw = Math.round(img.width * s * 100) / 100;
+    dh = Math.round(img.height * s * 100) / 100;
+    dx = Math.round((pageW - dw) * 50) / 100;
+    dy = Math.round((pageH - dh) * 50) / 100;
+  }
+  const imgData = zlib.deflateSync(img.rgb, { level: 6 });
+  const content = `q\n${dw} 0 0 ${dh} ${dx} ${dy} cm\n/Im1 Do\nQ\n`;
+  let buf = Buffer.from('%PDF-1.4\n', 'latin1');
+  const offsets = [0];
+  const push = (b) => { buf = Buffer.concat([buf, b]); };
+  const obj = (n, body) => {
+    offsets[n] = buf.length;
+    push(Buffer.from(`${n} 0 obj\n`, 'latin1'));
+    push(typeof body === 'string' ? Buffer.from(body, 'latin1') : body);
+    push(Buffer.from('\nendobj\n', 'latin1'));
+  };
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>`);
+  offsets[4] = buf.length;
+  push(Buffer.from(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${img.width} /Height ${img.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /Length ${imgData.length} >>\nstream\n`, 'latin1'));
+  push(imgData);
+  push(Buffer.from('\nendstream\nendobj\n', 'latin1'));
+  obj(5, `<< /Length ${Buffer.byteLength(content, 'latin1')} >>\nstream\n${content}endstream`);
+  const xrefAt = buf.length;
+  let xref = 'xref\n0 6\n0000000000 65535 f \n';
+  for (let n = 1; n <= 5; n++) xref += `${String(offsets[n]).padStart(10, '0')} 00000 n \n`;
+  push(Buffer.from(xref + `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefAt}\n%%EOF`, 'latin1'));
+  return buf;
+}
+
+function normalizeLabelImage(buf) {
+  let img = cropLabelToContent(decodePng(buf));
+  if (img.width > img.height) img = rotateLabel90cw(img); // page scans carry the label sideways
+  return buildLabelPdf(img);
+}
+// === LABEL NORMALIZER END ===
+
+// Fetch a freshly bought provider label image and store its normalized
+// print-ready 4x6 PDF. Never fatal: any failure leaves label_url as the
+// print source, exactly as before this feature existed.
+async function storeNormalizedPrintLabel(orderId, labelUrl) {
+  try {
+    if (!labelUrl) return false;
+    if (/\.pdf($|\?)/i.test(labelUrl)) return false; // provider already returned a PDF; nothing to normalize here
+    const r = await fetch(labelUrl, { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) return false;
+    const buf = Buffer.from(await r.arrayBuffer());
+    const pdf = normalizeLabelImage(buf);
+    db.prepare('UPDATE orders SET label_data = ?, label_mime = ? WHERE id = ?')
+      .run(pdf.toString('base64'), 'application/pdf', Number(orderId));
+    console.log(`Print label (normalized 4x6 PDF) stored for order ${orderId}`);
+    return true;
+  } catch (e) {
+    console.warn(`Print label normalize failed for order ${orderId}:`, e.message);
+    return false;
+  }
+}
+
 // Cron sweep for delivered orders (header x-cron-secret, same guard as the
 // other cron endpoints): checks tracking on shipped orders not yet marked
 // delivered; each delivery flips the status + sends the thank-you/review
@@ -3657,8 +3946,15 @@ app.post('/api/cron/delivery-check', async (req, res) => {
 
 app.get('/api/orders/recent', requireAdmin, (req, res) => {
   const rows = db.prepare(`SELECT id, email, items, amount_total, ship_to, tracking_number,
-    label_url, notified, status, fulfillment, shipped_notified, delivered_notified, created_at FROM orders ORDER BY id DESC LIMIT 50`).all();
-  res.json(rows);
+    label_url, (label_data IS NOT NULL AND label_data <> '') AS has_label_data,
+    notified, status, fulfillment, shipped_notified, delivered_notified, created_at FROM orders ORDER BY id DESC LIMIT 50`).all();
+  res.json(rows.map(r => ({
+    ...r,
+    has_label_data: undefined,
+    // What the admin «Imprimir etiqueta» button opens: the stored print-ready
+    // 4x6 PDF when there is one (signed, expiring path), else the provider URL.
+    label_print_url: labelPrintPath({ id: r.id, label_url: r.label_url, label_data: r.has_label_data ? '1' : null }),
+  })));
 });
 // ---------- Inventory (for the private admin panel to sync) ----------
 app.get('/api/inventory', requireAdmin, (req, res) => {
