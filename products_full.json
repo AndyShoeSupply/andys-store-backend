@@ -5063,35 +5063,6 @@
   "units_sold": 0
  },
  {
-  "id": "398412285448",
-  "title": "NOCTA x Nike Hot Step Air Terra Distant Regards Collection - Light... 11 Men or 12.5 Women",
-  "price": "$67.00",
-  "price_direct": 56.95,
-  "image": "https://i.ebayimg.com/images/g/ZxUAAeSwf55qrzfv/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398412285448",
-  "brand": "Nike",
-  "department": "Men",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/14AeVdf8m4HPeCp6qddZ63J",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "You can't go wrong with the NOCTA x Nike Hot Step Air Terra Distant Regards Collection - Light..., a unisex sneaker made to be worn on repeat. See the listing title for the exact size details. Ships brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 9
-  },
-  "size": "US 11",
-  "photos": [
-   "https://i.ebayimg.com/images/g/ZxUAAeSwf55qrzfv/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/9X4AAeSwt5dqrzf0/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/vzkAAeSw~dlqrzf3/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/SjMAAeSwKjZqrzf7/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/5CYAAeSw5nNqrzf~/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398419242487",
   "title": "Anthony Edwards x adidas Rivalry Low With Love 11 Men or 12 Women",
   "price": "$68.31",
@@ -8910,37 +8881,6 @@
   "units_sold": 0
  },
  {
-  "id": "920055500351",
-  "title": "Nike Court Vision Low Women 9 Women or 7.5 Men",
-  "price": "$59.00",
-  "price_direct": 50.15,
-  "image": "https://i.ebayimg.com/images/g/G6UAAeSw7odqvI7l/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920055500351",
-  "brand": "Nike",
-  "department": "Women",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/9B68wP2lAb6d2TH01PdZ80o",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Nike Court Vision Low is a clean, classic everyday sneaker. Size Women US 9 (also fits Men US 7.5). Brand new and comes with its box.",
-  "parcel_in": {
-   "l": 12.0,
-   "w": 10.0,
-   "h": 8.0
-  },
-  "size": "US 9",
-  "photos": [
-   "https://i.ebayimg.com/images/g/G6UAAeSw7odqvI7l/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/O6AAAeSwmwpqvI7i/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/LEQAAeSwED5qvI7q/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/Jt0AAeSw7PpqvI7t/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/MUMAAeSwA9VqvI7x/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/MlQAAeSw4dRqvI71/s-l1600.jpg"
-  ],
-  "units_sold": 0,
-  "added": "2026-10-19"
- },
- {
   "id": "920055571898",
   "title": "Nike Shox R4 Phantom Picante Red W 7 Women or 5.5Y",
   "price": "$74.00",
@@ -10998,36 +10938,6 @@
   "added": "2026-11-22",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/8x200jbWadelcuh4i5dZ82G"
- },
- {
-  "id": "920172341467",
-  "title": "Adidas VL Court 3.0 White Pure Ruby / Size: 5Y / Women US 6",
-  "price": "$33.12",
-  "price_direct": 28.15,
-  "image": "https://i.ebayimg.com/images/g/NTMAAeSwFaNrAynI/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920172341467",
-  "brand": "Adidas",
-  "department": "Kids",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/NTMAAeSwFaNrAynI/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/RroAAeSwXS9rAynG/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/2YgAAeSwUWBrAynP/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/wggAAeSwygdrAynR/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/TjQAAeSwm6ZrAynT/s-l1600.jpg"
-  ],
-  "weight_lbs": 2.0,
-  "weight_estimated": false,
-  "description": "The Adidas VL Court 3.0 in white with Pure Ruby accents, size 5Y (Women US 6). Classic court style with synthetic leather upper. Brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 12,
-   "h": 9
-  },
-  "size": "US 5Y",
-  "added": "2026-11-22",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/8x27sL6BQ8Y51PDcOBdZ82H"
  },
  {
   "id": "920172330430",
@@ -14144,5 +14054,151 @@
   ],
   "units_sold": 0,
   "added": "2026-12-17"
+ },
+ {
+  "id": "920270818443",
+  "title": "Crocs Baya Glitter Clog Pink Kids Junior US 5Y J5 New With Tags",
+  "price": "$23.53",
+  "price_direct": 20.0,
+  "image": "https://i.ebayimg.com/images/g/yNwAAeSw-VVrJdte/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920270818443",
+  "brand": "Crocs",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/eVqfZh9O24HP3XL4i5dZ91g",
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "Brand new with tags, no box. The Crocs Baya Glitter Clog in pink sparkles with every step, with the classic Baya ventilation holes and a pivoting heel strap for a secure fit. This pair is a US 5Y (J5), ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 5Y",
+  "photos": [
+   "https://i.ebayimg.com/images/g/yNwAAeSw-VVrJdte/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/4LAAAeSwHYhrJdt4/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/yz0AAeSwin9rJdt8/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/3JcAAeSwhHNrJduA/s-l1600.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2026-12-18"
+ },
+ {
+  "id": "920270871379",
+  "title": "Cat & Jack Girls Lug Sole Boots Cognac US 3Y Knit Cuff Buckle New With Tags",
+  "price": "$24.65",
+  "price_direct": 20.95,
+  "image": "https://i.ebayimg.com/images/g/8ZEAAeSwBqFrJd-L/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920270871379",
+  "brand": "Cat & Jack",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/8x29ATgcq3DLeCp8yldZ91h",
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "Brand new with tags, no box. The Cat & Jack Girls Lug Sole Boots in cognac pair a sturdy lug sole with a cozy knit cuff and buckle detail for an easy, pulled-together look. This pair is a US 3Y, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 3Y",
+  "photos": [
+   "https://i.ebayimg.com/images/g/8ZEAAeSwBqFrJd-L/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/29kAAeSw7RZrJd-M/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/9uQAAeSwpRtrJd-M/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/4wMAAeSwGbdrJd-M/s-l1600.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2026-12-18"
+ },
+ {
+  "id": "920270899312",
+  "title": "Cat & Jack Amaya Leopard Combat Boots Toddler US 5T Ribbon Laces New With Tags",
+  "price": "$20.17",
+  "price_direct": 17.14,
+  "image": "https://i.ebayimg.com/images/g/BSYAAeSwAMVrJeMe/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920270899312",
+  "brand": "Cat & Jack",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/8x26oH1hw6PXdyl5m9dZ91i",
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "Brand new with tags, no box. The Cat & Jack Amaya Leopard Combat Boots bring a bold leopard print, ribbon laces and a thick treaded sole made for little explorers. This pair is a Toddler US 5T, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 5T",
+  "photos": [
+   "https://i.ebayimg.com/images/g/BSYAAeSwAMVrJeMe/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/7p0AAeSwgX5rJeMf/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/8TcAAeSwVaprJeMe/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/CDUAAeSwhglrJeMe/s-l1600.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2026-12-18"
+ },
+ {
+  "id": "920270942777",
+  "title": "Art Class Shay Boots Tan Girls US 3Y Sherpa Beaded Laces New With Tags",
+  "price": "$24.65",
+  "price_direct": 20.95,
+  "image": "https://i.ebayimg.com/images/g/JmQAAeSw1X9rJein/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920270942777",
+  "brand": "Art Class",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/8x2cN5d0egqxbqd3e1dZ91j",
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "Brand new with tags, no box. The Art Class Shay Boots in tan come with a warm sherpa lining and playful beaded laces for cold-weather days with style. This pair is a US 3Y, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 3Y",
+  "photos": [
+   "https://i.ebayimg.com/images/g/JmQAAeSw1X9rJein/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/C28AAeSwrddrJein/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/I3UAAeSw1ZprJeio/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/C1oAAeSwgX5rJein/s-l1600.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2026-12-18"
+ },
+ {
+  "id": "920270995924",
+  "title": "Cat & Jack Bexley Western Boots Black White Girls US 3Y New With Tags",
+  "price": "$30.25",
+  "price_direct": 25.71,
+  "image": "https://i.ebayimg.com/images/g/JSUAAeSwczxrJe3Q/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920270995924",
+  "brand": "Cat & Jack",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/28E6oHbWafmt51P7uhdZ91k",
+  "weight_lbs": 1.8,
+  "weight_estimated": true,
+  "description": "Brand new with tags, no box. The Cat & Jack Bexley Western Boots in black and white bring classic cowboy style with easy pull-on wear for girls. This pair is a US 3Y, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 3Y",
+  "photos": [
+   "https://i.ebayimg.com/images/g/JSUAAeSwczxrJe3Q/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/P~wAAeSwvP1rJe3R/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/JjkAAeSwTv9rJe3Q/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/QYcAAeSweuhrJe3R/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/RBcAAeSw7qVrJe3R/s-l1600.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2026-12-18"
  }
 ]
