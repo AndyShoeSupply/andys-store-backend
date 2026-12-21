@@ -9071,36 +9071,6 @@
   "added": "2026-10-26"
  },
  {
-  "id": "920077708318",
-  "title": "Crocs x Dragon Ball Z Echo Clog – Vegeta Kids",
-  "price": "$49.00",
-  "price_direct": 41.65,
-  "image": "assets/catalog/398409083762-1.jpg",
-  "url": "https://www.ebay.com/itm/920077708318",
-  "brand": "Crocs",
-  "department": "Kids",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/cNi4gz0ds4HP1PD01PdZ80F",
-  "weight_lbs": 0.75,
-  "weight_estimated": false,
-  "description": "The Crocs x Dragon Ball Z Echo Clog – Vegeta Kids is a go-to kids' clog that goes with just about anything. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 21.0,
-   "w": 12.0,
-   "h": 4.0
-  },
-  "size": "US 12C",
-  "photos": [
-   "assets/catalog/398409083762-1.jpg",
-   "assets/catalog/398409083762-2.jpg",
-   "assets/catalog/398409083762-3.jpg",
-   "assets/catalog/398409083762-4.jpg",
-   "assets/catalog/398409083762-5.jpg"
-  ],
-  "units_sold": 0,
-  "added": "2026-10-26"
- },
- {
   "id": "920077738642",
   "title": "Adidas Campus 00s J Cream Semi Pink Spark US 5Y or 6 Women",
   "price": "$59.95",
@@ -12737,38 +12707,6 @@
   "added": "2026-12-05",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/fZudR92lA3DL0Lzg0NdZ90h"
- },
- {
-  "id": "920220123746",
-  "title": "Nike Dunk Low LX Phantom Dark Team Red Croc / Size: Women US 11.5 / Men US 10",
-  "price": "$65.00",
-  "price_direct": 55.25,
-  "image": "https://i.ebayimg.com/images/g/4OUAAeSwAxxrE4Vp/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920220123746",
-  "brand": "Nike",
-  "department": "Men",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/4OUAAeSwAxxrE4Vp/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/AGIAAeSwxQlrE4Vr/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/rPsAAeSwEqxrE4Vs/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/77MAAeSwtthrE4Vu/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/FiYAAeSwzHZrE4Vv/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/zCUAAeSw-~FrE4Vx/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/2pEAAeSw14NrE4Vz/s-l1600.jpg"
-  ],
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Nike Dunk Low LX in phantom and dark team red with a croc texture, size Men US 10 / Women US 11.5. Brand new without box: this pair ships in a bag without the original box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 10",
-  "added": "2026-12-05",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/3cIdR97FU1vDgKx01PdZ90k"
  },
  {
   "id": "920220180015",
