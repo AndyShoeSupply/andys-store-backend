@@ -166,39 +166,6 @@
   "units_sold": 0
  },
  {
-  "id": "398408970955",
-  "title": "PAW PATROL HIGH TOP Toddler US 9C 10C",
-  "price": "$28.00",
-  "price_direct": 23.8,
-  "image": "assets/catalog/398408970955-1.jpg",
-  "url": "https://www.ebay.com/itm/398408970955",
-  "brand": "Other",
-  "department": "Infant",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/9B600j3pE3DL0Lzg0NdZ708",
-  "variants": [
-   {
-    "size": "9",
-    "qty": 1,
-    "payment_url": "https://buy.stripe.com/7sYcN5gcqcahfGt3e1dZ72p"
-   }
-  ],
-  "weight_lbs": 0.625,
-  "weight_estimated": false,
-  "description": "The PAW PATROL HIGH TOP is a go-to toddler sneaker that goes with just about anything. Select your size from the options — each size has its own Buy Now button. Brand new and comes with its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 6
-  },
-  "size": "US 9C",
-  "photos": [
-   "assets/catalog/398408970955-1.jpg",
-   "assets/catalog/398408970955-2.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398408862793",
   "title": "Converse Chuck Taylor All Star 2V Low – Toddler",
   "price": "$28.00",
@@ -8601,36 +8568,6 @@
   "units_sold": 0
  },
  {
-  "id": "920043473199",
-  "title": "Bearpaw Retro Shorty Black Black/ Size: Women US 10",
-  "price": "$59.16",
-  "price_direct": 50.29,
-  "image": "https://i.ebayimg.com/images/g/SDgAAeSwsDBq0XOh/s-l1600.webp",
-  "url": "https://www.ebay.com/itm/920043473199",
-  "brand": "Bearpaw",
-  "department": "Women",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/SDgAAeSwsDBq0XOh/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/SJAAAeSwj1lq0XOj/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/SPkAAeSwredq0XOl/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/Q5IAAeSwoJtq0XOo/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/uhIAAeSw1qxq0XOr/s-l1600.webp"
-  ],
-  "payment_url": "https://buy.stripe.com/dRm8wPf8meipcuh15TdZ80a",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Bearpaw Retro Shorty in Black/Black - a cozy suede mini boot with plush wool-blend lining. Size Women US 10. Brand new, never worn.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 10",
-  "added": "2026-10-15",
-  "units_sold": 0
- },
- {
   "id": "920043456267",
   "title": "Puma Thunder Desert Bright White Gray Violet/ Size: Men US 7.5 / Women US 8.5",
   "price": "$74.14",
@@ -14431,34 +14368,6 @@
   ],
   "units_sold": 0,
   "added": "2026-12-19"
- },
- {
-  "id": "920276915293",
-  "title": "Crocs Baya Clog Strawberry Print Pink Kids US J5",
-  "price": "$24.65",
-  "price_direct": 20.95,
-  "image": "https://i.ebayimg.com/images/g/KlcAAeSw5p9rJfXE/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920276915293",
-  "brand": "Crocs",
-  "department": "Kids",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/00w9AT2lA4HPbqd01PdZ91D",
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
-  "description": "Brand new with tags, no box. The Crocs Baya Clog in a pink strawberry print brings the classic Baya ventilation holes and a pivoting heel strap for a secure fit. This pair is a kids US J5, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 5Y",
-  "photos": [
-   "https://i.ebayimg.com/images/g/KlcAAeSw5p9rJfXE/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/yVMAAeSwNPNrJfXe/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/IZcAAeSw4yVrJfXp/s-l1600.jpg"
-  ],
-  "units_sold": 0,
-  "added": "2026-12-20"
  },
  {
   "id": "920277510938",
