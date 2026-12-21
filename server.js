@@ -4320,6 +4320,52 @@ app.post('/api/cron/sales-ingest', (req, res) => {
   const total = db.prepare('SELECT COUNT(*) n FROM sales_ledger').get().n;
   res.json({ ok: true, upserted: n, total });
 });
+// ===== CUENTAS: foto de saldos en apps (Maria 2026-12-21) =====
+// Snapshot del dinero dentro de cada plataforma (disponible / pendiente /
+// total), leido en vivo de cada app y subido por push_balances.py. Se guarda
+// como blob JSON en settings (key 'app_balances'), igual que el resto del
+// estado respaldado a R2. El ingest REEMPLAZA la foto completa: repetir el
+// mismo push deja el mismo estado (idempotente).
+app.post('/api/cron/balances-ingest', (req, res) => {
+  if (!cronAuthorized(req)) {
+    const secret = process.env.CRON_SECRET;
+    if (!secret) return res.status(503).json({ ok: false, error: 'CRON_SECRET not configured' });
+    return res.status(401).json({ ok: false, error: 'unauthorized' });
+  }
+  const b = req.body || {};
+  const appsIn = Array.isArray(b.apps) ? b.apps : [];
+  const num = (v) => { const n = Number(v); return isFinite(n) ? Math.round(n * 100) / 100 : null; };
+  const apps = [];
+  for (const a of appsIn) {
+    if (!a || !a.plataforma) continue;
+    const disponible = num(a.disponible), pendiente = num(a.pendiente);
+    let total = num(a.total);
+    if (total === null && (disponible !== null || pendiente !== null)) total = Math.round(((disponible || 0) + (pendiente || 0)) * 100) / 100;
+    apps.push({ plataforma: String(a.plataforma).slice(0, 60), disponible, pendiente, total });
+  }
+  const sum = (k) => Math.round(apps.reduce((acc, a) => acc + (a[k] || 0), 0) * 100) / 100;
+  const totalsIn = (b.totals && typeof b.totals === 'object') ? b.totals : {};
+  const snap = {
+    captured_at: b.captured_at ? String(b.captured_at).slice(0, 40) : null,
+    captured_label: b.captured_label ? String(b.captured_label).slice(0, 120) : null,
+    apps,
+    totals: {
+      disponible: num(totalsIn.disponible) !== null ? num(totalsIn.disponible) : sum('disponible'),
+      pendiente: num(totalsIn.pendiente) !== null ? num(totalsIn.pendiente) : sum('pendiente'),
+      total: num(totalsIn.total) !== null ? num(totalsIn.total) : sum('total')
+    },
+    updated_at: new Date().toISOString()
+  };
+  db.prepare(`INSERT INTO settings (key, value) VALUES ('app_balances', ?)
+    ON CONFLICT(key) DO UPDATE SET value = excluded.value`).run(JSON.stringify(snap));
+  res.json({ ok: true, apps: apps.length, captured_at: snap.captured_at, totals: snap.totals });
+});
+app.get('/api/admin/balances', requireAdmin, (req, res) => {
+  const row = db.prepare("SELECT value FROM settings WHERE key = 'app_balances'").get();
+  if (!row || !row.value) return res.json({ captured_at: null, captured_label: null, apps: [], totals: null });
+  try { return res.json(JSON.parse(row.value)); }
+  catch (e) { return res.json({ captured_at: null, captured_label: null, apps: [], totals: null }); }
+});
 // Backfill for an order whose row was lost (Order #1, 2026-12-17: inserted and
 // notified, then lost around the 00:13 redeploy). Cron-secret guarded like
 // sales-ingest; INSERT OR IGNORE by stripe_session, never overwrites a row.
