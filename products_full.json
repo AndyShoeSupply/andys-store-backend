@@ -9784,36 +9784,6 @@
   "units_sold": 0
  },
  {
-  "id": "920115872920",
-  "title": "New Balance 530 Black Flat Taupe / Size: Men US 8 / Women US 9.5",
-  "price": "$74.22",
-  "price_direct": 63.09,
-  "image": "https://i.ebayimg.com/images/g/EFkAAeSwQp5q71sZ/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920115872920",
-  "brand": "New Balance",
-  "department": "Women",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/EFkAAeSwQp5q71sZ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/BbAAAeSwcPtq71sg/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/9CMAAeSwfGRq71se/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/2n0AAeSwZwBq71sk/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/EC4AAeSw585q71ss/s-l1600.jpg"
-  ],
-  "payment_url": "https://buy.stripe.com/cNi7sL9O2del1PD3e1dZ81S",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The New Balance 530 Black Flat Taupe brings classic New Balance style to your everyday lineup. See the listing title for the exact size details. Brand new and comes with its box.",
-  "parcel_in": {
-   "l": 14,
-   "w": 12,
-   "h": 9
-  },
-  "size": "US 9.5",
-  "added": "2026-11-07",
-  "units_sold": 0
- },
- {
   "id": "920115891919",
   "title": "Avia Storm Men's Running Shoes Blue Black Green / Size: Men US 12",
   "price": "$28.00",
