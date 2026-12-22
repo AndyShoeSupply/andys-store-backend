@@ -1958,35 +1958,6 @@
   "units_sold": 0
  },
  {
-  "id": "398422722635",
-  "title": "Nike Jr. Mercurial Superfly 10 Academy Kylian Mbappé TF",
-  "price": "$44.00",
-  "price_direct": 37.4,
-  "image": "https://i.ebayimg.com/images/g/1dwAAeSwshlqs0UD/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398422722635",
-  "brand": "Nike",
-  "department": "Kids",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/14A5kD7FUcah3XLeWJdZ63f",
-  "weight_lbs": 2.0,
-  "weight_estimated": false,
-  "description": "The Nike Jr. Mercurial Superfly 10 Academy Kylian Mbappé TF is a go-to kids' sneaker that goes with just about anything. See the listing title for the exact size details. Brand new and comes with its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 5.5Y",
-  "photos": [
-   "https://i.ebayimg.com/images/g/1dwAAeSwshlqs0UD/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/1oEAAeSwz8dqs0UG/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/BdgAAeSwCFNqs0UJ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/2wEAAeSw21hqs0UM/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/~LQAAeSwzVBqs0UO/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398449182890",
   "title": "Size 7 (GS) - Nike Court Borough 2 Mid Black Game Royal",
   "price": "$45.00",
