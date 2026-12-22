@@ -14508,5 +14508,34 @@
   ],
   "units_sold": 0,
   "added": "2026-12-22"
+ },
+ {
+  "id": "920283328123",
+  "title": "New Balance Arishi Hook & Loop Kids Grey Cosmic Jade Wide Sneakers Size 2C",
+  "price": 29.0,
+  "price_direct": 24.65,
+  "image": "https://i.ebayimg.com/images/g/74YAAeSwqchqte48/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920283328123",
+  "brand": "New Balance",
+  "department": "Infant",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/dRmfZhaS6cahdyl8yldZ91V",
+  "weight_lbs": 1.0,
+  "weight_estimated": true,
+  "description": "Brand new with box. The New Balance Fresh Foam Arishi Hook & Loop in grey and Cosmic Jade is a wide toddler sneaker with an easy hook & loop strap and plush Fresh Foam cushioning. This pair is a US 2, ready to wear straight out of the box. Open to offers — send me your best offer!",
+  "parcel_in": {
+   "l": 12,
+   "w": 6,
+   "h": 4
+  },
+  "size": "US 2",
+  "photos": [
+   "https://i.ebayimg.com/images/g/74YAAeSwqchqte48/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/x-wAAeSw~UZqte4x/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/6lQAAeSwZ-Rqte44/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/8KQAAeSw3cFqte5Q/s-l1600.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2026-12-22"
  }
 ]
