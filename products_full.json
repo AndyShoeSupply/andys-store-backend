@@ -9256,42 +9256,6 @@
   "units_sold": 0
  },
  {
-  "id": "398371561923",
-  "title": "Nike Air Force 1 '07 White Midnight Navy",
-  "price": "$89.00",
-  "price_direct": 75.65,
-  "image": "https://i.ebayimg.com/images/g/E08AAeSwZs9qn3So/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398371561923",
-  "brand": "Nike",
-  "department": "Men",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/dRm28r1hw2zH65T15TdZ71K",
-  "variants": [
-   {
-    "size": "10",
-    "qty": 1,
-    "payment_url": "https://buy.stripe.com/dRm28r1hw2zH65T15TdZ71K"
-   }
-  ],
-  "weight_lbs": 4.0,
-  "weight_estimated": false,
-  "description": "You can't go wrong with the Nike Air Force 1 '07 White Midnight Navy, a unisex sneaker made to be worn on repeat. Select your size from the options — each size has its own Buy Now button. Ships brand new in its box.",
-  "parcel_in": {
-   "l": 14,
-   "w": 12,
-   "h": 9
-  },
-  "size": "US 10",
-  "photos": [
-   "https://i.ebayimg.com/images/g/E08AAeSwZs9qn3So/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/hIcAAeSwzQhqn3UR/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/q8QAAeSwo-5qn3Uw/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/a7UAAeSwlr9qn3ZT/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/sJQAAeSwL2lqn3Zi/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "920102881654",
   "title": "Adidas Break Start Bold Black White Gum/ Size: Women US 9.5 / Men US 8.5",
   "price": "$45.21",
@@ -13978,35 +13942,6 @@
   "photos": [
    "https://i.ebayimg.com/images/g/ZfcAAeSwBkRrJgT-/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/aBIAAeSwGvRrJgUu/s-l1600.jpg"
-  ],
-  "units_sold": 0,
-  "added": "2026-12-19"
- },
- {
-  "id": "920271280160",
-  "title": "S Sport by Skechers Spencer Sneakers Black Boys 4 New With Tags",
-  "price": "$27.24",
-  "price_direct": 23.15,
-  "image": "https://i.ebayimg.com/images/g/lREAAeSw9d9rJgwX/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920271280160",
-  "brand": "S Sport by Skechers",
-  "department": "Kids",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/eVq00jbWa6PXbqd6qddZ91r",
-  "weight_lbs": 1.8,
-  "weight_estimated": true,
-  "description": "Brand new with tags, no box. The S Sport by Skechers Spencer Sneakers in black are lightweight everyday sneakers made for school and play. This pair is a boys US 4, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 4",
-  "photos": [
-   "https://i.ebayimg.com/images/g/lREAAeSw9d9rJgwX/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/gtwAAeSwtg5rJgwX/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/g9oAAeSw9oxrJgwX/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/gmAAAeSwtuVrJgwX/s-l1600.jpg"
   ],
   "units_sold": 0,
   "added": "2026-12-19"
