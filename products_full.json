@@ -1869,36 +1869,6 @@
   "units_sold": 0
  },
  {
-  "id": "920006016562",
-  "title": "adidas Gazelle Bold Men: US 7 / EU 40 - Women: US 8",
-  "price": "$41.00",
-  "price_direct": 34.85,
-  "image": "https://i.ebayimg.com/images/g/sUsAAeSwxE9qwdPJ/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920006016562",
-  "brand": "Adidas",
-  "department": "Women",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/6oU3cve4i7U11PDdSFdZ60u",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "Meet the adidas Gazelle Bold — a women's sneaker with a clean, standout look. Listed here in size US 7 / EU 40 - women's US 8. New with box, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 8",
-  "photos": [
-   "https://i.ebayimg.com/images/g/sUsAAeSwxE9qwdPJ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/pfoAAeSwBWFqwdPG/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/Mh8AAeSwWsdqwdO9/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/dzUAAeSwGcxqwdO7/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/2a0AAeSw2t1qwdO5/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/daEAAeSw1tRqwdO~/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398438956188",
   "title": "New Balance 990v6  Size 4C",
   "price": "$42.00",
@@ -14090,7 +14060,7 @@
  },
  {
   "id": "920279814724",
-  "title": "CLEARANCE Cat & Jack Lindsey Eyelet Platform Espadrille Sandals White Girls US13",
+  "title": "Cat & Jack Lindsey Eyelet Platform Espadrille Sandals White Girls US13",
   "price": "$10.91",
   "price_direct": 9.27,
   "image": "https://i.ebayimg.com/images/g/lOwAAeSw5GlrKWdK/s-l1600.jpg",
@@ -14119,7 +14089,7 @@
  },
  {
   "id": "920279804444",
-  "title": "CLEARANCE Cat & Jack Lindsey Eyelet Platform Espadrille Sandals White Girls US 6",
+  "title": "Cat & Jack Lindsey Eyelet Platform Espadrille Sandals White Girls US 6",
   "price": "$10.91",
   "price_direct": 9.27,
   "image": "https://i.ebayimg.com/images/g/lOwAAeSw5GlrKWdK/s-l1600.jpg",
@@ -14148,7 +14118,7 @@
  },
  {
   "id": "920279797444",
-  "title": "CLEARANCE Cat & Jack Lindsey Eyelet Platform Espadrille Sandals White Girls US 4",
+  "title": "Cat & Jack Lindsey Eyelet Platform Espadrille Sandals White Girls US 4",
   "price": "$10.91",
   "price_direct": 9.27,
   "image": "https://i.ebayimg.com/images/g/lOwAAeSw5GlrKWdK/s-l1600.jpg",
@@ -14177,7 +14147,7 @@
  },
  {
   "id": "920279784333",
-  "title": "CLEARANCE Cat & Jack Lindsey Eyelet Platform Espadrille Sandals White Girls US 3",
+  "title": "Cat & Jack Lindsey Eyelet Platform Espadrille Sandals White Girls US 3",
   "price": "$10.91",
   "price_direct": 9.27,
   "image": "https://i.ebayimg.com/images/g/lOwAAeSw5GlrKWdK/s-l1600.jpg",
@@ -14206,7 +14176,7 @@
  },
  {
   "id": "920279773528",
-  "title": "CLEARANCE Cat & Jack Lindsey Eyelet Platform Espadrille Sandals White Girls US 2",
+  "title": "Cat & Jack Lindsey Eyelet Platform Espadrille Sandals White Girls US 2",
   "price": "$10.91",
   "price_direct": 9.27,
   "image": "https://i.ebayimg.com/images/g/lOwAAeSw5GlrKWdK/s-l1600.jpg",
@@ -14235,7 +14205,7 @@
  },
  {
   "id": "920279762844",
-  "title": "CLEARANCE Cat & Jack Lindsey Eyelet Platform Espadrille Sandals White Girls US 1",
+  "title": "Cat & Jack Lindsey Eyelet Platform Espadrille Sandals White Girls US 1",
   "price": "$10.91",
   "price_direct": 9.27,
   "image": "https://i.ebayimg.com/images/g/lOwAAeSw5GlrKWdK/s-l1600.jpg",
