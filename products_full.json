@@ -327,34 +327,6 @@
   "units_sold": 0
  },
  {
-  "id": "398429715191",
-  "title": "New Balance Arishi Hook & Loop Kids Grey Cosmic Jade Wide Sneakers",
-  "price": "$29.00",
-  "price_direct": 24.65,
-  "image": "https://i.ebayimg.com/images/g/74YAAeSwqchqte48/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398429715191",
-  "brand": "New Balance",
-  "department": "Kids",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/7sY3cvd0eb6dgKx4i5dZ62V",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "You can't go wrong with the New Balance Arishi Hook & Loop Kids Grey Cosmic Jade Wide Sneakers, a kids' sneaker made to be worn on repeat. See the listing title for the exact size details. Brand new and comes with its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 6,
-   "h": 4
-  },
-  "size": "US 3",
-  "photos": [
-   "https://i.ebayimg.com/images/g/74YAAeSwqchqte48/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/x-wAAeSw~UZqte4x/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/6lQAAeSwZ-Rqte44/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/8KQAAeSw3cFqte5Q/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398429682790",
   "title": "Vans New Authentic Classic Big kids Sneakers  Canvas Shoes Unisex Size 5.5 Black",
   "price": "$29.00",
@@ -14122,5 +14094,37 @@
   ],
   "units_sold": 0,
   "added": "2026-12-23"
+ },
+ {
+  "id": "920287841373",
+  "title": "Nike Air Force 1 '07 Sneakers Men US 8.5 Women US 10 (26.5 cm)",
+  "price": 64.23,
+  "price_direct": 54.6,
+  "image": "https://i.ebayimg.com/images/g/4WIAAeSwKLRrLKT~/s-l1600.jpg",
+  "url": "https://www.ebay.com/itm/920287841373",
+  "brand": "Nike",
+  "department": "Men",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/fZu8wPbWafmt2THdSFdZ91X",
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "Brand new with box. The Nike Air Force 1 '07, the classic court icon with a leather upper and Air cushioning, sized Men US 8.5 (Women US 10, 26.5 cm). A clean everyday staple that goes with everything. Open to offers \u2014 send me your best offer!",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 8.5",
+  "photos": [
+   "https://i.ebayimg.com/images/g/4WIAAeSwKLRrLKT~/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/4MUAAeSwl4VrLKUE/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/AjEAAeSw2VBrLKUG/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/A2UAAeSw6eprLKUI/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ApYAAeSwaSJrLKUJ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/4sQAAeSwyD1rLKUL/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/4jkAAeSwBK1rLKUN/s-l1600.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2026-12-24"
  }
 ]
