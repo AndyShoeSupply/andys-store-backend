@@ -5078,35 +5078,6 @@
   "units_sold": 1
  },
  {
-  "id": "398402598853",
-  "title": "Under Armour HOVR Infinite Pro 2 Black Anthracite White",
-  "price": "$69.34",
-  "price_direct": 58.94,
-  "image": "https://i.ebayimg.com/images/g/vRIAAeSwOZRqq1Xi/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398402598853",
-  "brand": "Under Armour",
-  "department": "Unisex",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/fZu28rbWagqxeCp01PdZ70v",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Under Armour HOVR Infinite Pro 2 Black Anthracite White is a go-to men's sneaker that goes with just about anything. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 14,
-   "w": 12,
-   "h": 9
-  },
-  "size": "US 9.5",
-  "photos": [
-   "https://i.ebayimg.com/images/g/vRIAAeSwOZRqq1Xi/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/GX4AAeSwA8Fqq1Xr/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/OiIAAeSwquFqq1Xm/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/7vMAAeSwcGZqq1X3/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/hOkAAeSwXS5qq1X9/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398412747770",
   "title": "Adidas Samba XLG J",
   "price": "$69.95",
