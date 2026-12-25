@@ -31,52 +31,6 @@
   "units_sold": 0
  },
  {
-  "id": "398408950883",
-  "title": "Minnie Mouse “Minie High Top” – Toddler",
-  "price": "$26.00",
-  "price_direct": 22.1,
-  "image": "assets/catalog/398408950883-1.jpg",
-  "url": "https://www.ebay.com/itm/398408950883",
-  "brand": "Other",
-  "department": "Kids",
-  "qty": 4,
-  "payment_url": "https://buy.stripe.com/3cIbJ15xM7U1fGtcOBdZ709",
-  "weight_lbs": 0.75,
-  "weight_estimated": false,
-  "description": "The Minnie Mouse “Minie High Top” – Toddler is a go-to kids' sneaker that goes with just about anything. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 4
-  },
-  "size": "US 9",
-  "variants": [
-   {
-    "size": "8",
-    "qty": 1,
-    "payment_url": "https://buy.stripe.com/bJe7sLe4i4HPcuh3e1dZ73e"
-   },
-   {
-    "size": "9",
-    "qty": 1,
-    "payment_url": "https://buy.stripe.com/dRmfZh0dsgqx1PD29XdZ73f"
-   },
-   {
-    "size": "10",
-    "qty": 2,
-    "payment_url": "https://buy.stripe.com/14AfZh6BQfmt65T29XdZ73g"
-   }
-  ],
-  "photos": [
-   "assets/catalog/398408950883-1.jpg",
-   "assets/catalog/398408950883-2.jpg",
-   "assets/catalog/398408950883-3.jpg",
-   "assets/catalog/398408950883-4.jpg",
-   "assets/catalog/398408950883-5.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "920008954662",
   "title": "Reebok Rush Runner 5 SYN Kids Black White Running Sneakers Size 1 US",
   "price": "$27.00",
@@ -14034,6 +13988,90 @@
   },
   "size": "US 5",
   "added": "2026-12-24",
+  "units_sold": 0
+ },
+ {
+  "id": "920290470040",
+  "title": "Minnie Mouse High Top Toddler Shoes Pink US 8C",
+  "price": "$26.00",
+  "price_direct": 22.1,
+  "image": "assets/catalog/920290470040-1.jpg",
+  "url": "https://www.ebay.com/itm/920290470040",
+  "brand": "Other",
+  "department": "Kids",
+  "qty": 1,
+  "weight_lbs": 0.75,
+  "weight_estimated": false,
+  "description": "The Minnie Mouse High Top Toddler Shoes in Pink, size US 8C. Brand new with box, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 4
+  },
+  "size": "US 8C",
+  "photos": [
+   "assets/catalog/920290470040-1.jpg",
+   "assets/catalog/920290470040-2.jpg",
+   "assets/catalog/920290470040-3.jpg",
+   "assets/catalog/920290470040-4.jpg",
+   "assets/catalog/920290470040-5.jpg"
+  ],
+  "units_sold": 0
+ },
+ {
+  "id": "920290470703",
+  "title": "Minnie Mouse High Top Toddler Shoes Pink US 9C",
+  "price": "$26.00",
+  "price_direct": 22.1,
+  "image": "assets/catalog/920290470703-1.jpg",
+  "url": "https://www.ebay.com/itm/920290470703",
+  "brand": "Other",
+  "department": "Kids",
+  "qty": 1,
+  "weight_lbs": 0.75,
+  "weight_estimated": false,
+  "description": "The Minnie Mouse High Top Toddler Shoes in Pink, size US 9C. Brand new with box, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 4
+  },
+  "size": "US 9C",
+  "photos": [
+   "assets/catalog/920290470703-1.jpg",
+   "assets/catalog/920290470703-2.jpg",
+   "assets/catalog/920290470703-3.jpg",
+   "assets/catalog/920290470703-4.jpg",
+   "assets/catalog/920290470703-5.jpg"
+  ],
+  "units_sold": 0
+ },
+ {
+  "id": "920290471299",
+  "title": "Minnie Mouse High Top Toddler Shoes Pink US 10C",
+  "price": "$26.00",
+  "price_direct": 22.1,
+  "image": "assets/catalog/920290471299-1.jpg",
+  "url": "https://www.ebay.com/itm/920290471299",
+  "brand": "Other",
+  "department": "Kids",
+  "qty": 2,
+  "weight_lbs": 0.75,
+  "weight_estimated": false,
+  "description": "The Minnie Mouse High Top Toddler Shoes in Pink, size US 10C. Brand new with box, ready to wear straight out of the package.",
+  "parcel_in": {
+   "l": 12,
+   "w": 8,
+   "h": 4
+  },
+  "size": "US 10C",
+  "photos": [
+   "assets/catalog/920290471299-1.jpg",
+   "assets/catalog/920290471299-2.jpg",
+   "assets/catalog/920290471299-3.jpg",
+   "assets/catalog/920290471299-4.jpg",
+   "assets/catalog/920290471299-5.jpg"
+  ],
   "units_sold": 0
  }
 ]
