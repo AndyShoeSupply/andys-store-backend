@@ -13988,7 +13988,8 @@
   },
   "size": "US 5",
   "added": "2026-12-24",
-  "units_sold": 0
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/9B68wP2lA2zH1PDeWJdZ91Y"
  },
  {
   "id": "920290470040",
@@ -14016,7 +14017,8 @@
    "assets/catalog/920290470040-4.jpg",
    "assets/catalog/920290470040-5.jpg"
   ],
-  "units_sold": 0
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/4gMbJ1gcq2zHeCp5m9dZ91Z"
  },
  {
   "id": "920290470703",
@@ -14044,7 +14046,8 @@
    "assets/catalog/920290470703-4.jpg",
    "assets/catalog/920290470703-5.jpg"
   ],
-  "units_sold": 0
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/9B6aEX7FU6PXam94i5dZ920"
  },
  {
   "id": "920290471299",
@@ -14072,6 +14075,7 @@
    "assets/catalog/920290471299-4.jpg",
    "assets/catalog/920290471299-5.jpg"
   ],
-  "units_sold": 0
+  "units_sold": 0,
+  "payment_url": "https://buy.stripe.com/9B65kDaS63DL1PDbKxdZ921"
  }
 ]
