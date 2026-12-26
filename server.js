@@ -4366,6 +4366,43 @@ app.get('/api/admin/balances', requireAdmin, (req, res) => {
   try { return res.json(JSON.parse(row.value)); }
   catch (e) { return res.json({ captured_at: null, captured_label: null, apps: [], totals: null }); }
 });
+// Pricing settings (Maria 2026-12-25): % por app (sobre el precio vivo de eBay)
+// y ajuste % por marca, editables desde el panel /cuentas (pestaña Precios).
+// Se guardan como blob JSON en settings (key 'pricing_settings'); las corridas
+// de publicación/sincronización los leen por /api/cron/pricing-settings.
+function readPricingSettings() {
+  const row = db.prepare("SELECT value FROM settings WHERE key = 'pricing_settings'").get();
+  if (!row || !row.value) return { apps: null, brands: null, updated_at: null };
+  try { return JSON.parse(row.value); }
+  catch (e) { return { apps: null, brands: null, updated_at: null }; }
+}
+app.get('/api/admin/pricing-settings', requireAdmin, (req, res) => {
+  return res.json(readPricingSettings());
+});
+app.post('/api/admin/pricing-settings', requireAdmin, (req, res) => {
+  const b = req.body || {};
+  const clean = (o) => {
+    const out = {};
+    if (o && typeof o === 'object') {
+      for (const k of Object.keys(o).slice(0, 80)) {
+        const v = Number(o[k]);
+        if (isFinite(v) && v >= -90 && v <= 300) out[String(k).slice(0, 60)] = Math.round(v * 100) / 100;
+      }
+    }
+    return out;
+  };
+  const snap = { apps: clean(b.apps), brands: clean(b.brands), updated_at: new Date().toISOString() };
+  db.prepare(`INSERT INTO settings (key, value) VALUES ('pricing_settings', ?)
+    ON CONFLICT(key) DO UPDATE SET value = excluded.value`).run(JSON.stringify(snap));
+  res.json({ ok: true, updated_at: snap.updated_at });
+});
+app.get('/api/cron/pricing-settings', (req, res) => {
+  const secret = process.env.CRON_SECRET;
+  if (!secret) return res.status(503).json({ ok: false, error: 'CRON_SECRET not configured' });
+  const a = Buffer.from(req.get('x-cron-secret') || ''), b = Buffer.from(secret);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(401).json({ ok: false, error: 'unauthorized' });
+  return res.json(readPricingSettings());
+});
 // Backfill for an order whose row was lost (Order #1, 2026-12-17: inserted and
 // notified, then lost around the 00:13 redeploy). Cron-secret guarded like
 // sales-ingest; INSERT OR IGNORE by stripe_session, never overwrites a row.
