@@ -13809,63 +13809,6 @@
   "payment_url": "https://buy.stripe.com/9B65kDaS63DL1PDbKxdZ921"
  },
  {
-  "id": "920298306877",
-  "title": "Crocs Classic Floral Cut Out Clog White Women US 9 Men US 7 New",
-  "price": "$30.25",
-  "price_direct": 25.71,
-  "image": "assets/catalog/920298306877-1.jpg",
-  "photos": [
-   "assets/catalog/920298306877-1.jpg",
-   "assets/catalog/920298306877-2.jpg",
-   "assets/catalog/920298306877-3.jpg",
-   "assets/catalog/920298306877-4.jpg",
-   "assets/catalog/920298306877-5.jpg"
-  ],
-  "url": "https://www.ebay.com/itm/920298306877",
-  "brand": "Crocs",
-  "department": "Women",
-  "qty": 1,
-  "size": "US 9",
-  "payment_url": "https://buy.stripe.com/bJe4gzd0ecah9i59CpdZ923",
-  "description": "The Crocs Classic Floral Cut Out Clog in white, women US 9 (men US 7). Brand new without box.",
-  "weight_lbs": 1.0,
-  "weight_estimated": true,
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 4
-  },
-  "added": "2026-12-27"
- },
- {
-  "id": "920298309934",
-  "title": "Crocs Classic Clog Disney Stitch Toddler US 5C Blue New",
-  "price": "$28.01",
-  "price_direct": 23.81,
-  "image": "assets/catalog/920298309934-1.jpg",
-  "photos": [
-   "assets/catalog/920298309934-1.jpg",
-   "assets/catalog/920298309934-2.jpg",
-   "assets/catalog/920298309934-3.jpg",
-   "assets/catalog/920298309934-4.jpg"
-  ],
-  "url": "https://www.ebay.com/itm/920298309934",
-  "brand": "Crocs",
-  "department": "Kids",
-  "qty": 1,
-  "size": "US 5C",
-  "payment_url": "https://buy.stripe.com/6oUaEXgcq5LT2TH29XdZ924",
-  "description": "The Crocs Classic Clog Disney Stitch edition in blue, toddler US 5C. Brand new without box.",
-  "weight_lbs": 1.0,
-  "weight_estimated": true,
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 4
-  },
-  "added": "2026-12-27"
- },
- {
   "id": "920298290438",
   "title": "Adidas Grand Court 00s Toddler Clear Pink / Size: Toddler US 8C",
   "price": "$27.61",
