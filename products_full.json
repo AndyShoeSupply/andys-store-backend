@@ -1426,35 +1426,6 @@
   "units_sold": 0
  },
  {
-  "id": "398432728982",
-  "title": "Adidas Samba OG C",
-  "price": "$39.00",
-  "price_direct": 33.15,
-  "image": "https://i.ebayimg.com/images/g/yGgAAeSwuqxqr2dr/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398432728982",
-  "brand": "Adidas",
-  "department": "Infant",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/9B6cN58JYfmt51PbKxdZ62G",
-  "weight_lbs": 2.0,
-  "weight_estimated": false,
-  "description": "The Adidas Samba OG C brings classic Adidas style to your everyday lineup. See the listing title for the exact size details. New with box, ready to wear straight out of the package.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 2C",
-  "photos": [
-   "https://i.ebayimg.com/images/g/yGgAAeSwuqxqr2dr/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/8gUAAeSw0l5qr2dt/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/ig0AAeSwDG9qr2dx/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/RDIAAeSwMp1qr2d0/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/IZ8AAeSwLGlqr2d2/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398399305110",
   "title": "ASICS GT-1000 12 GS",
   "price": "$39.00",
