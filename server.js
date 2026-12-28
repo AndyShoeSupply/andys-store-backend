@@ -4152,7 +4152,7 @@ async function syncStoreOrders(){
 }
 app.get('/api/admin/sales', requireAdmin, async (req, res) => {
   await syncStoreOrders();
-  const rows = db.prepare('SELECT * FROM sales_ledger ORDER BY fecha DESC, id DESC LIMIT 600').all().map(saleRowOut);
+  const rows = db.prepare('SELECT * FROM sales_ledger ORDER BY fecha DESC, id DESC LIMIT 5000').all().map(saleRowOut);
   const AGGCOLS = `COUNT(*) n, COALESCE(SUM(precio),0) bruto, COALESCE(SUM(neto_antes_costo),0) neto,
     COALESCE(SUM(CASE WHEN costo_par IS NOT NULL THEN neto_antes_costo - costo_par END),0) ganancia,
     COALESCE(SUM(CASE WHEN costo_par IS NULL THEN 1 ELSE 0 END),0) sin_costo,
