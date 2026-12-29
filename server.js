@@ -4403,6 +4403,103 @@ app.get('/api/cron/pricing-settings', (req, res) => {
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(401).json({ ok: false, error: 'unauthorized' });
   return res.json(readPricingSettings());
 });
+// ===== EXPANSIÓN: canal de órdenes de Maria desde la pestaña Expansión (2026-12-29) =====
+// Estado compartido (estado por mercado + pasos marcados) como blob JSON en
+// settings (key 'expansion_state'), respaldado a R2 como el resto del estado.
+// La cola de órdenes vive en expansion_actions: Maria las crea desde el panel
+// (requireAdmin, mismo token del panel); el cron de Lucas las lee y marca
+// entregadas con el CRON_SECRET (requireAdminOrCron). «done» lo marca Lucas
+// cuando la orden quedó completada de verdad.
+db.exec(`CREATE TABLE IF NOT EXISTS expansion_actions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  market TEXT NOT NULL DEFAULT '',
+  step TEXT,
+  note TEXT,
+  ts TEXT,
+  status TEXT NOT NULL DEFAULT 'pending',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  delivered_at TEXT,
+  done_at TEXT
+)`);
+function readExpansionState() {
+  const s = getSetting('expansion_state', null);
+  const out = { status: {}, steps: {} };
+  if (s && typeof s === 'object') {
+    if (s.status && typeof s.status === 'object' && !Array.isArray(s.status)) out.status = s.status;
+    if (s.steps && typeof s.steps === 'object' && !Array.isArray(s.steps)) out.steps = s.steps;
+  }
+  return out;
+}
+app.get('/api/expansion/state', requireAdmin, (req, res) => {
+  res.json({ ok: true, state: readExpansionState() });
+});
+app.post('/api/expansion/state', requireAdmin, (req, res) => {
+  const b = req.body || {};
+  const cur = readExpansionState();
+  // Merge simple: por mercado (status) y por mercado + paso (steps).
+  if (b.status && typeof b.status === 'object') {
+    for (const k of Object.keys(b.status).slice(0, 60)) {
+      const key = String(k).slice(0, 40);
+      const v = String(b.status[k] || '').slice(0, 20);
+      if (v) cur.status[key] = v; else delete cur.status[key];
+    }
+  }
+  if (b.steps && typeof b.steps === 'object') {
+    for (const mid of Object.keys(b.steps).slice(0, 60)) {
+      const stepsIn = b.steps[mid];
+      if (!stepsIn || typeof stepsIn !== 'object') continue;
+      const key = String(mid).slice(0, 40);
+      cur.steps[key] = cur.steps[key] || {};
+      for (const idx of Object.keys(stepsIn).slice(0, 60)) {
+        const ikey = String(idx).slice(0, 8);
+        if (stepsIn[idx]) cur.steps[key][ikey] = true; else delete cur.steps[key][ikey];
+      }
+      if (!Object.keys(cur.steps[key]).length) delete cur.steps[key];
+    }
+  }
+  setSetting('expansion_state', cur);
+  res.json({ ok: true, state: cur });
+});
+app.post('/api/expansion/action', requireAdmin, (req, res) => {
+  const b = req.body || {};
+  const market = String(b.market || '').slice(0, 80).trim();
+  const step = b.step == null ? null : (String(b.step).slice(0, 300).trim() || null);
+  const note = b.note == null ? null : (String(b.note).slice(0, 1000).trim() || null);
+  if (!market && !note) return res.status(400).json({ error: 'Falta el mercado o la nota' });
+  const ts = b.ts ? String(b.ts).slice(0, 40) : new Date().toISOString();
+  const r = db.prepare('INSERT INTO expansion_actions (market, step, note, ts) VALUES (?, ?, ?, ?)')
+    .run(market, step, note, ts);
+  res.json({ ok: true, id: Number(r.lastInsertRowid) });
+});
+const expansionActionOut = (r) => r && ({
+  id: r.id, market: r.market, step: r.step, note: r.note, ts: r.ts,
+  status: r.status, created_at: r.created_at, delivered_at: r.delivered_at, done_at: r.done_at
+});
+function requireAdminOrCron(req, res, next) {
+  if (cronAuthorized(req)) return next();
+  return requireAdmin(req, res, next);
+}
+app.get('/api/expansion/actions', requireAdminOrCron, (req, res) => {
+  const st = String(req.query.status || 'pending').slice(0, 20);
+  const rows = st === 'all'
+    ? db.prepare('SELECT * FROM expansion_actions ORDER BY id ASC LIMIT 500').all()
+    : db.prepare('SELECT * FROM expansion_actions WHERE status = ? ORDER BY id ASC LIMIT 500').all(st);
+  res.json({ ok: true, actions: rows.map(expansionActionOut) });
+});
+app.post('/api/expansion/actions/:id/delivered', requireAdminOrCron, (req, res) => {
+  const row = db.prepare('SELECT * FROM expansion_actions WHERE id = ?').get(req.params.id);
+  if (!row) return res.status(404).json({ error: 'orden no encontrada' });
+  if (row.status === 'pending') {
+    db.prepare("UPDATE expansion_actions SET status = 'delivered', delivered_at = datetime('now') WHERE id = ?").run(req.params.id);
+  }
+  res.json({ ok: true, action: expansionActionOut(db.prepare('SELECT * FROM expansion_actions WHERE id = ?').get(req.params.id)) });
+});
+app.post('/api/expansion/actions/:id/done', requireAdminOrCron, (req, res) => {
+  const row = db.prepare('SELECT * FROM expansion_actions WHERE id = ?').get(req.params.id);
+  if (!row) return res.status(404).json({ error: 'orden no encontrada' });
+  db.prepare("UPDATE expansion_actions SET status = 'done', done_at = datetime('now') WHERE id = ?").run(req.params.id);
+  res.json({ ok: true, action: expansionActionOut(db.prepare('SELECT * FROM expansion_actions WHERE id = ?').get(req.params.id)) });
+});
 // Backfill for an order whose row was lost (Order #1, 2026-12-17: inserted and
 // notified, then lost around the 00:13 redeploy). Cron-secret guarded like
 // sales-ingest; INSERT OR IGNORE by stripe_session, never overwrites a row.
