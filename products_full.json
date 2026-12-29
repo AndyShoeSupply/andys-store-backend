@@ -13799,5 +13799,38 @@
   "size": "US 13",
   "added": "2026-10-21",
   "units_sold": 0
+ },
+ {
+  "id": "920305482854",
+  "title": "Blowfish Malibu Play Slip-On Sneakers Women US 8",
+  "price": "$35.00",
+  "price_direct": 29.75,
+  "image": "https://i.ebayimg.com/images/g/9S0AAeSwWMBrM~b6/s-l1600.jpg",
+  "photos": [
+   "https://i.ebayimg.com/images/g/9S0AAeSwWMBrM~b6/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/zlkAAeSwLl5rM~b6/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/9bgAAeSw9VlrM~b6/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/pYAAAeSwT3prM~b6/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/qbYAAeSw7v5rM~b7/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/qvMAAeSwIf9rM~b6/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/TeIAAeSwZhZrM~b6/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/GTIAAeSwx6ZrM~b6/s-l1600.jpg"
+  ],
+  "url": "https://www.ebay.com/itm/920305482854",
+  "brand": "Blowfish Malibu",
+  "department": "Women",
+  "qty": 1,
+  "size": "US 8",
+  "payment_url": "https://buy.stripe.com/28E3cv0ds4HP65T29XdZ92u",
+  "description": "Brand new with box. Blowfish Malibu Play slip-on sneakers in Steel Gray Color Washed Cozumel Linen, women's US size 8 (UK 6 / EU 38.5 / 24.6 cm). Laceless slip-on with decorative metal eyelets and hidden elastic gore, pre-distressed frayed edges, cushioned BLOOM foam insole, teal fish-pattern rubber outsole, 1-inch platform. 100% vegan. Ships in its original box.",
+  "weight_lbs": 3.0,
+  "weight_estimated": false,
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "added": "2026-12-29",
+  "units_sold": 0
  }
 ]
