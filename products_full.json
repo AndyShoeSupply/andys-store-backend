@@ -13832,5 +13832,76 @@
   },
   "added": "2026-12-29",
   "units_sold": 0
+ },
+ {
+  "id": "920305545252",
+  "title": "Blowfish Malibu Play Slip-On Sneakers Women US 8",
+  "price": "$35.00",
+  "price_direct": 29.75,
+  "image": "https://m.media-amazon.com/images/I/716s3sJLQQL._AC_SL1500_.jpg",
+  "photos": [
+   "https://m.media-amazon.com/images/I/716s3sJLQQL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71-XsZ7awQL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/41bBArCLCwL._AC_SL1500_.jpg",
+   "https://assets.designerbrands.com/match/Site_Name/608761_022_ss_02/?quality=85&io=transform:fit,width:1280",
+   "https://blowfishshoes.com/wp-content/uploads/2020/03/ZS-0061_PLAY_GPS16_3.jpg",
+   "https://assets.designerbrands.com/match/Site_Name/608761_022_ss_04/?quality=85&io=transform:fit,width:1280",
+   "https://assets.designerbrands.com/match/Site_Name/608761_022_ss_06/?quality=85&io=transform:fit,width:1280",
+   "https://assets.designerbrands.com/match/Site_Name/608761_022_ss_05/?quality=85&io=transform:fit,width:1280"
+  ],
+  "url": "https://www.ebay.com/itm/920305545252",
+  "brand": "Blowfish Malibu",
+  "department": "Women",
+  "qty": 2,
+  "size": "US 8",
+  "payment_url": "https://buy.stripe.com/4gMdR93pE5LTgKx9CpdZ92v",
+  "description": "Brand new with box. Blowfish Malibu Play slip-on sneakers in Gray Hipster color washed canvas, women's US size 8 (UK 6 / EU 38.5 / 24.6 cm). Slip-on style with decorative metal eyelets and a hidden internal elastic gore — no laces to tie. Pre-distressed frayed edges, cushioned BLOOM foam insole and the signature teal rubber outsole with fish pattern. White midsole with red and blue stripe detail. 100% vegan. Platform about 1 inch. Style ZS-0061. UPC 193529018394. Retail $44.99.",
+  "weight_lbs": 3.0,
+  "weight_estimated": false,
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "added": "2026-12-29",
+  "units_sold": 0,
+  "upc": "193529018394",
+  "color": "Gray Hipster",
+  "style_code": "ZS-0061"
+ },
+ {
+  "id": "920305546838",
+  "title": "Blowfish Malibu Marley Slip-On Sneakers Women US 7",
+  "price": "$35.00",
+  "price_direct": 29.75,
+  "image": "https://i.ebayimg.com/images/g/BCkAAOSwZZphLpum/s-l1600.jpg",
+  "photos": [
+   "https://i.ebayimg.com/images/g/BCkAAOSwZZphLpum/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/MagAAOSwu19hLpul/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/D-IAAOSwBnthLpvp/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/cRAAAOSwxBxhLpup/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/RuUAAOSw-2NhLpur/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/okMAAOSwF-hhLput/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/fiMAAOSwMdFhLpus/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ewMAAOSwykhhLpuv/s-l1600.jpg"
+  ],
+  "url": "https://www.ebay.com/itm/920305546838",
+  "brand": "Blowfish Malibu",
+  "department": "Women",
+  "qty": 2,
+  "size": "US 7",
+  "payment_url": "https://buy.stripe.com/5kQ00jgcq6PX79X4i5dZ92w",
+  "description": "Brand new with box. Blowfish Malibu Marley slip-on sneakers in Pink Rainwater (pastel pink tie dye), women's US size 7 (UK 5 / EU 37.5 / 23.9 cm). Slip-on style with pink elastic crisscross straps — no laces. Canvas upper with a pastel tie-dye print, cushioned BLOOM foam insole and the signature teal rubber outsole with fish pattern. 100% vegan. Platform about 1 inch. Style ZS001. Retail $44.99.",
+  "weight_lbs": 3.0,
+  "weight_estimated": false,
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "added": "2026-12-29",
+  "units_sold": 0,
+  "color": "Pink Rainwater",
+  "style_code": "ZS001"
  }
 ]
