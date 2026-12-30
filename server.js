@@ -3015,6 +3015,22 @@ async function computeShipping(lines, dest) {
   // file in case Maria asks for calculated shipping again. The return
   // shape is unchanged so /api/shipping/quote and /api/checkout keep
   // working untouched and always agree with each other.
+  //
+  // EXCEPTION (Maria's standing rule for the $6 tees; bug found by the
+  // 2026-12-29 store audit, run 849): a product flagged free_shipping in
+  // the catalog (the three $6 t-shirts) ships FREE on the store page —
+  // their per-product Payment Links already carry the $0 Stripe rate.
+  // A cart made up ONLY of free-shipping items therefore pays $0 here
+  // too; any cart containing a regular item keeps the flat $9.00.
+  const allFree = Array.isArray(lines) && lines.length > 0
+    && lines.every(l => l && l.p && l.p.free_shipping === true);
+  if (allFree) {
+    return {
+      amount_cents: 0,
+      source: 'free_shipping', capped: false, service: 'USPS Ground Advantage',
+      base_cents: 0, discount_cents: 0, discount_items: 0,
+    };
+  }
   return {
     amount_cents: SHIPPING_FLAT_CENTS,
     source: 'flat', capped: false, service: 'USPS Ground Advantage',
