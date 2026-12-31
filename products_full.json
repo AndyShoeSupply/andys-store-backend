@@ -478,7 +478,7 @@
   "url": "https://www.ebay.com/itm/398408881315",
   "brand": "Converse",
   "department": "Infant",
-  "qty": 8,
+  "qty": 7,
   "payment_url": "https://buy.stripe.com/7sY4gzd0e5LTfGt8yldZ70b",
   "variants": [
    {
@@ -488,7 +488,7 @@
    },
    {
     "size": "8",
-    "qty": 1,
+    "qty": 0,
     "payment_url": "https://buy.stripe.com/dRm9ATbWagqxeCpeWJdZ72u"
    },
    {
@@ -7331,37 +7331,6 @@
   "added": "2026-10-12",
   "units_sold": 0,
   "clearance_payment_url": "https://buy.stripe.com/eVq3cv3pEb6d3XL15TdZ81e"
- },
- {
-  "id": "920033663987",
-  "title": "New Balance FreezeLX V5 Turf White/ Size: Men US 6 / Women US 7.5",
-  "price": "$50.00",
-  "price_direct": 42.5,
-  "image": "https://i.ebayimg.com/images/g/HFgAAeSwC4dqzULF/s-l1600.webp",
-  "url": "https://www.ebay.com/itm/920033663987",
-  "brand": "New Balance",
-  "department": "Men",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/HFgAAeSwC4dqzULF/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/XX0AAeSwuzdqzULJ/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/c9sAAeSwG7xqzULL/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/MR4AAeSwFoVqzULN/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/O0gAAeSwIXBqzULP/s-l1600.webp"
-  ],
-  "payment_url": "https://buy.stripe.com/dRm7sL4tIgqx1PDdSFdZ73L",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The New Balance FreezeLX V5 Turf in white is a lacrosse turf shoe built for quick cuts and grip on artificial surfaces. Size Men US 6 / Women US 7.5. New with box and ready for game day.",
-  "parcel_in": {
-   "l": 12,
-   "w": 10,
-   "h": 8
-  },
-  "size": "US 6",
-  "added": "2026-10-12",
-  "units_sold": 0,
-  "clearance_payment_url": "https://buy.stripe.com/dRm28r2lA4HPgKx7uhdZ80U"
  },
  {
   "id": "920033648293",
