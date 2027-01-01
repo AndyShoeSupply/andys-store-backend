@@ -13866,5 +13866,33 @@
   ],
   "units_sold": 0,
   "added": "2027-01-01"
+ },
+ {
+  "id": "920317411776",
+  "title": "Cat & Jack Girls Cream Sneakers Pearl Charms Ribbon Laces Size US 6Y New With Tags",
+  "price": "$10.99",
+  "price_direct": 9.34,
+  "image": "assets/catalog/920317411776-1.jpg",
+  "url": "https://www.ebay.com/itm/920317411776",
+  "brand": "Cat & Jack",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/eVq9ATd0eeip65TaGtdZ92P",
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "Brand new with tags. Cat & Jack girls' low-top sneakers in cream with white side stripes and a suede-look toe cap, gum sole, and white ribbon laces decorated with pearl and crystal charms. Size US 6Y. No original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 6Y",
+  "photos": [
+   "assets/catalog/920317411776-1.jpg",
+   "assets/catalog/920317411776-2.jpg",
+   "assets/catalog/920317411776-3.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2027-01-01"
  }
 ]
