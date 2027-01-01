@@ -13836,5 +13836,34 @@
   ],
   "units_sold": 0,
   "added": "2026-12-31"
+ },
+ {
+  "id": "920316765756",
+  "title": "Art Class Girls Black Rhinestone Cowboy Boots Size 5Y New With Tags",
+  "price": "$21.98",
+  "price_direct": 18.68,
+  "image": "assets/catalog/920316765756-1.jpg",
+  "url": "https://www.ebay.com/itm/920316765756",
+  "brand": "Art Class",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/fZu8wPaS60rz65T3e1dZ92I",
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "Brand new with tags, no box. Black western cowboy boots for girls, covered in sparkly rhinestones, with a side zipper. This pair is a US 5Y (UK 4.5 / EU 37.5), never worn.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 5Y",
+  "photos": [
+   "assets/catalog/920316765756-1.jpg",
+   "assets/catalog/920316765756-2.jpg",
+   "assets/catalog/920316765756-3.jpg",
+   "assets/catalog/920316765756-4.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2027-01-01"
  }
 ]
