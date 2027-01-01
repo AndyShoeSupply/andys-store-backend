@@ -2104,22 +2104,35 @@ app.post('/api/cart/sync', (req, res) => {
 // known, items with size and quantity, subtotal at direct prices. House
 // carts (owner testing with her own accounts) are filtered out: they are
 // not customers.
-app.get('/api/admin/carts', requireAdmin, (req, res) => {
+app.get('/api/admin/carts', requireAdmin, async (req, res) => {
   const rows = db.prepare(`SELECT cart_key, email, items, item_count, subtotal_cents, updated_at, created_at
     FROM carts WHERE item_count > 0 ORDER BY updated_at DESC LIMIT 100`).all();
-  res.json(rows
-    .filter(r => !isHouseEmail(r.email))
-    .map(r => {
-      let items = []; try { items = JSON.parse(r.items || '[]'); } catch {}
-      return {
-        email: r.email || null,
-        items: items.map(it => ({ title: orderItemTitle(it), qty: Math.max(1, Number(it.qty) || 1) })),
-        item_count: r.item_count,
-        subtotal_cents: r.subtotal_cents,
-        updated_at: r.updated_at,
-        created_at: r.created_at,
-      };
-    }));
+  const visible = rows.filter(r => !isHouseEmail(r.email));
+  const out = [];
+  for (const r of visible) {
+    let items = []; try { items = JSON.parse(r.items || '[]'); } catch {}
+    // Bundle shipping for this cart (Maria 2027-01-01: the panel must show
+    // the cart's TOTAL price already summed — subtotal + tiered shipping).
+    let shipping_cents;
+    try {
+      const q = await computeShipping(resolveCartLines(items), {});
+      shipping_cents = q.amount_cents;
+    } catch {
+      const n = Math.max(0, Number(r.item_count) || 0);
+      shipping_cents = n <= 2 ? 900 : 1500 + 600 * Math.ceil((n - 4) / 2);
+    }
+    out.push({
+      email: r.email || null,
+      items: items.map(it => ({ title: orderItemTitle(it), qty: Math.max(1, Number(it.qty) || 1) })),
+      item_count: r.item_count,
+      subtotal_cents: r.subtotal_cents,
+      shipping_cents,
+      total_cents: r.subtotal_cents + shipping_cents,
+      updated_at: r.updated_at,
+      created_at: r.created_at,
+    });
+  }
+  res.json(out);
 });
 
 // ---------- Abandoned-cart reminder (Maria, approved 2026-12-01) ----------
