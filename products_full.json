@@ -13894,5 +13894,35 @@
   ],
   "units_sold": 0,
   "added": "2027-01-01"
+ },
+ {
+  "id": "920317000268",
+  "title": "Cat & Jack Girls Burgundy Velvet Sneakers Ribbon Laces Size 1Y New Without Tags",
+  "price": "$16.10",
+  "price_direct": 13.69,
+  "image": "assets/catalog/920317000268-1.jpg",
+  "url": "https://www.ebay.com/itm/920317000268",
+  "brand": "Cat & Jack",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/9B69AT3pEdel51P3e1dZ92K",
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "Brand new, never worn, no tags. Burgundy velvet sneakers with ribbon laces, white platform sole and shiny metallic heel tab. This pair is a US 1Y (UK 13 / EU 32).",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 1Y",
+  "photos": [
+   "assets/catalog/920317000268-1.jpg",
+   "assets/catalog/920317000268-2.jpg",
+   "assets/catalog/920317000268-3.jpg",
+   "assets/catalog/920317000268-4.jpg",
+   "assets/catalog/920317000268-5.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2027-01-01"
  }
 ]
