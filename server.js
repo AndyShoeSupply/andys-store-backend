@@ -3145,10 +3145,24 @@ async function computeShipping(lines, dest) {
       base_cents: 0, discount_cents: 0, discount_items: 0,
     };
   }
+  // TIERED BUNDLE SHIPPING (Maria 2027-01-01: «cuando alguien pasa de dos
+  // artículos tienes que cobrarle $15 por el bundle, y así sucesivamente»).
+  // Charged by the number of PAID-shipping items in the cart (quantities
+  // summed; free_shipping-flagged lines ride along free and do not count):
+  //   1–2 items → $9.00 · 3–4 → $15.00 · 5–6 → $21.00 · 7–8 → $27.00 ·
+  //   9–10 → $33.00 · 11–12 → $39.00 · beyond: +$6 per extra pair of items.
+  // The storefront mirrors this exact table and shows the tier + item
+  // count on the shipping row, so the customer sees the change clearly.
+  const paidLines = (Array.isArray(lines) ? lines : [])
+    .filter(l => l && l.p && l.p.free_shipping !== true);
+  const itemCount = paidLines.reduce((s, l) => s + (Math.max(1, parseInt(l.qty, 10) || 1)), 0);
+  const tierCents = itemCount <= 2 ? 900
+    : 1500 + 600 * Math.ceil((itemCount - 4) / 2);
   return {
-    amount_cents: SHIPPING_FLAT_CENTS,
-    source: 'flat', capped: false, service: 'USPS Ground Advantage',
-    base_cents: SHIPPING_FLAT_CENTS, discount_cents: 0, discount_items: 0,
+    amount_cents: tierCents,
+    source: 'bundle_tier', capped: false, service: 'USPS Ground Advantage',
+    base_cents: tierCents, discount_cents: 0, discount_items: 0,
+    items: itemCount,
   };
 }
 
