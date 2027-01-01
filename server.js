@@ -1297,7 +1297,7 @@ app.post('/api/cron/send-giveaway-promo', async (req, res) => {
 // consumes the one-time guard. Without preview: full blast, guarded by
 // the setting new_year_2027_sent_at so it can only go out once.
 const NEW_YEAR_SUBJECT = "🎆 Happy New Year from Andy's Shoe Supply!";
-const NEW_YEAR_PRODUCT_IDS = ['398364700538', '398445506110', '398432574052', '398444836154'];
+const NEW_YEAR_PRODUCT_IDS = ['398364700538', '398441751374', '398432574052', '398444836154'];
 const NEW_YEAR_TEXT = `Happy New Year! 🎉
 
 From our family here in Hereford, Texas — thank you for being part of Andy's Shoe Supply in 2026. Every order, every follow, and every visit to our little store meant the world to us.
