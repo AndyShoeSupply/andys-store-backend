@@ -128,7 +128,7 @@
   "url": "https://www.ebay.com/itm/398408862793",
   "brand": "Converse",
   "department": "Kids",
-  "qty": 2,
+  "qty": 1,
   "payment_url": "https://buy.stripe.com/bJe3cv8JYeip3XLbKxdZ70c",
   "weight_lbs": 0.75,
   "weight_estimated": false,
@@ -147,7 +147,7 @@
    },
    {
     "size": "6",
-    "qty": 1,
+    "qty": 0,
     "payment_url": "https://buy.stripe.com/aFa3cv3pE4HP79X01PdZ734"
    },
    {
