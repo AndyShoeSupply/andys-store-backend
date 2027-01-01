@@ -2770,35 +2770,6 @@
   "units_sold": 0
  },
  {
-  "id": "398412697871",
-  "title": "Adidas Samba OG GS / Kids",
-  "price": "$54.00",
-  "price_direct": 45.9,
-  "image": "https://i.ebayimg.com/images/g/sAIAAeSwXz1qr2Qr/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/398412697871",
-  "brand": "Adidas",
-  "department": "Kids",
-  "qty": 1,
-  "payment_url": "https://buy.stripe.com/14A14n6BQ7U1dyl5m9dZ63x",
-  "weight_lbs": 2.0,
-  "weight_estimated": false,
-  "description": "You can't go wrong with the Adidas Samba OG GS / Kids, a kids' sneaker made to be worn on repeat. See the listing title for the exact size details. Comes brand new with its box included.",
-  "parcel_in": {
-   "l": 12,
-   "w": 8,
-   "h": 6
-  },
-  "size": "US 5.5Y",
-  "photos": [
-   "https://i.ebayimg.com/images/g/sAIAAeSwXz1qr2Qr/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/z5UAAeSwiHtqr2Qu/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/1Y0AAeSwH2Jqr2Qx/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/gX0AAeSweKZqr2Qz/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/ZJYAAeSwiyFqr2Q3/s-l1600.jpg"
-  ],
-  "units_sold": 0
- },
- {
   "id": "398402384474",
   "title": "Size 7.5 - Converse Chuck Taylor All Star Canvas High Top White",
   "price": "$54.00",
