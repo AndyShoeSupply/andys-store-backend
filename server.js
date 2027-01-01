@@ -1348,13 +1348,20 @@ app.post('/api/cron/send-new-year-2027', async (req, res) => {
     if (!RESEND_API_KEY) return res.status(503).json({ ok: false, error: 'email not configured (set RESEND_API_KEY)' });
 
     if (req.body && req.body.preview === true) {
-      const r = await sendEmail({
-        to: 'maria6234montez@gmail.com',
-        subject: `[PREVIEW] ${NEW_YEAR_SUBJECT}`,
-        html: newYearHtml('https://andysshoesupply.com/'),
-        text: NEW_YEAR_TEXT,
-      });
-      return res.json({ ok: true, preview: true, sent: r.ok ? 1 : 0, error: r.ok ? undefined : (r.error || 'send failed') });
+      // Preview goes ONLY to the owners (Maria + Roinel) so they can see
+      // the real email before the blast. Never touches subscribers and
+      // never consumes the one-time guard.
+      let previewSent = 0, previewError;
+      for (const to of ['maria6234montez@gmail.com', 'roinelpadin@gmail.com']) {
+        const r = await sendEmail({
+          to,
+          subject: `[PREVIEW] ${NEW_YEAR_SUBJECT}`,
+          html: newYearHtml('https://andysshoesupply.com/'),
+          text: NEW_YEAR_TEXT,
+        });
+        if (r.ok) previewSent++; else previewError = r.error || 'send failed';
+      }
+      return res.json({ ok: true, preview: true, sent: previewSent, error: previewSent ? undefined : previewError });
     }
 
     const already = getSetting('new_year_2027_sent_at', null);
