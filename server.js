@@ -2206,6 +2206,33 @@ function cartReminderCard({ it, p, baseId }) {
     + '</td></tr></table></div>';
 }
 
+// Bundle payment link for a cart reminder (Maria 2027-01-01: the cart
+// email must charge the WHOLE cart in one tap — every item plus the
+// tiered bundle shipping — never just link to one product page; and
+// the panel label rule applies here too: "bundle" only from 3 items).
+const CART_LINK_RATE_IDS = { 0: null, 900: 'shr_1UXkYYEdHeGX3tx8eMzIi7LS', 1500: 'shr_1UtDi5EdHeGX3tx8HrVCqf5z', 2100: 'shr_1UtDi6EdHeGX3tx8BH05wtfb', 2700: 'shr_1UtDi6EdHeGX3tx8xr1adMjU', 3300: 'shr_1UtDi6EdHeGX3tx8iARvJgbQ', 3900: 'shr_1UtDi7EdHeGX3tx8spXHnr2g' };
+async function cartBundlePaymentLink(lines, rawItems) {
+  const st = stripe();
+  const resolved = resolveCartLines(rawItems);
+  const quote = await computeShipping(resolved, {});
+  const shipCents = quote.amount_cents;
+  let rateId = CART_LINK_RATE_IDS[shipCents];
+  if (rateId === undefined && shipCents > 0) {
+    const rate = await st.shippingRates.create({ display_name: 'USPS Ground Advantage', type: 'fixed_amount', fixed_amount: { amount: shipCents, currency: 'usd' } });
+    rateId = rate.id; CART_LINK_RATE_IDS[shipCents] = rateId;
+  }
+  const line_items = [];
+  for (const { it, p } of lines) {
+    const price = await st.prices.create({ currency: 'usd', unit_amount: Math.round(storePriceOf(p) * 100), product_data: { name: String(p.title || p.name || "Andy's Shoe Supply item").slice(0, 250) } });
+    line_items.push({ price: price.id, quantity: Math.max(1, Number(it.qty) || 1) });
+  }
+  const params = { line_items, metadata: { kind: 'cart-reminder-bundle' } };
+  if (rateId) params.shipping_options = [{ shipping_rate: rateId }];
+  const link = await st.paymentLinks.create(params);
+  const subtotal = lines.reduce((a, { it, p }) => a + Math.round(storePriceOf(p) * 100) * Math.max(1, Number(it.qty) || 1), 0);
+  return { url: link.url, subtotal_cents: subtotal, shipping_cents: shipCents, total_cents: subtotal + shipCents, item_count: quote.items != null ? quote.items : resolved.reduce((a, l) => a + l.qty, 0) };
+}
+
 // Builds and sends the reminder for ONE cart row. Returns { sent: true }
 // or { sent: false, reason }. With force=true the caller is explicitly
 // re-sending to this cart (ops endpoint): the marker is refreshed
@@ -2237,6 +2264,13 @@ async function sendCartReminder(row, { force = false } = {}) {
   const hero = urgent ? scarcest : lines[0];
   const heroName = cartReminderShortName(hero.p);
   const heroUrl = `https://andysshoesupply.com/p/${hero.baseId}/`;
+  // One-tap bundle checkout for the whole cart (Maria 2027-01-01). If
+  // Stripe link creation fails, fall back to the hero product page so
+  // the reminder still goes out.
+  let bundle = null;
+  try { bundle = await cartBundlePaymentLink(lines, items); }
+  catch (e) { console.error('[cart-reminder] bundle link failed:', e.message); }
+  const ctaUrl = bundle ? bundle.url : heroUrl;
   const subject = urgent
     ? `Still thinking it over? Your ${heroName} is almost gone 👀`
     : "Your cart is waiting at Andy's Shoe Supply";
@@ -2247,17 +2281,26 @@ async function sendCartReminder(row, { force = false } = {}) {
       ? `⏰ Heads up: there's only 1 pair left of the ${heroName} in this size, and we can't hold carts — when it's gone, it's gone.`
       : `⏰ Heads up: there's only 1 pair left in this size, and we can't hold carts — when it's gone, it's gone.`)
     : 'Good news — everything in your cart is still available.';
-  const text = `Hi there,\n\nYou left this in your cart at Andy's Shoe Supply:\n\n${itemText.join('\n')}\n\n${urgencyText}\n\n👉 Complete your order here:\n${heroUrl}\n\nFREE pickup in Hereford, TX, or fast shipping anywhere in the US.\n\n— Andy's Shoe Supply\nThis is a one-time courtesy reminder. No spam, ever.`;
+  const totalsText = bundle
+    ? `\n\nSubtotal: $${(bundle.subtotal_cents / 100).toFixed(2)} · ${bundle.item_count >= 3 ? `Bundle shipping (${bundle.item_count} items)` : `Shipping (${bundle.item_count} item${bundle.item_count === 1 ? '' : 's'})`}: ${bundle.shipping_cents === 0 ? 'FREE' : '$' + (bundle.shipping_cents / 100).toFixed(2)} · Total: $${(bundle.total_cents / 100).toFixed(2)}`
+    : '';
+  const text = `Hi there,\n\nYou left this in your cart at Andy's Shoe Supply:\n\n${itemText.join('\n')}\n\n${urgencyText}${totalsText}\n\n👉 Complete your order here:\n${ctaUrl}\n\nFREE pickup in Hereford, TX, or fast shipping anywhere in the US.\n\n— Maria Montes, Andy's Shoe Supply\n(806) 344-4186 · 223 N Greenwood St, Hereford, TX\nThis is a one-time courtesy reminder. No spam, ever.`;
   const urgencyHtml = urgent
     ? `<div style="padding:20px 34px 0"><div style="background:#e01a22;color:#ffffff;text-align:center;font-size:19px;font-weight:900;padding:14px 16px;border-radius:12px">${escHtml(urgencyText)}</div></div>`
     : `<p style="font-size:16px;line-height:1.6;color:#333333;text-align:center;padding:20px 40px 0;margin:0">${escHtml(urgencyText)}</p>`;
+  const totalsHtml = bundle
+    ? `<div style="padding:20px 34px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:2px solid #eeeeee;border-radius:14px"><tr><td style="padding:16px 22px;font-size:16px;color:#333333;line-height:1.7">Subtotal: <strong style="color:#111111">$${(bundle.subtotal_cents / 100).toFixed(2)}</strong> · ${bundle.item_count >= 3 ? `Bundle shipping (${bundle.item_count} items)` : `Shipping (${bundle.item_count} item${bundle.item_count === 1 ? '' : 's'})`}: <strong style="color:#111111">${bundle.shipping_cents === 0 ? 'FREE' : '$' + (bundle.shipping_cents / 100).toFixed(2)}</strong> · Total: <strong style="color:#111111;font-size:19px">$${(bundle.total_cents / 100).toFixed(2)}</strong></td></tr></table></div>`
+    : '';
+  const mariaHtml = '<div style="padding:22px 34px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td width="86" valign="top"><img src="https://andysshoesupply.com/assets/maria-montes.jpg" width="72" height="72" alt="Maria Montes" style="border-radius:50%;display:block;border:0"></td><td valign="middle" style="font-size:15px;color:#333333;line-height:1.55"><strong style="color:#111111">Maria Montes</strong> · Andy\'s Shoe Supply<br>(806) 344-4186 · 223 N Greenwood St, Hereford, TX</td></tr></table></div>';
   const html = emailShell(
     emailBand('YOUR CART MISSES YOU', 'Still thinking<br>it over?')
     + '<p style="text-align:center;font-size:19px;line-height:1.6;color:#222222;padding:26px 40px 4px;margin:0">Hi there! 👋 You left this in your cart at Andy\'s Shoe Supply — we saved it for you, but we can\'t hold it forever:</p>'
     + lines.map(cartReminderCard).join('')
     + urgencyHtml
-    + emailCta(heroUrl, 'Complete your order →')
+    + totalsHtml
+    + emailCta(ctaUrl, 'Complete your purchase →')
     + '<p style="text-align:center;color:#444444;font-size:15px;padding:16px 30px 2px;margin:0">100% authentic · <strong>FREE pickup in Hereford, TX</strong> · Fast shipping anywhere in the US</p>'
+    + mariaHtml
     + '<p style="text-align:center;font-size:12.5px;color:#999999;padding:2px 30px 4px;margin:0">This is a one-time courtesy reminder. No spam, ever.</p>'
   );
 
