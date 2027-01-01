@@ -1288,6 +1288,113 @@ app.post('/api/cron/send-giveaway-promo', async (req, res) => {
   }
 });
 
+// ---------- New Year 2027 greeting to subscribers (Maria, 2026-12-31) ----------
+// One-off blast ordered by Maria on 2026-12-31: send it when the year
+// turns, first hour, "bien bonito". POST /api/cron/send-new-year-2027
+// (header x-cron-secret). Copy is FIXED here (draft shown to Maria
+// 2026-12-31). Body { preview: true } sends ONLY to Maria's inbox so she
+// can see the real email first — it never touches subscribers and never
+// consumes the one-time guard. Without preview: full blast, guarded by
+// the setting new_year_2027_sent_at so it can only go out once.
+const NEW_YEAR_SUBJECT = "🎆 Happy New Year from Andy's Shoe Supply!";
+const NEW_YEAR_PRODUCT_IDS = ['398364700538', '398445506110', '398432574052', '398444836154'];
+const NEW_YEAR_TEXT = `Happy New Year! 🎉
+
+From our family here in Hereford, Texas — thank you for being part of Andy's Shoe Supply in 2026. Every order, every follow, and every visit to our little store meant the world to us.
+
+We're starting 2027 strong: fresh pairs going up every week at andysshoesupply.com — always 15% less than our eBay prices, every day.
+
+🎥 Our first LIVE Whatnot shows of the year run January 1–7 at 8:00 PM Central — $1 starts, giveaways, and deals you won't see anywhere else. Come hang out with us!
+
+Here's to a 2027 full of good health, good steps, and great shoes.
+
+With gratitude,
+— Maria & the Andy's Shoe Supply family
+Hereford, Texas`;
+
+function newYearProducts() {
+  return NEW_YEAR_PRODUCT_IDS
+    .map(id => CATALOG.find(p => p && String(p.id) === id))
+    .filter(p => p && !digestExcluded(p));
+}
+
+function newYearHtml(unsub) {
+  const cards = productGrid(newYearProducts());
+  return emailShell(
+    emailBand('HAPPY NEW YEAR', 'Hello, 2027! 🎆')
+    + '<div><img src="https://andysshoesupply.com/assets/new-year-2027-hero.webp" alt="Happy New Year from Andy\'s Shoe Supply" style="display:block;width:100%;max-width:640px;height:auto"></div>'
+    + emailBody(
+      '<p style="margin:0 0 14px">From our family here in Hereford, Texas — <strong>thank you</strong> for being part of Andy\'s Shoe Supply in 2026. Every order, every follow, and every visit to our little store meant the world to us.</p>'
+      + '<p style="margin:0 0 14px">We\'re starting 2027 strong: fresh pairs going up every week — <strong>always 15% less than our eBay prices</strong>, every day. Here are a few favorites to start the year:</p>'
+    )
+    + cards
+    + emailBody(
+      '<p style="margin:0 0 14px">🎥 Our first <strong>LIVE Whatnot shows</strong> of the year run <strong>January 1–7 at 8:00 PM Central</strong> — $1 starts, giveaways, and deals you won\'t see anywhere else. Come hang out with us!</p>'
+      + '<p style="margin:0 0 14px">Here\'s to a 2027 full of good health, good steps, and great shoes.</p>'
+      + '<p style="margin:0">With gratitude,<br>— Maria &amp; the Andy\'s Shoe Supply family<br>Hereford, Texas</p>'
+    )
+    + emailCta('https://andysshoesupply.com/', 'Shop the store')
+    + emailBody(`<p style="font-size:12px;color:#888;margin:0">You're receiving this because you have an account at Andy's Shoe Supply. <a href="${unsub}">Unsubscribe</a></p>`)
+  );
+}
+
+app.post('/api/cron/send-new-year-2027', async (req, res) => {
+  try {
+    const secret = process.env.CRON_SECRET;
+    if (!secret) return res.status(503).json({ ok: false, error: 'CRON_SECRET not configured' });
+    const a = Buffer.from(req.get('x-cron-secret') || ''), b = Buffer.from(secret);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b))
+      return res.status(401).json({ ok: false, error: 'unauthorized' });
+    if (!RESEND_API_KEY) return res.status(503).json({ ok: false, error: 'email not configured (set RESEND_API_KEY)' });
+
+    if (req.body && req.body.preview === true) {
+      const r = await sendEmail({
+        to: 'maria6234montez@gmail.com',
+        subject: `[PREVIEW] ${NEW_YEAR_SUBJECT}`,
+        html: newYearHtml('https://andysshoesupply.com/'),
+        text: NEW_YEAR_TEXT,
+      });
+      return res.json({ ok: true, preview: true, sent: r.ok ? 1 : 0, error: r.ok ? undefined : (r.error || 'send failed') });
+    }
+
+    const already = getSetting('new_year_2027_sent_at', null);
+    if (already)
+      return res.json({ ok: true, alreadySent: true, sentAt: already, recipients: 0, sent: 0, failed: 0 });
+
+    const cardsText = newYearProducts()
+      .map(p => `\u2022 ${p.title || p.name || 'Pair'} \u2014 $${Number(p.price_direct || p.price || 0).toFixed(2)} \u2014 https://andysshoesupply.com/#item-${encodeURIComponent(p.id)}`)
+      .join('\n');
+    const users = db.prepare('SELECT id, email, name FROM users WHERE unsubscribed = 0 ORDER BY id').all()
+      .filter(u => !isHouseEmail(u.email));
+    let sent = 0, failed = 0;
+    for (const u of users) {
+      const unsub = unsubscribeUrl(req, u.id, u.email);
+      const r = await sendEmail({
+        to: u.email,
+        subject: NEW_YEAR_SUBJECT,
+        html: newYearHtml(unsub),
+        text: `${NEW_YEAR_TEXT}${cardsText ? `\n\nFeatured pairs:\n${cardsText}` : ''}\n\n—\nDon't want these emails? Unsubscribe here: ${unsub}`,
+        headers: { 'List-Unsubscribe': `<${unsub}>` },
+      });
+      if (r.ok) sent++; else failed++;
+      if (users.length > 1) await new Promise(done => setTimeout(done, 350));
+    }
+    console.log(`[email] new year 2027 "${NEW_YEAR_SUBJECT}": ${sent} sent, ${failed} failed, ${users.length} recipients`);
+    if (sent > 0) {
+      setSetting('new_year_2027_sent_at', new Date().toISOString());
+      await sendOwnerPromoCopy({
+        subject: NEW_YEAR_SUBJECT,
+        html: newYearHtml('https://andysshoesupply.com/'),
+        text: NEW_YEAR_TEXT,
+      });
+    }
+    res.json({ ok: true, recipients: users.length, sent, failed, ownerCopy: sent > 0 });
+  } catch (e) {
+    console.error('new year 2027 error:', e.message);
+    res.status(500).json({ ok: false, error: 'new year send failed', detail: e.message });
+  }
+});
+
 // ---------- New-arrivals digest emails (Maria, 2026-10-10) ----------
 // A cron job calls POST /api/cron/new-arrivals (header x-cron-secret).
 // The email goes out ONLY when 20+ un-mailed new arrivals pile up, and
