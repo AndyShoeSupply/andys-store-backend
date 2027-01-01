@@ -13634,5 +13634,34 @@
   "added": "2026-12-30",
   "units_sold": 0,
   "payment_url": "https://buy.stripe.com/6oU4gz2lA6PX2TH6qddZ92y"
+ },
+ {
+  "id": "920313934669",
+  "title": "Franklin Sports Poly Pro Pickleball Set 2 Player X-40 Green Pink New Sealed",
+  "price": "$28.11",
+  "price_direct": 23.89,
+  "image": "assets/catalog/920313934669-1.jpg",
+  "url": "https://www.ebay.com/itm/920313934669",
+  "brand": "Franklin Sports",
+  "department": "Toys",
+  "qty": 1,
+  "weight_lbs": 2.0,
+  "weight_estimated": false,
+  "description": "Franklin Sports Poly Pro pickleball set for 2 players, Green/Pink. Brand new and sealed in box. Includes (2) Max Grit Poly Pro paddles (polypropylene core, fiberglass surface, 7.2-7.6 oz, 15.7 x 7.5 in, 5.1 in handle, 4-1/4 in grip, edge guard) and (2) X-40 outdoor pickleballs. USA Pickleball approved. Model 92431156, UPC 025725601677.",
+  "parcel_in": {
+   "l": 17,
+   "w": 9,
+   "h": 3
+  },
+  "photos": [
+   "assets/catalog/920313934669-1.jpg",
+   "assets/catalog/920313934669-2.jpg",
+   "assets/catalog/920313934669-3.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2026-12-31",
+  "upc": "025725601677",
+  "color": "Green/Pink",
+  "payment_url": "https://buy.stripe.com/cNiaEXaS61vDgKx3e1dZ92z"
  }
 ]
