@@ -14040,5 +14040,35 @@
   ],
   "units_sold": 0,
   "added": "2027-01-01"
+ },
+ {
+  "id": "920317874026",
+  "title": "Cat & Jack White Heeled Sandals Girls Size US 13C New With Tags",
+  "price": "$10.35",
+  "price_direct": 8.8,
+  "image": "assets/catalog/920317874026-1.jpg",
+  "url": "https://www.ebay.com/itm/920317874026",
+  "brand": "Cat & Jack",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/28E5kDaS66PX9i501PdZ92W",
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "Brand new with tags, no box. Cat & Jack girls white heeled sandals with a wide front strap, ankle strap with buckle and a low block heel. US size 13C (UK 12 / EU 31).",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 13C",
+  "photos": [
+   "assets/catalog/920317874026-1.jpg",
+   "assets/catalog/920317874026-2.jpg",
+   "assets/catalog/920317874026-3.jpg",
+   "assets/catalog/920317874026-4.jpg",
+   "assets/catalog/920317874026-5.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2027-01-01"
  }
 ]
