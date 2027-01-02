@@ -13979,5 +13979,34 @@
   ],
   "units_sold": 0,
   "added": "2027-01-01"
+ },
+ {
+  "id": "920318363887",
+  "title": "Jurassic World Light-Up Sneakers Dinosaur Kids Size US 1Y New With Tags",
+  "price": "$17.25",
+  "price_direct": 14.66,
+  "image": "assets/catalog/920318363887-1.jpg",
+  "url": "https://www.ebay.com/itm/920318363887",
+  "brand": "Jurassic World",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/bJecN58JYeip9i5cOBdZ92Z",
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "Brand new with tags. Jurassic World light-up sneakers with dinosaur graphics, hook-and-loop strap and light-up sole. Kids US size 1Y.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 1Y",
+  "photos": [
+   "assets/catalog/920318363887-1.jpg",
+   "assets/catalog/920318363887-2.jpg",
+   "assets/catalog/920318363887-3.jpg",
+   "assets/catalog/920318363887-4.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2027-01-01"
  }
 ]
