@@ -14010,5 +14010,35 @@
   ],
   "units_sold": 0,
   "added": "2027-01-01"
+ },
+ {
+  "id": "920317833942",
+  "title": "S Sport by Skechers Boys Sneakers Navy Blue Size US 4Y New With Tags",
+  "price": "$29.90",
+  "price_direct": 25.42,
+  "image": "assets/catalog/920317833942-1.jpg",
+  "url": "https://www.ebay.com/itm/920317833942",
+  "brand": "Skechers",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/7sYfZh5xMeip51PdSFdZ92V",
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "Brand new with tags, no box. S Sport by Skechers boys sneakers in navy blue with royal blue and green accents. US size 4Y (UK 3.5 / EU 36 / 23 cm). Hook-and-loop adjustable strap with bungee laces, Memory Foam cushioned insole and lightweight non-marking outsole.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 4Y",
+  "photos": [
+   "assets/catalog/920317833942-1.jpg",
+   "assets/catalog/920317833942-2.jpg",
+   "assets/catalog/920317833942-3.jpg",
+   "assets/catalog/920317833942-4.jpg",
+   "assets/catalog/920317833942-5.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2027-01-01"
  }
 ]
