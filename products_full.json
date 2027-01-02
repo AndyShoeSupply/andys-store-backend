@@ -13923,5 +13923,33 @@
   ],
   "units_sold": 0,
   "added": "2027-01-01"
+ },
+ {
+  "id": "920317473254",
+  "title": "Cat & Jack Kids Black Patent Oxford Dress Shoes Size US 13C New With Tags",
+  "price": "$10.83",
+  "price_direct": 9.21,
+  "image": "assets/catalog/920317473254-1.jpg",
+  "url": "https://www.ebay.com/itm/920317473254",
+  "brand": "Cat & Jack",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/cNifZh9O2eipcuhaGtdZ92R",
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "Brand new with tags. Cat & Jack kids' black patent Oxford dress shoes with black laces and a low-heel sole. Size US 13C. No original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 13C",
+  "photos": [
+   "assets/catalog/920317473254-1.jpg",
+   "assets/catalog/920317473254-2.jpg",
+   "assets/catalog/920317473254-3.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2027-01-01"
  }
 ]
