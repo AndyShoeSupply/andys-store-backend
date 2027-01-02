@@ -484,7 +484,10 @@ async function r2Backup() {
 }
 if (r2Enabled()) {
   console.log('r2: durable snapshots enabled');
-  setInterval(() => { r2Backup().catch(() => {}); }, 60000).unref();
+  // Backup cadence lowered 2027-01-01 (Maria's order): every 10 min instead of
+  // every 60 s, to cut Render outbound bandwidth charges ~90% on this stream.
+  // Shutdown backup below still runs on SIGTERM/SIGINT.
+  setInterval(() => { r2Backup().catch(() => {}); }, 600000).unref();
   const r2Shutdown = async () => { try { await r2Backup(); } finally { process.exit(0); } };
   process.on('SIGTERM', r2Shutdown);
   process.on('SIGINT', r2Shutdown);
