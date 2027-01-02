@@ -13951,5 +13951,34 @@
   ],
   "units_sold": 0,
   "added": "2027-01-01"
+ },
+ {
+  "id": "920318267685",
+  "title": "Converse Chuck Taylor All Star Lift Hi Platform Black Kids Size US 4Y New Without Tags",
+  "price": "$29.90",
+  "price_direct": 25.42,
+  "image": "assets/catalog/920318267685-1.jpg",
+  "url": "https://www.ebay.com/itm/920318267685",
+  "brand": "Converse",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/eVq00j3pEdeldylg0NdZ92X",
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "Brand new without tags, no box. Converse Chuck Taylor All Star Lift Hi platform sneakers in black canvas with white laces and a white platform sole. Kids US size 4Y (UK 3.5 / EU 36.5).",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 4Y",
+  "photos": [
+   "assets/catalog/920318267685-1.jpg",
+   "assets/catalog/920318267685-2.jpg",
+   "assets/catalog/920318267685-3.jpg",
+   "assets/catalog/920318267685-4.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2027-01-01"
  }
 ]
