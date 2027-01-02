@@ -9405,36 +9405,6 @@
   "payment_url": "https://buy.stripe.com/9B68wP4tI8Y551P6qddZ82y"
  },
  {
-  "id": "920172446538",
-  "title": "New Balance 1906 Grade School Black Multi / Size: 4Y / Women US 5.5",
-  "price": "$65.56",
-  "price_direct": 55.73,
-  "image": "https://i.ebayimg.com/images/g/jc8AAeSwIIRrAzRS/s-l1600.jpg",
-  "url": "https://www.ebay.com/itm/920172446538",
-  "brand": "New Balance",
-  "department": "Kids",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/jc8AAeSwIIRrAzRS/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/o7YAAeSwxJ1rAzRY/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/gL0AAeSwogRrAzRa/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/or4AAeSwz85rAzRb/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/iSYAAeSwS7RrAzRd/s-l1600.jpg"
-  ],
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The New Balance 1906 Grade School in black with multi-color accents, size 4Y (Women US 5.5). Retro runner styling with ABZORB cushioning. Brand new in its box.",
-  "parcel_in": {
-   "l": 12,
-   "w": 12,
-   "h": 9
-  },
-  "size": "US 4Y",
-  "added": "2026-11-22",
-  "units_sold": 0,
-  "payment_url": "https://buy.stripe.com/7sY4gze4i1vD2TH6qddZ82z"
- },
- {
   "id": "920172410213",
   "title": "Nike Flex Runner 2 Toddler Light Iron Ore Blue Lightning / Size: 4C",
   "price": "$27.11",
