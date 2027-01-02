@@ -13922,5 +13922,93 @@
   ],
   "units_sold": 0,
   "added": "2027-01-01"
+ },
+ {
+  "id": "920317634039",
+  "title": "See Kai Run Blue Water Sandals Toddler Size US 11C New Without Tags",
+  "price": "$9.40",
+  "price_direct": 7.99,
+  "image": "assets/catalog/920317634039-1.jpg",
+  "url": "https://www.ebay.com/itm/920317634039",
+  "brand": "See Kai Run",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/00w4gzf8m0rzfGt6qddZ92S",
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "Brand new without tags. See Kai Run blue two-strap water-friendly sandals with hook-and-loop straps and a white sole. Toddler size US 11C. No original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 11C",
+  "photos": [
+   "assets/catalog/920317634039-1.jpg",
+   "assets/catalog/920317634039-2.jpg",
+   "assets/catalog/920317634039-3.jpg",
+   "assets/catalog/920317634039-4.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2027-01-01"
+ },
+ {
+  "id": "920317631606",
+  "title": "Cat & Jack Woven Double Buckle Slide Sandals White Girls Size US 6Y New Without Tags",
+  "price": "$14.11",
+  "price_direct": 11.99,
+  "image": "assets/catalog/920317631606-1.jpg",
+  "url": "https://www.ebay.com/itm/920317631606",
+  "brand": "Cat & Jack",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/00w14nd0egqx79XcOBdZ92T",
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "Brand new without tags. Cat & Jack white woven crochet double-buckle slide sandals with an orange footbed and white sole. Girls size US 6Y. No original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 6Y",
+  "photos": [
+   "assets/catalog/920317631606-1.jpg",
+   "assets/catalog/920317631606-2.jpg",
+   "assets/catalog/920317631606-3.jpg",
+   "assets/catalog/920317631606-4.jpg",
+   "assets/catalog/920317631606-5.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2027-01-01"
+ },
+ {
+  "id": "920317635684",
+  "title": "Art Class Brown Suede Buckle Sandals Girls Size US 5Y New With Tags",
+  "price": "$14.39",
+  "price_direct": 12.23,
+  "image": "assets/catalog/920317635684-1.jpg",
+  "url": "https://www.ebay.com/itm/920317635684",
+  "brand": "Art Class",
+  "department": "Kids",
+  "qty": 1,
+  "payment_url": "https://buy.stripe.com/8x2fZhgcqfmt1PDeWJdZ92U",
+  "weight_lbs": 3.0,
+  "weight_estimated": true,
+  "description": "Brand new with tags. Art Class brown suede-look sandals with cream stitching, two gold buckles and an adjustable hook-and-loop back strap. Girls size US 5Y. No original box.",
+  "parcel_in": {
+   "l": 12,
+   "w": 10,
+   "h": 8
+  },
+  "size": "US 5Y",
+  "photos": [
+   "assets/catalog/920317635684-1.jpg",
+   "assets/catalog/920317635684-2.jpg",
+   "assets/catalog/920317635684-3.jpg",
+   "assets/catalog/920317635684-4.jpg"
+  ],
+  "units_sold": 0,
+  "added": "2027-01-01"
  }
 ]
