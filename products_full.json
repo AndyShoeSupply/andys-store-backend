@@ -7813,37 +7813,6 @@
   "units_sold": 0
  },
  {
-  "id": "920046722755",
-  "title": "Adidas Ultraboost 22 Triple Grey/ Size: Women US 6 /US 5Y",
-  "price": "$74.55",
-  "price_direct": 63.37,
-  "image": "https://i.ebayimg.com/images/g/sOkAAeSwqipq0rxE/s-l1600.webp",
-  "url": "https://www.ebay.com/itm/920046722755",
-  "brand": "Adidas",
-  "department": "Women",
-  "qty": 1,
-  "photos": [
-   "https://i.ebayimg.com/images/g/sOkAAeSwqipq0rxE/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/9MkAAeSwbrBq0rw~/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/9wUAAeSwNRRq0rxC/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/EIUAAeSwHWZq0rxH/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/CKUAAeSwdpdq0rxM/s-l1600.webp",
-   "https://i.ebayimg.com/images/g/nb0AAeSwcR5q0rxO/s-l1600.webp"
-  ],
-  "payment_url": "https://buy.stripe.com/4gM8wPe4i8Y5am915TdZ80k",
-  "weight_lbs": 3.0,
-  "weight_estimated": false,
-  "description": "The Adidas Ultraboost 22 running shoe in Triple Grey, with responsive Boost cushioning and a stretchy knit upper. Size Women US 6. Brand new with box, never worn.",
-  "parcel_in": {
-   "l": 12.0,
-   "w": 10.0,
-   "h": 8.0
-  },
-  "size": "US 6",
-  "added": "2026-10-16",
-  "units_sold": 0
- },
- {
   "id": "920055571898",
   "title": "Nike Shox R4 Phantom Picante Red W 7 Women or 5.5Y",
   "price": "$74.00",
